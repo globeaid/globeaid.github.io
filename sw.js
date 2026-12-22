@@ -1,6 +1,6 @@
 /* Keeps a copy of the site on the phone, so the numbers open without internet.
    With internet, the newest version is always used. */
-const BOX = "globeaid-2";
+const BOX = "globeaid-3";
 const FILES = ["./", "config.js", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -11,7 +11,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
-  const page = e.request.mode === "navigate";
+  const home = new URL(self.registration.scope).pathname;
+  const page = e.request.mode === "navigate" && (u.pathname === home || u.pathname === home + "index.html"); // other pages, like /work/, look after themselves
   if (!page && !FILES.some(f => u.pathname.endsWith("/" + f))) return;
   const key = page ? "./" : e.request;
   const net = fetch(e.request).then(async r => {
