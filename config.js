@@ -10,7 +10,7 @@ window.SITE_SETTINGS = {
   googleMapsKey: "",                          // optional, needs billing
 
   firebase: {
-    apiKey: "",                               // <-- PASTE THE FIREBASE apiKey BETWEEN THESE QUOTES
+    apiKey: "AIzaSyAHQiK9OJdssWDt5YruNTAt1oDXbKhQFxI",                               // <-- PASTE THE FIREBASE apiKey BETWEEN THESE QUOTES
     authDomain: "globeaid.firebaseapp.com",
     projectId: "globeaid",
     storageBucket: "globeaid.firebasestorage.app",
