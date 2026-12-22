@@ -151,6 +151,8 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .roles button:first-child{background:var(--go);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 .home{gap:1.25rem}.two{display:grid;gap:1.25rem}
 .home .hd .btn{flex:0 0 auto}.home .hd h2{flex:1 1 8rem}
+.find{gap:.6rem;border-bottom:1px solid var(--line)}.fl{display:flex;flex-wrap:wrap;gap:.4rem}.fl button{min-height:44px;padding:.3rem .8rem;border:1px solid #7D899C;border-radius:8px;background:#fff;font-weight:600;font-size:.93rem;cursor:pointer}.fl button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff}.bks{display:flex;justify-content:space-between;gap:.6rem}
+.dbt h3{font-size:1.05rem;margin:0}.dbt{border-top:1px solid var(--line);padding-top:.8rem}.cps{display:grid;gap:.4rem}.cps button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem;min-height:46px;align-items:center;padding:.4rem .8rem;border:1px dashed #7D899C;border-radius:8px;background:#fff;cursor:pointer;text-align:start}.cps span{color:var(--mute)}
 table.hm{font-variant-numeric:tabular-nums}.hm tr>*{padding:.55rem .3rem!important;font-size:.95rem;border-bottom:1px solid var(--line);text-align:end!important;vertical-align:baseline}.hm tr>:first-child{text-align:start!important;padding-inline-start:0!important;overflow-wrap:anywhere}.hm tr>:last-child{padding-inline-end:0!important}.hm thead tr>*{font-size:.84rem;color:var(--mute);font-weight:600}.hm tbody td:last-child{font-weight:700}.hm tfoot th,.hm tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--ink)}
 #paper .hm{margin-top:3mm}#paper .hm tr>*{padding:1mm 1.5mm!important;border:.3mm solid #999;color:#000;font-size:inherit}
 .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:112px;margin-top:.4rem}
@@ -564,6 +566,20 @@ add("h_own","This person's hours¦اس بندے کے گھنٹے¦इस व्�
 add("h_ownn","Leave empty to use the country's rule.¦خالی چھوڑیں تو ملک کا اصول لگے گا۔¦खाली छोड़ें तो देश का नियम लगेगा।¦খালি রাখলে দেশের নিয়ম চলবে।¦खाली छोडे देशको नियम लाग्छ।¦اتركه فارغاً لاستخدام قاعدة البلد.¦Kosongkan untuk memakai aturan negara.¦Déjalo vacío para usar la regla del país.¦Laissez vide pour utiliser la règle du pays.¦Deixe vazio para usar a regra do país.¦Оставьте пустым, чтобы применить правило страны.¦留空则使用该国规定。¦Biarkan kosong untuk guna peraturan negara.");
 }
 
+/* ---- find one person and send the file ---- */
+{const add=(k,s)=>{const a=s.split("¦");if(a.length!==13)throw k;T[k]=a};
+add("s_h","Send¦بھیجیں¦भेजें¦পাঠান¦पठाउनुहोस्¦إرسال¦Kirim¦Enviar¦Envoyer¦Enviar¦Отправить¦发送¦Hantar");
+add("s_pay","Pay sheet of this month (PDF)¦اس مہینے کی تنخواہ کی پرچی (PDF)¦इस महीने की तनख़्वाह की पर्ची (PDF)¦এই মাসের বেতনের কাগজ (PDF)¦यो महिनाको तलब पर्ची (PDF)¦كشف راتب هذا الشهر (PDF)¦Slip gaji bulan ini (PDF)¦Nómina de este mes (PDF)¦Fiche de paie de ce mois (PDF)¦Recibo deste mês (PDF)¦Расчётный лист за месяц (PDF)¦本月工资单（PDF）¦Slip gaji bulan ini (PDF)");
+add("s_all","Full file with photo and papers (PDF)¦تصویر اور کاغذات کے ساتھ پوری فائل (PDF)¦फ़ोटो और काग़ज़ों के साथ पूरी फ़ाइल (PDF)¦ছবি ও কাগজসহ পুরো ফাইল (PDF)¦फोटो र कागजसहित पूरा फाइल (PDF)¦الملف الكامل مع الصورة والأوراق (PDF)¦Berkas lengkap dengan foto dan dokumen (PDF)¦Expediente completo con foto y papeles (PDF)¦Dossier complet avec photo et papiers (PDF)¦Ficha completa com foto e papéis (PDF)¦Полное дело с фото и документами (PDF)¦含照片和证件的完整档案（PDF）¦Fail penuh dengan gambar dan dokumen (PDF)");
+add("s_note","Passport and bank details can be in the file. Check the name before you send it.¦فائل میں پاسپورٹ اور بینک کی معلومات ہو سکتی ہیں۔ بھیجنے سے پہلے نام دیکھ لیں۔¦फ़ाइल में पासपोर्ट और बैंक की जानकारी हो सकती है। भेजने से पहले नाम देख लें।¦ফাইলে পাসপোর্ট ও ব্যাংকের তথ্য থাকতে পারে। পাঠানোর আগে নাম দেখে নিন।¦फाइलमा राहदानी र बैंकको विवरण हुन सक्छ। पठाउनुअघि नाम हेर्नुहोस्।¦قد يحتوي الملف على بيانات الجواز والبنك. تأكد من الاسم قبل الإرسال.¦Berkas bisa berisi data paspor dan bank. Periksa namanya sebelum mengirim.¦El archivo puede llevar datos del pasaporte y del banco. Revisa el nombre antes de enviarlo.¦Le fichier peut contenir les données du passeport et de la banque. Vérifiez le nom avant l'envoi.¦O arquivo pode ter dados do passaporte e do banco. Confira o nome antes de enviar.¦В файле могут быть данные паспорта и счёта. Проверьте имя перед отправкой.¦文件可能含有护照和银行信息。发送前请核对姓名。¦Fail mungkin ada butiran pasport dan bank. Semak nama sebelum menghantar.");
+add("f_all","All¦سب¦सब¦সবাই¦सबै¦الكل¦Semua¦Todos¦Tous¦Todos¦Все¦全部¦Semua");
+add("f_doc","Papers ending¦کاغذ ختم ہو رہے ہیں¦काग़ज़ ख़त्म हो रहे हैं¦কাগজ শেষ হচ্ছে¦कागज सकिँदै¦أوراق تنتهي¦Dokumen berakhir¦Papeles por vencer¦Papiers qui expirent¦Papéis vencendo¦Истекают документы¦证件将到期¦Dokumen hampir tamat");
+add("cp_t","Tap a line to copy it, then paste it on the official site.¦لائن کو دبائیں تو کاپی ہو جائے گی، پھر سرکاری سائٹ پر پیسٹ کریں۔¦लाइन को दबाएँ तो कॉपी हो जाएगी, फिर सरकारी साइट पर पेस्ट करें।¦লাইনে চাপ দিলে কপি হবে, তারপর সরকারি সাইটে পেস্ট করুন।¦लाइन थिच्दा कपी हुन्छ, अनि सरकारी साइटमा पेस्ट गर्नुहोस्।¦اضغط على السطر لنسخه ثم الصقه في الموقع الرسمي.¦Ketuk satu baris untuk menyalinnya, lalu tempel di situs resmi.¦Toca una línea para copiarla y pégala en el sitio oficial.¦Touchez une ligne pour la copier, puis collez-la sur le site officiel.¦Toque numa linha para copiá-la e cole no site oficial.¦Нажмите на строку, чтобы скопировать, и вставьте на официальном сайте.¦点一行即可复制，然后粘贴到官方网站。¦Tekan satu baris untuk menyalinnya, kemudian tampal di laman rasmi.");
+add("cp_ok","Copied¦کاپی ہو گیا¦कॉपी हो गया¦কপি হয়েছে¦कपी भयो¦تم النسخ¦Tersalin¦Copiado¦Copié¦Copiado¦Скопировано¦已复制¦Disalin");
+add("ol_see","See pictures of real passports by country¦ہر ملک کے اصلی پاسپورٹ کی تصویریں دیکھیں¦हर देश के असली पासपोर्ट की तस्वीरें देखें¦দেশভেদে আসল পাসপোর্টের ছবি দেখুন¦देशअनुसार असली राहदानीका तस्बिर हेर्नुहोस्¦شاهد صور جوازات حقيقية حسب البلد¦Lihat gambar paspor asli menurut negara¦Ver fotos de pasaportes reales por país¦Voir des images de vrais passeports par pays¦Ver imagens de passaportes reais por país¦Посмотреть фото настоящих паспортов по странам¦按国家查看真护照图片¦Lihat gambar pasport asli mengikut negara");
+add("f_no","Nobody found¦کوئی نہیں ملا¦कोई नहीं मिला¦কাউকে পাওয়া যায়নি¦कोही भेटिएन¦لا يوجد أحد¦Tidak ada yang ditemukan¦No se encontró a nadie¦Personne trouvée¦Ninguém encontrado¦Никто не найден¦没有找到¦Tiada sesiapa ditemui");
+}
+
 /* Overtime rules we could check. o overtime, r rest day, h public holiday (times the normal hourly wage),
    rm/hm the same for people on a monthly wage where it differs, d/w normal hours, m hours used to turn a monthly wage into an hourly one.
    A missing r or h means we did not find a clear rate, so the overtime rate is shown and the person is asked to check. */
@@ -726,13 +742,22 @@ const chips=w=>[["w_pexp",w.pexp],["w_vexp",w.vexp]].map(([k,d])=>[k,d,due(d)]).
 const face=(w,c="face")=>w.ph?`<img class="${c}" src="${esc(w.ph)}" alt="">`:`<span class="${c}" aria-hidden="true">${esc([...w.name.trim()][0]||"?")}</span>`;
 
 /* ---- list ---- */
+/* what is searched stays when a person is opened and closed again */
+let lq="",lf="all",seen1=null;
+const LF=[["all","f_all",()=>true],["doc","f_doc",w=>due(w.pexp)||due(w.vexp)],["bank","b_no",w=>!w.acct],["left","unpaid",(w,c)=>c.left>.5]];
+function finder(){const R=D.rows;if(!$("sq")){lq="";lf="all";seen1=null;return}if(!document.querySelector(`[data-lf="${lf}"]`))lf="all";
+  const hay=R.map(w=>fold([w.name,w.pn,w.job,w.nat,w.phone,w.acct,...Object.values(w.cards)].join(" "))),row=R.map(w=>document.querySelector(`[data-w="${w.id}"]`));
+  const run=()=>{const q=fold(lq.trim()),k=plain(q),F=LF.find(z=>z[0]===lf)[2],on1=!!q||lf!=="all";let n=0;seen1=[];R.forEach((w,i)=>{const ok=(!q||q.split(/\s+/).every(z=>hay[i].includes(z))||(k&&plain(hay[i]).includes(k)))&&F(w,lf==="left"?calc(w):0);row[i].hidden=!ok;if(ok){n++;seen1.push(w)}});if(!on1)seen1=null;
+    $("fn").hidden=!on1;$("fn").textContent=n?`${n} / ${R.length}`:t("f_no");const lab=(id,k)=>{if($(id)){$(id).textContent=t(k)+(on1?` (${n})`:"");$(id).disabled=on1&&!n}};lab("sa","slips");lab("ra","recs")};
+  $("sq").oninput=e=>{lq=e.target.value;run()};$("sq").onkeydown=e=>{if(e.key==="Enter"&&seen1&&seen1.length){e.preventDefault();turn("w",{id:seen1[0].id})}};
+  document.querySelectorAll("[data-lf]").forEach(b=>b.onclick=()=>{lf=b.dataset.lf;document.querySelectorAll("[data-lf]").forEach(z=>z.setAttribute("aria-pressed",z===b));run()});run()}
 function listView(){
   D.rows=D.rows.filter(w=>w.name);D.rows.forEach(oldRow);const R=D.rows,sum=R.map(calc);
   show2(`<div><h2>${t("tm_h")}</h2><p class="muted">${t("tm_s")}</p></div>
   ${S.country?"":`<p class="box a">${t("country")}: <button class="btn small" id="gc">${t("t_pay")}</button></p>`}
   <div class="row"><button class="btn k" id="wa">${t("w_add")}</button><button class="btn" id="wd">${t("day_sheet")}</button></div>
   <div class="sheet"><div class="hd"><h2>${t("month")}</h2><input type="month" id="mon" value="${month}" aria-label="${t("month")}"></div>
-  ${R.length>8?`<div class="pad"><input type="search" id="sq" placeholder="${t("find")}" aria-label="${t("find")}"></div>`:""}
+  ${R.length>3?`<div class="pad stack find"><input type="search" id="sq" value="${esc(lq)}" autocomplete="off" placeholder="${t("find")}" aria-label="${t("find")}"><div class="fl">${LF.map(([k,l,f])=>[k,l,R.filter((w,i)=>f(w,sum[i])).length]).filter(z=>z[0]==="all"||z[2]).map(([k,l,n])=>`<button type="button" data-lf="${k}" aria-pressed="${lf===k}">${t(l)} <bdi>${n}</bdi></button>`).join("")}</div><p class="muted" id="fn" role="status" hidden></p></div>`:""}
   ${R.length?R.map((w,i)=>`<button class="man" data-w="${w.id}">${face(w)}<span class="i"><b>${i+1}. <bdi>${esc(w.name)}</bdi></b><span><bdi>${esc(w.job||"")}</bdi></span></span><span class="t">${n1(sum[i].r.total)} ${t("hr")}<small><bdi>${+w.basic>0?money(sum[i].net):"–"}</bdi></small></span>${chips(w)?`<span class="ch">${chips(w)}</span>`:""}</button>`).join("")+`<p class="pad tot"><b>${t("w_net")}: <bdi>${money(sum.reduce((a,c,i)=>a+(+R[i].basic>0?c.net:0),0))}</bdi></b></p>`:`<p class="pad muted">${t("noteam")}</p>`}</div>
   ${R.length?`<div class="row"><button class="btn k" id="sa">${t("slips")}</button><button class="btn" id="bk1">${t("b_h")}</button><button class="btn" id="ra">${t("recs")}</button><button class="btn" id="tc">${t("xl")}</button></div>`:""}
   <div class="sheet pad stack"><h2>${t("im_h")}</h2><p class="muted">${t("im_s")}</p><div class="row"><label class="btn k pic2">${t("im_pick")}<input type="file" id="xf" multiple accept=".xlsx,.xlsm,.docx,.pdf,.csv,.tsv,image/*"></label><button class="btn" id="xt">${t("im_tpl")}</button></div></div>
@@ -748,7 +773,7 @@ function listView(){
   on("mon",e=>{if(e.target.value){month=e.target.value;listView()}},"onchange");
   document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>turn("w",{id:+b.dataset.w}));
   on("xf",e=>{const f=[...e.target.files];e.target.value="";if(f.length)importFiles(f)},"onchange");on("xt",template);
-  on("sa",()=>printSlips(rowsOk()));on("tc",teamXl);on("bk1",()=>turn("bank"));on("ra",()=>printFiles(rowsOk()));on("sq",e=>{const q=fold(e.target.value.trim()),k=plain(q);D.rows.forEach(w=>{const b=document.querySelector(`[data-w="${w.id}"]`),h=fold([w.name,w.pn,w.job,w.nat,w.phone,w.acct,...Object.values(w.cards)].join(" "));if(b)b.hidden=!!q&&!(q.split(/\s+/).every(z=>h.includes(z))||(k&&plain(h).includes(k)))})},"oninput");
+  on("sa",()=>printSlips(seen1||rowsOk()));on("tc",teamXl);on("bk1",()=>turn("bank"));on("ra",()=>printFiles(seen1||rowsOk()));finder();
   on("mk",()=>{let n=0;for(const l of $("mt").value.split("\n")){const[a,j="",b=""]=l.split(/[,;\t،]/).map(x=>x.trim());if(!a)continue;const v=b.replace(/[^\d.]/g,"");D.rows.push(mkW({name:a.slice(0,80),job:j.slice(0,60),basic:+v>0?v:""}));n++}if(n){keep();listView();toast(t("saved")+": "+n)}});
   on("cn",e=>{D.comp=e.target.value.trim();keep()},"onchange");on("rd",e=>{D.rest=e.target.value;keep();listView()},"onchange");
   $("lk").onsubmit=async e=>{e.preventDefault();const v=$("np").value;if(v.length<6)return toast(t("lockn"));const old=[];for(const w of D.rows)if(w.dn)old.push([w,await getDocs(w)]);salt=crypto.getRandomValues(new Uint8Array(16));key=await mkKey(v,salt);for(const[w,l]of old)await setDocs(w,l);if(await keep()){$("np").value="";toast(t("saved"))}};
@@ -790,7 +815,7 @@ const dim=m=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();
 function workerView(){
   const w=D.rows.find(x=>x.id===tv.id);if(!w)return turn("list");const F=(k,l,a="")=>`<label>${t(l)}<input data-a="${k}" value="${esc(w[k])}" ${a}></label>`,x=mo(w),xs=Object.keys(w.cards).filter(k=>!cardsOf(S.country).includes(k));
   const seen=k=>[...new Set(D.rows.map(x=>x[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
-  show2(`<datalist id="lj">${seen("job")}</datalist><datalist id="lb">${seen("bank")}</datalist><datalist id="ln">${CC.map(c=>`<option value="${esc(names(c))}">`).join("")}</datalist><button class="btn small bk" id="bb">${t("back")}</button>
+  show2(`<datalist id="lj">${seen("job")}</datalist><datalist id="lb">${seen("bank")}</datalist><datalist id="ln">${CC.map(c=>`<option value="${esc(names(c))}">`).join("")}</datalist><div class="bks"><button class="btn small bk" id="bb">${t("back")}</button><button class="btn k small" id="so">${t("s_h")}</button></div>
   <div class="who"><label class="pick">${face(w,"pic")}<span>${t("w_photo")}</span><input type="file" id="wp" accept="image/*"></label><div class="stack">${F("name","w_name",'maxlength="80" autocomplete="off"')}${F("job","w_job",'maxlength="60" list="lj"')}</div></div>
   <div class="lb"><span id="pl">${t("ptype")}</span><div class="seg" role="group" aria-labelledby="pl">${["m","d","h"].map(k=>`<button type="button" data-p="${k}" aria-pressed="${w.type===k}">${t("p_"+k)}</button>`).join("")}</div></div>
   <div class="g2">${F("basic","basic",'type="number" min="0" step="any" inputmode="decimal"')}${w.type==="m"?F("allow","allow",'type="number" min="0" step="any" inputmode="decimal"'):""}</div>
@@ -812,12 +837,12 @@ function workerView(){
   const cal=()=>{const n=dim(month),lead=(wday(month+"-01")+6)%7;$("cal").innerHTML=Array.from({length:7},(_,i)=>`<span class="wd">${fmtD("2026-11-0"+(i+2),{weekday:"narrow"})}</span>`).join("")+"<i></i>".repeat(lead)+Array.from({length:n},(_,i)=>{const k=pad(i+1),d=month+"-"+k,y=x.days[k],kd=kindOf(d,y);return`<div class="c ${kd}"><button type="button" data-d="${k}" aria-label="${fmtD(d,{day:"numeric",month:"long"})}: ${t("k_"+kd)}">${i+1}</button><input data-q="${k}" inputmode="decimal" value="${esc(y&&y.q||"")}" aria-label="${fmtD(d,{day:"numeric",month:"long"})}, ${t("total")}"></div>`}).join("");
     document.querySelectorAll("[data-q]").forEach(i=>i.onchange=()=>{setQ(w,month+"-"+i.dataset.q,i.value);i.value=(x.days[i.dataset.q]||{}).q||"";keep();cal();draw()});
     document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const k=b.dataset.d,d=month+"-"+k,y=x.days[k]||(x.days[k]={q:""});y.t={n:"r",r:"h",h:"l",l:"a",a:"n"}[kindOf(d,y)];if("la".includes(y.t))y.q="";keep();cal();draw();document.querySelector(`[data-d="${k}"]`).focus()})};
-  on("bb",()=>turn("list"));on("wo",()=>{olc=CC.find(c=>names(c)===w.nat)||olc;turn("pass")});
+  on("bb",()=>turn("list"));on("wo",()=>{const c=CC.find(c=>[names(c),enName(c)].some(n=>fold(n)===fold(w.nat||"")));if(!c){turn("pass");return}const d=$("dlg");d.innerHTML=`<div class="stack"><h2 id="dh"><bdi>${esc(w.name)}</bdi></h2>${doubt({num:w.pn,dob:w.dob,exp:w.pexp,country:c})}<button class="btn small" id="ix">${t("cancel")}</button></div>`;d.setAttribute("aria-labelledby","dh");d.showModal();$("ix").onclick=()=>d.close()});
   document.querySelectorAll("[data-a]").forEach(i=>i.onchange=()=>{const k=i.dataset.a;w[k]=k==="pn"?i.value.toUpperCase().trim():NUM.includes(k)?(+i.value>0?String(+i.value):""):i.value.trim();keep();$("wc").innerHTML=chips(w);draw()});
   document.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{const v=i.value.trim();if(v||cardsOf(S.country).includes(i.dataset.c))w.cards[i.dataset.c]=v;else delete w.cards[i.dataset.c];keep()});
   on("xa",()=>{const k=$("xl").value.trim();if(!k)return $("xl").focus();if(!(k in w.cards))w.cards[k]="";const y=scrollY;workerView();scrollTo(0,y);const z=[...document.querySelectorAll("[data-c]")].find(i=>i.dataset.c===k);if(z){z.closest("details").open=true;z.focus()}});
   const docs=async()=>{const l=await getDocs(w);if(!$("dc"))return;$("dc").innerHTML=l.map((x,i)=>`<div><img src="${x}" alt="${t("papers")} ${i+1}"><button class="btn small warn" data-dd="${i}" aria-label="${t("im_no")}: ${i+1}">✕</button></div>`).join("");document.querySelectorAll("[data-dd]").forEach(b=>b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent=t("del2");return}l.splice(+b.dataset.dd,1);await setDocs(w,l);keep();docs()})};docs();
-  on("df",async e=>{const F=[...e.target.files];e.target.value="";toast(t("im_work"));for(const f of F)try{await addDocs(w,/\.pdf$/i.test(f.name)?await pdfPages(f,DOCMAX):[f])}catch(z){toast(t("im_bad"))}keep();docs()},"onchange");on("rf",()=>w.name&&printFiles([w]));
+  on("df",async e=>{const F=[...e.target.files];e.target.value="";toast(t("im_work"));for(const f of F)try{await addDocs(w,/\.pdf$/i.test(f.name)?await pdfPages(f,DOCMAX):[f])}catch(z){toast(t("im_bad"))}keep();docs()},"onchange");on("rf",()=>w.name&&printFiles([w]));on("so",()=>w.name?sendOne(w):document.querySelector('[data-a="name"]').focus());
   document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{w.type=b.dataset.p;keep();workerView()});
   document.querySelectorAll("[data-m]").forEach(i=>i.onchange=()=>{x[i.dataset.m]=+i.value>0?String(+i.value):"";keep();draw()});
   on("cx",e=>{w.con=D.on=e.target.checked;keep();draw()},"onchange");
@@ -873,7 +898,7 @@ function passView(){
   const inp=$("pl0");inp.oninput=()=>{const p=inp.selectionStart;inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9<]/g,"");inp.setSelectionRange(p,p);last=inp.value;$("pr0").innerHTML=""};
   on("lt",()=>{const p=inp.selectionStart??inp.value.length;if(inp.value.length>=44)return;inp.value=inp.value.slice(0,p)+"<"+inp.value.slice(inp.selectionEnd??p);last=inp.value;inp.focus();inp.setSelectionRange(p+1,p+1)});
   const res=()=>{const r=mrz(inp.value);if(!r){$("pr0").innerHTML=`<p class="box a">${t("ps_type")} (${inp.value.length}/28)</p>`;return}
-    $("pr0").innerHTML=passTable(r)+(r.ok?`<button class="btn" id="pu">${t("ps_use")}</button>`:"");if(r.country&&CC.includes(r.country)&&r.country!==olc){olc=r.country;ol()}
+    $("pr0").innerHTML=passTable(r)+doubt(r)+(r.ok?`<button class="btn" id="pu">${t("ps_use")}</button>`:"");if(r.country&&CC.includes(r.country)&&r.country!==olc){olc=r.country;ol()}
     on("pu",()=>teamSave([{r}]))};
   on("pc",res);inp.onkeydown=e=>{if(e.key==="Enter")res()};
   on("pf",async e=>{const F=[...e.target.files];e.target.value="";if(!F.length)return;await loadTeam();PR=[];pq="";let i=0;const say=()=>{if($("pl1"))$("pl1").innerHTML=`<div class="box" role="status"><b>${t("ps_read")}</b> <bdi>${i}</bdi><div class="bar" style="margin-top:.6rem"><i></i></div></div>`};say();
@@ -890,7 +915,7 @@ const passState=q=>!q.r?"pr_no":q.r.ok&&due(q.r.exp)!==2?"pr_ok":"pr_bad";
 function passList(){const o=$("pl1");if(!o)return;const n=k=>PR.filter(q=>passState(q)===k).length,tw=D?q=>{if(!q.r)return null;const h=D.rows.filter(w=>pnOf(w.pn)===q.r.num);return h.length===1?h[0]:null}:()=>null;
   o.innerHTML=`<dl class="sums sheet" style="margin:0"><div><dt>${t("pr_ok")}</dt><dd style="color:var(--green)">${n("pr_ok")}</dd></div><div><dt>${t("pr_bad")}</dt><dd style="color:var(--red)">${n("pr_bad")}</dd></div><div><dt>${t("pr_no")}</dt><dd>${n("pr_no")}</dd></div></dl>
   ${PR.length>4?`<input type="search" id="pq" value="${esc(pq)}" placeholder="${t("find")}" aria-label="${t("find")}">`:""}
-  <div class="stack">${PR.map((q,i)=>{const s=passState(q),w=tw(q),r=q.r,u=r&&PCHK[r.country];return`<details class="pd" data-i="${i}" ${PR.length===1?"open":""}><summary><span class="ps">${q.th?`<img src="${q.th}" alt="">`:""}<span><b><bdi>${esc(r?r.name||r.num:q.f)}</bdi></b><small><bdi>${r?esc([r.num,r.country?names(r.country):r.nat,r.exp].filter(Boolean).join(", ")):t("ps_fail")}</bdi></small>${w?`<small class="up">${t("m_pn")}: <bdi>${esc(w.name)}</bdi></small>`:""}</span><span class="chip ${{pr_ok:"g",pr_bad:"r",pr_no:"a"}[s]}">${t(s)}</span></span></summary><div class="stack">${r?passTable(r):""}${u?`<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t("ol_h")}: ${esc(names(r.country))}</a>`:""}<small class="muted"><bdi>${esc(q.f||"")}</bdi></small></div></details>`}).join("")}</div>
+  <div class="stack">${PR.map((q,i)=>{const s=passState(q),w=tw(q),r=q.r; return`<details class="pd" data-i="${i}" ${PR.length===1||s==="pr_bad"&&PR.length<=6?"open":""}><summary><span class="ps">${q.th?`<img src="${q.th}" alt="">`:""}<span><b><bdi>${esc(r?r.name||r.num:q.f)}</bdi></b><small><bdi>${r?esc([r.num,r.country?names(r.country):r.nat,r.exp].filter(Boolean).join(", ")):t("ps_fail")}</bdi></small>${w?`<small class="up">${t("m_pn")}: <bdi>${esc(w.name)}</bdi></small>`:""}</span><span class="chip ${{pr_ok:"g",pr_bad:"r",pr_no:"a"}[s]}">${t(s)}</span></span></summary><div class="stack">${r?passTable(r):""}${r?doubt(r):""}<small class="muted"><bdi>${esc(q.f||"")}</bdi></small></div></details>`}).join("")}</div>
   ${PR.some(q=>q.r)?`<button class="btn k" id="pv">${t("pr_save")}</button><div class="row"><button class="btn" id="pp1">${t("print")}</button><button class="btn" id="px1">${t("xl")}</button></div>`:""}`;
   const fil=()=>{const k=plain(pq);o.querySelectorAll(".pd").forEach(d=>{const q=PR[+d.dataset.i],r=q.r||{};d.hidden=!!k&&!plain([r.name,r.num,r.country&&names(r.country),r.nat,q.f,t(passState(q))].join(" ")).includes(k)})};on("pq",e=>{pq=e.target.value;fil()},"oninput");fil();
   on("pv",()=>teamSave(PR.filter(q=>q.r)));
@@ -914,6 +939,41 @@ async function readPhoto(f){const w=await reader(),bm=await createImageBitmap(f,
   for(const top of[.68,.5,0]){const sy=bm.height*top,sh=bm.height-sy,W=Math.min(2000,Math.max(1400,bm.width)),k=W/bm.width,c=document.createElement("canvas");c.width=W;c.height=Math.round(sh*k);const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.4)";x.drawImage(bm,0,sy,bm.width,sh,0,0,W,c.height);
     const r=findMrz((await w.recognize(c)).data.text);if(r&&(!best||r.sc>best.sc))best=r;if(best&&best.sc===4)break}
   return best}
+
+/* ---- one person's file as a real PDF, made on the device, ready to share ---- */
+function pdfOf(pages){const enc=new TextEncoder(),out=[],off=[];let n=0;const put=x=>{const b=typeof x==="string"?enc.encode(x):x;out.push(b);n+=b.length},obj=(i,f)=>{off[i]=n;put(i+" 0 obj\n");f();put("\nendobj\n")};
+  put("%PDF-1.4\n%\u00e2\u00e3\n");obj(1,()=>put("<</Type/Catalog/Pages 2 0 R>>"));obj(2,()=>put(`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>`${3+i*3} 0 R`).join(" ")}]>>`));
+  pages.forEach((p,i)=>{const a=3+i*3,s=`q 595 0 0 842 0 0 cm /I Do Q`;obj(a,()=>put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`));obj(a+1,()=>put(`<</Length ${s.length}>>stream\n${s}\nendstream`));
+    obj(a+2,()=>{put(`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.b.length}>>stream\n`);put(p.b);put("\nendstream")})});
+  const x=n,c=3+pages.length*3;put(`xref\n0 ${c}\n0000000000 65535 f \n`+Array.from({length:c-1},(_,i)=>String(off[i+1]).padStart(10,"0")+" 00000 n \n").join("")+`trailer<</Size ${c}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:"application/pdf"})}
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function sheetPages(w,full){
+  const W=1240,H=1754,M=84,rtl=isRtl(),pages=[],ff=getComputedStyle(document.body).fontFamily;let c,x,y;
+  const flush=async()=>{const b=new Uint8Array(await (await toBlob(c)).arrayBuffer());pages.push({w:W,h:H,b})},fresh=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.direction=rtl?"rtl":"ltr";y=M};
+  /* a is a share of the width, counted from the side where reading starts */
+  const X=a=>rtl?W-M-a*(W-2*M):M+a*(W-2*M),tx=(s,a,sz,bold,end,max=1)=>{x.font=`${bold?700:400} ${sz}px ${ff}`;x.textAlign=end?"end":"start";s="\u2068"+s+"\u2069";const m=max*(W-2*M)-8;let k=sz;while(x.measureText(s).width>m&&k>15){k--;x.font=`${bold?700:400} ${k}px ${ff}`}x.fillText(s,X(a),y,m)},ln=(t=1)=>{x.fillRect(M,y,W-2*M,t)},room=async h=>{if(y+h>H-M){await flush();fresh();y+=30}};
+  const cl=calc(w),r=cl.r,mon=fmtD(month+"-15",{month:"long",year:"numeric"});fresh();y+=36;
+  const side=w.ph?.8:1;tx(D.comp||strip(t("slip")),0,30,1,0,side);y+=42;tx((D.comp?strip(t("slip"))+", ":"")+mon,0,24,0,0,side);y+=62;tx(w.name,0,40,1,0,side);y+=20;
+  if(w.ph)try{const i=await load(w.ph),pw=176,ph=220;x.drawImage(i,rtl?M:W-M-pw,M,pw,ph)}catch(e){}
+  y=Math.max(y,M+(w.ph?240:0));ln(3);y+=38;
+  const id=[["w_job",w.job],["w_pass",w.pn],["w_nat",w.nat],...(full?[["w_dob",w.dob],["w_pexp",w.pexp],["w_vexp",w.vexp]]:[]),["w_phone",w.phone],["country",S.country&&names(S.country)],...(full?[["bank",w.bank],["acct",w.acct],["holder",w.holder]]:[])].filter(a=>a[1]).map(([a,b])=>[t(a),b]).concat(Object.entries(w.cards).filter(([k,v])=>v&&(full||cardsOf(S.country).includes(k))));
+  for(const[a,b]of id){await room(36);tx(a,0,23,0,0,.36);tx(String(b),.38,23,1,0,.62);y+=36}
+  /* the month, seven days on a line */
+  y+=6;const n=dim(month),lead=(wday(month+"-01")+6)%7,cw=(W-2*M)/7,rows=Math.ceil((lead+n)/7);await room(rows*62+60);
+  for(let i=0;i<7;i++){x.font=`400 20px ${ff}`;x.textAlign="center";const cx=rtl?W-M-(i+.5)*cw:M+(i+.5)*cw;x.fillText(fmtD("2026-11-0"+(i+2),{weekday:"short"}),cx,y+18)}y+=28;
+  for(let d=1;d<=n;d++){const k=lead+d-1,cx=rtl?W-M-(k%7+1)*cw:M+(k%7)*cw,cy=y+Math.floor(k/7)*62,dd=month+"-"+pad(d),z=cl.x.days[pad(d)],kd=kindOf(dd,z),q=z&&+z.q||0;x.fillStyle={r:"#E4E8EF",h:"#FFE7B8",l:"#D9F0E3",a:"#F9D9D6"}[kd]||"#fff";x.fillRect(cx,cy,cw,62);x.fillStyle="#000";x.strokeStyle="#999";x.strokeRect(cx,cy,cw,62);x.textAlign="center";x.font=`400 17px ${ff}`;x.fillText(d+(kd==="n"?"":" "+t("k_"+kd)),cx+cw/2,cy+22,cw-6);x.font=`700 24px ${ff}`;x.fillText(q?n1(q):"–",cx+cw/2,cy+51)}
+  y+=rows*62+46;
+  if(+w.basic>0){const P=payRows(r,cl.p,w.basic),row=(a,bo)=>{tx(a[0],0,24,bo,0,.4);[[1,.55],[2,.77],[3,1]].forEach(([i,e])=>{x.font=`${bo||i===3?700:400} 24px ${ff}`;x.textAlign="end";x.fillText(a[i],X(e),y,.21*(W-2*M))})};
+    await room(60+P.length*44);row(["",t("h_hrs"),t("h_rate"),t("h_amt")+" "+cur()],0);y+=14;ln(2);y+=32;for(const p of P){row(p,0);y+=14;ln(1);y+=30}row([t("h_tot"),n1(r.total),"",(Math.round(r.sum*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})],1);y+=52}
+  const un=s=>{const e=document.createElement("i");e.innerHTML=s;return e.textContent};
+  for(const[a,b]of slipLines(w,cl)){await room(38);tx(un(String(a)),0,23,0,0,.68);tx(un(String(b)),1,23,1,1,.3);y+=38}
+  if(+w.basic>0){await room(80);y+=2;ln(3);y+=44;tx(t("w_net"),0,34,1,0,.5);tx(money(cl.net),1,34,1,1,.48);y+=44}
+  await flush();
+  if(full)for(const u of await getDocs(w)){fresh();y+=20;tx(w.name,0,22,0);const i=await load(u),bw=W-2*M,bh=H-2*M-50,s=Math.min(bw/i.naturalWidth,bh/i.naturalHeight,2);x.drawImage(i,(W-i.naturalWidth*s)/2,M+50,i.naturalWidth*s,i.naturalHeight*s);await flush()}
+  return pages}
+function sendOne(w){const d=$("dlg");d.innerHTML=`<div class="stack"><h2 id="dh">${t("s_h")}: <bdi>${esc(w.name)}</bdi></h2><button class="btn k" data-so="0">${t("s_pay")}</button><button class="btn" data-so="1">${t("s_all")}</button><p class="muted">${t("s_note")}</p><button class="btn small" id="ix">${t("cancel")}</button></div>`;d.setAttribute("aria-labelledby","dh");d.showModal();$("ix").onclick=()=>d.close();
+  d.querySelectorAll("[data-so]").forEach(b=>b.onclick=async()=>{const old=b.textContent;b.disabled=true;b.textContent=t("im_work");try{const nm=(w.name.replace(/[^\p{L}\p{N} ]/gu,"").trim()||"file").slice(0,50)+" "+month+".pdf",blob=pdfOf(await sheetPages(w,b.dataset.so==="1")),f=new File([blob],nm,{type:"application/pdf"});
+    if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){if(e.name!=="AbortError")saveBlob(nm,blob)}}else saveBlob(nm,blob);d.close()}catch(e){console.warn(e);toast(t("nosave"));b.disabled=false;b.textContent=old}})}
 
 /* ---- reads .xlsx, .docx and .csv on the device, without any outside program ---- */
 async function unzip(buf){
@@ -1011,13 +1071,18 @@ function template(){toXlsx("team-sheet-"+month,[["name","job","basic","allow","p
 const PRADO="https://www.consilium.europa.eu/prado/en/check-document-numbers.html";
 const PCHK={BE:"https://www.checkdoc.be/",SK:"https://www.minv.sk/?stratene-a-odcudzene-doklady",EE:"https://www.politsei.ee/en/inquiries/document-validity-check",GR:"https://passport.gov.gr/passports/SearchStolenLostPassEn"};
 "BG CZ IT LT LV SI SE MD UA KW NG".split(" ").forEach(c=>PCHK[c]=PRADO);
-const POWN={IN:"https://www.passportindia.gov.in/",PK:"https://dgip.gov.pk/",ZA:"https://www.dha.gov.za/"};
+const POWN={IN:"https://www.passportindia.gov.in/",PK:"https://dgip.gov.pk/",ZA:"https://www.dha.gov.za/",BD:"https://www.epassport.gov.bd/",NP:"https://nepalpassport.gov.np/",LK:"https://www.immigration.gov.lk/",ID:"https://www.imigrasi.go.id/",PH:"https://www.passport.gov.ph/",CN:"https://en.nia.gov.cn/",AU:"https://www.passports.gov.au/"};
 const VCHK={AE:["ICP","https://smartservices.icp.gov.ae/"],SG:["MOM","https://www.mom.gov.sg/check-wp"],SA:["MOFA","https://visa.mofa.gov.sa/"],QA:["MOI","https://portal.moi.gov.qa/"],BH:["LMRA","https://www.lmra.gov.bh/"],OM:["ROP","https://evisa.rop.gov.om/"],MY:["Immigration Department","https://www.imi.gov.my/"],KW:["MOI","https://www.e.gov.kw/sites/kgoenglish/Pages/eServices/MOI/PersonalInquiry.aspx"]};
 let olc="";
-function official(){const link=(u,a,b)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${a}<small lang="en" dir="ltr">${esc(b||new URL(u).hostname.replace("www.",""))}</small></a></li>`,v=VCHK[S.country];
-  return`<h2>${t("ol_h")}</h2><p class="muted">${t("ol_s")}</p><div class="lb"><span id="ocl">${t("ol_c")}</span><button type="button" class="ctry" id="oc" aria-labelledby="ocl oc"><span>${olc?esc(names(olc)):"–"}</span>${GLASS}</button></div>
-  <ul class="links">${olc?(PCHK[olc]?link(PCHK[olc],t("ol_p")+": "+esc(names(olc))):POWN[olc]?link(POWN[olc],esc(names(olc))+": "+t("ol_a")):`<li><p class="box a">${t("ol_n")}</p></li>`):""}
-  ${v?link(v[1],t("ol_v")+": "+esc(names(S.country)),v[0]+", "+new URL(v[1]).hostname.replace("www.","")):""}${olc&&PCHK[olc]===PRADO?"":link(PRADO,t("ol_e"),"PRADO, consilium.europa.eu")}</ul>`}
+const PSEE="https://www.consilium.europa.eu/prado/en/prado-start-page.html";
+function links(c){const link=(u,a,b)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${a}<small lang="en" dir="ltr">${esc(b||new URL(u).hostname.replace("www.",""))}</small></a></li>`,v=VCHK[S.country];
+  return`<ul class="links">${c?(PCHK[c]?link(PCHK[c],t("ol_p")+": "+esc(names(c))):POWN[c]?link(POWN[c],esc(names(c))+": "+t("ol_a")):`<li><p class="box a">${t("ol_n")}</p></li>`):""}
+  ${v?link(v[1],t("ol_v")+": "+esc(names(S.country)),v[0]+", "+new URL(v[1]).hostname.replace("www.","")):""}${link(PSEE,t("ol_see"),"PRADO, consilium.europa.eu")}${c&&PCHK[c]===PRADO?"":link(PRADO,t("ol_e"),"PRADO, consilium.europa.eu")}</ul>`}
+function official(){return`<h2>${t("ol_h")}</h2><p class="muted">${t("ol_s")}</p><div class="lb"><span id="ocl">${t("ol_c")}</span><button type="button" class="ctry" id="oc" aria-labelledby="ocl oc"><span>${olc?esc(names(olc)):"–"}</span>${GLASS}</button></div>${links(olc)}`}
+/* beside one passport: its details ready to copy, and the sites of the country that issued it */
+function doubt(r){const l=[["w_pass",r.num],["w_dob",r.dob],["w_pexp",r.exp]].filter(x=>x[1]);
+  return`<div class="dbt stack"><h3>${t("ol_h")}</h3>${l.length?`<p class="muted">${t("cp_t")}</p><div class="cps">${l.map(([k,v])=>`<button type="button" data-cp="${esc(v)}"><span>${t(k)}</span><b><bdi>${esc(v)}</bdi></b></button>`).join("")}</div>`:""}${links(CC.includes(r.country)?r.country:"")}</div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-cp]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);toast(t("cp_ok")+": "+b.dataset.cp)}catch(x){const s=getSelection(),g=document.createRange();g.selectNodeContents(b.querySelector("bdi"));s.removeAllRanges();s.addRange(g)}});
 
 /* ---- Word and PDF files, scans and photos: who does each belong to? ---- */
 const DOCMAX=12;
