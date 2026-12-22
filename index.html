@@ -8,35 +8,8 @@
 <meta name="theme-color" content="#13233F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C4261D'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/%3E%3C/svg%3E">
 
-<!-- ######################################################################
-     آپ کی سیٹنگ: صرف اسی حصے میں تبدیلی کریں
-     YOUR SETTINGS: this is the only part you need to edit.
-     Write each value between the quotes "". Keep every comma.
-     To see what is working, open your site with ?check=1 at the end, for example
-     https://YOURNAME.github.io/YOURSITE/?check=1
-     ###################################################################### -->
-<script>
-window.SITE_SETTINGS = {
-  siteName:   "GlobeAid",      // English name
-  siteNameUr: "گلوب ایڈ",          // Urdu name
-
-  adminEmail: "",                 // YOUR Gmail. This Gmail is the owner: only it can open the key portal, see views and give access
-
-  googleMapsKey: "",              // Google Maps key: real hospital photos, missing phone numbers, true nearest hospitals
-
-  firebase: {                     // Firebase > Project settings > Your apps > Config
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
-  },
-
-  database: true                  // true = the key portal and the view counter use Firestore.
-                                  // To get the security rules: open ?check=1 and press "Copy rules"
-};
-</script>
+<!-- YOUR SETTINGS are in the small file config.js, next to this file. Edit that one, not this. -->
+<script src="config.js"></script>
 
 <!-- GOOGLE ADSENSE: paste the script Google gives you on the line below this one -->
 
@@ -1378,7 +1351,7 @@ async function runChecks(){
     <div class="grid"><button class="btn main" type="button" data-recheck>${L2("دوبارہ چیک کریں","Check again")}</button><button class="btn" type="button" data-close>${t("close")}</button><button class="btn wide" type="button" data-rules>${L2("Firestore کے rules کاپی کریں","Copy Firestore rules")}</button></div><textarea id="rulesBox" readonly hidden dir="ltr" rows="8" style="width:100%;margin-top:.6rem">${esc(rulesText())}</textarea>`};
   $("portal").open&&$("portal").close();if(!$("info").open)$("info").showModal();draw(true);
   const set=!!window.SITE_SETTINGS;
-  add(set?"ok":"bad",L2("سیٹنگ والا حصہ","Settings box"),set?L2("ٹھیک پڑھا جا رہا ہے۔","Reads correctly."):L2("سیٹنگ میں کوئی کوما یا \" رہ گیا ہے۔ فائل کے شروع میں دیکھیں۔","A comma or quote is missing in the settings box at the top of the file."));
+  add(set?"ok":"bad",L2("سیٹنگ والا حصہ","Settings box"),set?L2("ٹھیک پڑھا جا رہا ہے۔","Reads correctly."):L2("config.js نہیں ملی یا اس میں کوئی کوما یا \" رہ گیا ہے۔","config.js is missing, or a comma or quote is missing in it."));
   const h=DB.PK.rows.filter(r=>r[0]==="hospital");
   add("ok",L2("ڈائریکٹری","Directory"),L2(`${Object.keys(DB).length} ممالک۔ پاکستان کے ${h.length} ہسپتال، جن میں سے ${h.filter(r=>r[3]).length} کے فون نمبر موجود ہیں۔`,`${Object.keys(DB).length} countries. ${h.length} hospitals in Pakistan, ${h.filter(r=>r[3]).length} with a phone number.`));
   const ok1=q=>DB.PK.rows.some(r=>r[1]==="Nishtar Hospital"&&matches(r,terms(q)));
@@ -1688,7 +1661,7 @@ async function drawPortal(){
   $("portalHead").innerHTML=`<h2 id="portalTitle">${L2("کنٹرول پورٹل","Control portal")}</h2><p class="small muted"><bdi>${esc(S.user.email||"")}</bdi> (${isOwner()?L2("مالک","owner"):L2("ٹیم","team")})</p>
     <div class="chips" style="margin:.8rem 0 0">${tabs.map(([k,n])=>`<button type="button" data-pt="${k}" aria-pressed="${PT===k}">${n}</button>`).join("")}<button type="button" data-recheck>${L2("سسٹم چیک","System check")}</button><button type="button" data-pt="close">${t("close")}</button></div>`;
   const b=$("portalBody"), mine=PT;b.innerHTML=`<p class="muted">${L2("کھل رہا ہے...","Loading...")}</p>`;
-  if(!cloudOn()){b.innerHTML=`<p class="nonum">${L2("پورٹل چلانے کے لیے فائل کے شروع میں Firebase کی معلومات ڈالیں اور database کو true رکھیں۔","Fill in Firebase at the top of the file and keep database set to true to use the portal.")}</p>`;return}
+  if(!cloudOn()){b.innerHTML=`<p class="nonum">${L2("پورٹل چلانے کے لیے config.js میں Firebase کی معلومات ڈالیں اور database کو true رکھیں۔","Fill in Firebase in config.js and keep database set to true to use the portal.")}</p>`;return}
   try{
     const f=await loadFirebase();
     if(mine==="views"){

@@ -1,7 +1,7 @@
 /* Keeps a copy of the site on the phone, so the numbers open without internet.
    With internet, the newest version is always used. */
-const BOX = "globeaid-1";
-const FILES = ["./", "manifest.json", "icon-192.png", "icon-512.png"];
+const BOX = "globeaid-2";
+const FILES = ["./", "config.js", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
