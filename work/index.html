@@ -165,7 +165,7 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .app #head,.app #sub,.app #inst2,.app footer{display:none}.app #hero{padding-block:.5rem .75rem}.app .roles{margin-top:3.2rem}.app .top a{font-size:1.25rem}
 .dcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.dcs:empty{display:none}.dcs div{display:grid;gap:.3rem}.dcs img{width:100%;height:120px;object-fit:cover;border:1px solid var(--line);border-radius:6px}
 .pp{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.5rem .75rem;align-items:start;border-bottom:1px solid var(--line);padding-bottom:.7rem;overflow-wrap:anywhere}.pp small{display:block;font-weight:500;color:var(--mute)}.pp .up{color:#0B6B43}.pp .bad{color:var(--red)}.pp>label{grid-column:1/-1}.pp input{font-weight:700}
-.bar{height:6px;border-radius:3px;background:var(--steel);overflow:hidden}.bar i{display:block;height:100%;width:35%;background:var(--go);animation:run 1.2s ease-in-out infinite alternate}@keyframes run{to{margin-inline-start:65%}}
+.prog{height:6px;border-radius:3px;background:var(--steel);overflow:hidden}.prog i{display:block;height:100%;width:35%;background:var(--go);animation:run 1.2s ease-in-out infinite alternate}@keyframes run{to{margin-inline-start:65%}}
 .ctry{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-height:50px;border:1px solid #7D899C;border-radius:8px;background:#fff;color:var(--ink);padding:.4rem .8rem;font-weight:600;cursor:pointer;text-align:start}.ctry svg{flex:none;color:var(--go)}
 .place .ctry{flex:1 1 13rem;max-width:22rem;border:0;font-weight:750;font-size:1.1rem}
 .cp ul{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto;border-block:1px solid var(--line)}.cp li button{width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;cursor:pointer;padding:.45rem .5rem}.cp li button:hover,.cp li [aria-current]{background:var(--ground)}.cp small{display:block;color:var(--mute)}
@@ -1076,7 +1076,7 @@ function whose(o,rows=D.rows){const p=pnOf(o.pn),sure=o.ok!==false;
   if(rows.some(w=>near(w.name,o.name)&&!(sure&&clash(o,w))))return{how:"m_many",ask:1};
   return sure?{how:"m_new"}:{how:"m_many",ask:1}}
 async function importFiles(list){
-  const d=$("dlg"),busy=(i,n)=>{d.innerHTML=`<div class="stack"><p role="status"><b>${t("im_work")}</b> ${n>1?`<bdi>${i} / ${n}</bdi>`:""}</p><div class="bar"><i></i></div></div>`;if(!d.open)d.showModal()},ppl=[],left=[];const n=list.length;let i=0,after=0;
+  const d=$("dlg"),busy=(i,n)=>{d.innerHTML=`<div class="stack"><p role="status"><b>${t("im_work")}</b> ${n>1?`<bdi>${i} / ${n}</bdi>`:""}</p><div class="prog"><i></i></div></div>`;if(!d.open)d.showModal()},ppl=[],left=[];const n=list.length;let i=0,after=0;
   for(const f of list){busy(++i,n);
     try{
       if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic)$/i.test(f.name)){const nm=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\b(photo|pic|picture|image|copy|passport|visa)\b/ig," ").replace(/\(\d+\)|\s\d{1,2}$/g," ").trim(),byNo=D.rows.filter(w=>w.pn&&pnOf(f.name).includes(pnOf(w.pn))&&pnOf(w.pn).length>5),hint=byNo.length===1?{name:byNo[0].name,pn:byNo[0].pn}:/\p{L}{3}/u.test(nm)&&D.rows.some(w=>same(w.name,nm)||near(w.name,nm))?{name:nm}:null;
