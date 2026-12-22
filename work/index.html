@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlobeAid Work: free work hours, overtime and pay record for workers</title>
+<meta name="description" content="Write your work hours, count your overtime and pay, and check if an overseas job offer is real. Free, in 8 languages, works without internet, for workers in every country.">
+<link rel="canonical" href="https://globeaid.github.io/work/">
+<meta property="og:title" content="GlobeAid Work: free work hours, overtime and pay record for workers"><meta property="og:description" content="Write your work hours, count your overtime and pay, and check if an overseas job offer is real. Free, in 8 languages, works without internet, for workers in every country."><meta property="og:type" content="website"><meta property="og:url" content="https://globeaid.github.io/work/"><meta property="og:image" content="https://globeaid.github.io/work/icon-512.png">
+<meta name="theme-color" content="#FF7A1A">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{--ink:#13233F;--mute:#4D5B73;--line:#CBD3DF;--ground:#EDF0F4;--card:#fff;--vis:#FF7A1A;--visd:#B84300;--steel:#DDE3EA;--red:#B3261E;--redbg:#FCE9E7;--green:#0B6B43;--greenbg:#E3F3EB;--amberbg:#FFF1DC;
+--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Naskh Arabic","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Bengali","Nirmala UI",Tahoma,Arial,sans-serif;
+--num:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",var(--body)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.0625rem/1.5 var(--body);padding-bottom:5.5rem}
+html[lang=ur] body,html[lang=ar] body{line-height:1.75}
+html[lang=hi] body,html[lang=ne] body,html[lang=bn] body{line-height:1.65}
+.w{width:min(720px,100% - 2rem);margin-inline:auto}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(1.65rem,6.4vw,2.6rem);line-height:1.2;font-weight:800;text-wrap:balance}
+html[lang=ur] h1,html[lang=ar] h1{line-height:1.5}
+h2{font-size:1.3rem;line-height:1.35;font-weight:750}
+h3{font-size:1.06rem;line-height:1.45}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1A54BE;outline-offset:2px}
+/* the header is a work vest: orange with two reflective stripes */
+.vest{background:var(--vis)}#hero{padding-bottom:1.5rem}
+.top{display:flex;align-items:center;gap:.75rem;padding-block:.75rem}
+.top a{font-weight:800;text-decoration:none;font-size:1.1rem;margin-inline-end:auto}
+.top select{min-height:44px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 .5rem;max-width:11rem}
+.stripes{height:26px;border-block:8px solid var(--steel);background:var(--vis);box-shadow:0 0 0 1px rgba(19,35,63,.12)}
+.vest h1{padding-top:1.1rem}
+.vest p{margin-top:.5rem;max-width:34rem;font-weight:500}
+main section{padding-block:1.5rem}
+.stack{display:grid;gap:1rem}
+.btn{min-height:48px;border-radius:6px;border:2px solid var(--ink);background:#fff;padding:.5rem 1rem;font-weight:650;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn.k{background:var(--ink);color:#fff}
+.btn.small{min-height:44px;padding:.3rem .8rem;font-size:.95rem;border-width:1px}
+.btn.warn{border-color:var(--red);color:var(--red)}
+.punch{width:100%;min-height:112px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:1.6rem;cursor:pointer;display:grid;place-content:center;gap:.1rem;padding:1rem}
+.punch small{font-weight:500;font-size:1rem}
+.punch.on{background:var(--visd)}
+.punch b{font:700 2.4rem/1.1 var(--num);font-variant-numeric:tabular-nums;direction:ltr}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.row>*{flex:1 1 auto}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.sheet .hd{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:1rem;border-bottom:2px solid var(--ink)}
+.sheet .hd h2{flex:1 1 5rem}.sheet .hd input{flex:0 1 11.5rem;width:auto;min-width:0}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.sums div{padding:.75rem 1rem;border-inline-start:1px solid var(--line)}
+.sums div:first-child{border:0}
+.sums dt{font-size:.9rem;color:var(--mute)}
+.sums dd{margin:0;font:700 1.6rem/1.2 var(--num);font-variant-numeric:tabular-nums}
+.day{display:grid;grid-template-columns:4.2rem 1fr auto;gap:.75rem;align-items:center;width:100%;text-align:start;background:none;border:0;border-bottom:1px dashed var(--line);padding:.7rem 1rem;cursor:pointer;min-height:56px}
+.day:last-child{border-bottom:0}
+.day:hover{background:#F7F9FB}
+.day .d{font:700 1.25rem/1.1 var(--num);}
+.day .d small{display:block;font:500 .85rem/1.3 var(--body);color:var(--mute)}
+.day .i{min-width:0}
+.day .i span{display:block;overflow-wrap:anywhere;font-size:.93rem;color:var(--mute)}
+.day .t{text-align:end;font:700 1.15rem/1.2 var(--num);font-variant-numeric:tabular-nums}
+.day .t small{display:block;font:650 .85rem/1.3 var(--body);color:var(--visd)}
+.pad{padding:1rem}
+.muted{color:var(--mute);font-size:.97rem}
+label,.lb{display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
+input,select{min-height:48px;border:1px solid #7D899C;border-radius:6px;padding:.4rem .7rem;background:#fff;width:100%;font-weight:500}
+input[type=number]{font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
+.seg{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:#fff;font-weight:650;cursor:pointer;border-inline-start:1px solid var(--line)}
+.seg button:first-child{border:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.box{padding:.85rem 1rem;border-radius:4px;background:var(--steel)}
+.box.a{background:var(--amberbg)}.box.r{background:var(--redbg);color:#7A150F}.box.g{background:var(--greenbg);color:#074A2E}
+.box a{font-weight:600;overflow-wrap:anywhere}
+details{border:1px solid var(--line);background:var(--card);border-radius:4px}
+summary{padding:.8rem 1rem;font-weight:700;cursor:pointer;min-height:48px}
+details>div{padding:0 1rem 1rem}
+table{width:100%;border-collapse:collapse}
+td,th{padding:.55rem 0;border-bottom:1px solid var(--line);text-align:start;font-weight:500;vertical-align:top}
+td:last-child{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap;padding-inline-start:.75rem}
+.due{font:800 2.3rem/1.15 var(--num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.q{display:grid;gap:.6rem;padding:1rem;border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q .seg{max-width:16rem}
+.seg button.bad[aria-pressed=true]{background:var(--red)}
+.steps{padding-inline-start:1.4rem;display:grid;gap:.5rem;margin-top:.6rem}
+.hl{display:flex;gap:.75rem;align-items:flex-start;justify-content:space-between}
+.links{list-style:none;padding:0;display:grid}
+.links a{display:block;padding:.7rem 0;border-bottom:1px solid var(--line);font-weight:600}
+.links small{display:block;font-weight:500;color:var(--mute)}
+nav.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:2px solid var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.bar button{flex:1 1 0;max-width:180px;min-width:0;min-height:62px;border:0;background:none;font-weight:650;font-size:.92rem;line-height:1.25;cursor:pointer;display:grid;place-items:center;align-content:center;gap:.15rem;border-top:4px solid transparent;margin-top:-2px;padding:.2rem}
+nav.bar button[aria-current=page]{border-top-color:var(--vis);background:#FFF4EB}
+nav.bar svg{width:24px;height:24px}
+dialog{border:0;border-radius:8px;padding:1.25rem;width:min(460px,100% - 1.5rem);color:inherit;max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(19,35,63,.6)}
+#toast{position:fixed;inset-inline:1rem;bottom:5.2rem;margin:auto;width:fit-content;max-width:calc(100% - 2rem);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding-block:1.25rem 2rem;font-size:.95rem}
+footer .f{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+footer a{display:inline-block;padding:.5rem 0}
+[hidden]{display:none!important}
+#paper{display:none}
+@media(max-width:380px){.sums div{padding:.6rem}.sums dd{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;padding:0;font-size:11pt}body>*:not(#paper){display:none!important}#paper{display:block;padding:0}#paper td,#paper th{border:1px solid #999;padding:4px 6px;text-align:start;white-space:normal}#paper h1{font-size:16pt}#paper .sg{margin-top:28pt;display:flex;gap:40pt}#paper .sg span{flex:1;border-top:1px solid #000;padding-top:4pt}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="vest"><div class="w"><div class="top"><a href="./">GlobeAid Work</a><select id="lang" aria-label="Language"></select></div></div><div class="stripes"></div>
+<div class="w" id="hero"><h1 id="head">Your hours. Your pay. Your proof.</h1><p id="sub">Free, for workers in every country. Nothing you write leaves this phone.</p></div></header>
+<main id="main" class="w" tabindex="-1" style="outline:0"><section class="stack"><p>GlobeAid Work helps workers write down their hours, count overtime and pay, and check an overseas job offer before paying anyone. It needs JavaScript to run.</p></section></main>
+<div class="w" style="padding-bottom:1rem"><button class="btn" id="inst" type="button" hidden></button></div>
+<footer><div class="w"><div class="f"><a href="overtime-pay-by-country.html">Overtime pay by country</a><a href="fake-overseas-job-offers.html">How to spot a fake overseas job offer</a><a href="keep-your-own-work-record.html">Why you should keep your own work record</a><a href="about.html">About and privacy</a><a href="../">GlobeAid emergency numbers</a></div></div></footer>
+<nav class="bar" aria-label="GlobeAid Work"><button type="button" data-t="hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span></span></button><button type="button" data-t="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.500"/><circle cx="12" cy="12" r="2.500"/></svg><span></span></button><button type="button" data-t="job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 9l1.500 1.500L12.500 8M8.500 15.500l1.500 1.500 2.500-2.500M15 9.500h1.500M15 16h1.500"/></svg><span></span></button><button type="button" data-t="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21C7 17 4 13.500 4 9.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500c0 4-3 7.500-8 11.500z"/></svg><span></span></button></nav>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div><div id="paper"></div>
+<script>
+/* order: English, Urdu, Hindi, Bangla, Nepali, Arabic, Indonesian, Spanish */
+const L=["en","ur","hi","bn","ne","ar","id","es"];
+const LN=["English","اردو","हिन्दी","বাংলা","नेपाली","العربية","Bahasa Indonesia","Español"];
+const T={
+head:["Your hours. Your pay. Your proof.","آپ کے گھنٹے۔ آپ کی تنخواہ۔ آپ کا ثبوت۔","आपके घंटे। आपका वेतन। आपका सबूत।","আপনার ঘণ্টা। আপনার বেতন। আপনার প্রমাণ।","तपाईंको घण्टा। तपाईंको तलब। तपाईंको प्रमाण।","ساعاتك. أجرك. دليلك.","Jam kerjamu. Upahmu. Buktimu.","Tus horas. Tu pago. Tu prueba."],
+sub:["Free, for workers in every country. Nothing you write leaves this phone.","ہر ملک کے مزدوروں کے لیے مفت۔ آپ جو لکھیں، وہ اسی فون میں رہتا ہے۔","हर देश के मज़दूरों के लिए मुफ़्त। आप जो लिखते हैं वह इसी फ़ोन में रहता है।","সব দেশের শ্রমিকদের জন্য বিনামূল্যে। আপনি যা লেখেন তা এই ফোনেই থাকে।","हरेक देशका कामदारका लागि निःशुल्क। तपाईंले लेखेको कुरा यही फोनमा रहन्छ।","مجاني للعمال في كل بلد. ما تكتبه يبقى في هذا الهاتف.","Gratis untuk pekerja di semua negara. Yang kamu tulis tetap di ponsel ini.","Gratis para trabajadores de todos los países. Lo que escribes se queda en este teléfono."],
+t_hours:["Hours","گھنٹے","घंटे","ঘণ্টা","घण्टा","الساعات","Jam","Horas"],
+t_pay:["Pay","تنخواہ","वेतन","বেতন","तलब","الأجر","Upah","Pago"],
+t_job:["Job check","نوکری چیک","नौकरी जाँच","চাকরি যাচাই","जागिर जाँच","فحص الوظيفة","Cek kerja","Revisar empleo"],
+t_help:["Help","مدد","मदद","সাহায্য","सहयोग","مساعدة","Bantuan","Ayuda"],
+start:["Start work","کام شروع","काम शुरू","কাজ শুরু","काम सुरु","بدء العمل","Mulai kerja","Empezar trabajo"],
+stop:["Finish work","کام ختم","काम ख़त्म","কাজ শেষ","काम सकियो","إنهاء العمل","Selesai kerja","Terminar trabajo"],
+since:["Working since","کام شروع ہوا","काम शुरू हुआ","কাজ শুরু হয়েছে","काम सुरु भएको","بدأ العمل في","Mulai sejak","Trabajando desde"],
+addday:["Write a day by hand","دن خود لکھیں","दिन ख़ुद लिखें","নিজে একটি দিন লিখুন","दिन आफैं लेख्नुहोस्","اكتب يومًا بنفسك","Tulis hari sendiri","Anotar un día a mano"],
+date:["Date","تاریخ","तारीख","তারিখ","मिति","التاريخ","Tanggal","Fecha"],
+from:["Start","شروع","शुरू","শুরু","सुरु","البداية","Mulai","Inicio"],
+to:["Finish","ختم","ख़त्म","শেষ","अन्त्य","النهاية","Selesai","Fin"],
+brk:["Break (minutes)","وقفہ (منٹ)","ब्रेक (मिनट)","বিরতি (মিনিট)","विश्राम (मिनेट)","استراحة (دقائق)","Istirahat (menit)","Descanso (minutos)"],
+kind:["Kind of day","دن کی قسم","दिन का प्रकार","দিনের ধরন","दिनको प्रकार","نوع اليوم","Jenis hari","Tipo de día"],
+k_n:["Normal day","عام دن","सामान्य दिन","সাধারণ দিন","सामान्य दिन","يوم عادي","Hari biasa","Día normal"],
+k_r:["Rest day","چھٹی کا دن","साप्ताहिक छुट्टी","সাপ্তাহিক ছুটি","साप्ताहिक बिदा","يوم راحة","Hari libur mingguan","Día de descanso"],
+k_h:["Public holiday","سرکاری چھٹی","सरकारी छुट्टी","সরকারি ছুটি","सार्वजनिक बिदा","عطلة رسمية","Libur nasional","Día festivo"],
+note:["Note (place, boss, job)","نوٹ (جگہ، مالک، کام)","नोट (जगह, मालिक, काम)","নোট (জায়গা, মালিক, কাজ)","टिपोट (ठाउँ, मालिक, काम)","ملاحظة (المكان، المدير، العمل)","Catatan (tempat, bos, tugas)","Nota (lugar, jefe, tarea)"],
+save:["Save","محفوظ کریں","सेव करें","সংরক্ষণ করুন","सेभ गर्नुहोस्","حفظ","Simpan","Guardar"],
+cancel:["Cancel","رہنے دیں","रहने दें","বাতিল","रद्द","إلغاء","Batal","Cancelar"],
+del:["Delete this day","یہ دن مٹائیں","यह दिन हटाएँ","এই দিন মুছুন","यो दिन मेटाउनुहोस्","حذف هذا اليوم","Hapus hari ini","Borrar este día"],
+del2:["Tap again to delete","مٹانے کے لیے دوبارہ دبائیں","हटाने के लिए फिर दबाएँ","মুছতে আবার চাপুন","मेटाउन फेरि थिच्नुहोस्","اضغط مرة أخرى للحذف","Ketuk lagi untuk hapus","Toca otra vez para borrar"],
+card:["Time card","حاضری کارڈ","हाज़िरी कार्ड","হাজিরা কার্ড","हाजिरी कार्ड","بطاقة الدوام","Kartu jam kerja","Tarjeta de horas"],
+month:["Month","مہینہ","महीना","মাস","महिना","الشهر","Bulan","Mes"],
+total:["Total hours","کل گھنٹے","कुल घंटे","মোট ঘণ্টা","जम्मा घण्टा","مجموع الساعات","Total jam","Horas totales"],
+ot:["Overtime","اوور ٹائم","ओवरटाइम","ওভারটাইম","ओभरटाइम","ساعات إضافية","Lembur","Horas extra"],
+daysw:["Days worked","کام کے دن","काम के दिन","কাজের দিন","काम गरेका दिन","أيام العمل","Hari kerja","Días trabajados"],
+empty:["No days yet. Press Start work when your shift begins, or write a past day by hand.","ابھی کوئی دن نہیں لکھا۔ ڈیوٹی شروع ہو تو \"کام شروع\" دبائیں، یا پچھلا دن خود لکھیں۔","अभी कोई दिन नहीं है। शिफ़्ट शुरू हो तो \"काम शुरू\" दबाएँ, या पुराना दिन ख़ुद लिखें।","এখনও কোনো দিন নেই। শিফট শুরু হলে \"কাজ শুরু\" চাপুন, অথবা আগের দিন নিজে লিখুন।","अहिलेसम्म कुनै दिन छैन। सिफ्ट सुरु हुँदा \"काम सुरु\" थिच्नुहोस्, वा पुरानो दिन आफैं लेख्नुहोस्।","لا توجد أيام بعد. اضغط \"بدء العمل\" عند بداية دوامك، أو اكتب يومًا سابقًا بنفسك.","Belum ada hari. Tekan Mulai kerja saat sif dimulai, atau tulis hari yang lalu.","Aún no hay días. Pulsa Empezar trabajo al iniciar tu turno, o anota un día pasado."],
+print:["Print or save PDF","پرنٹ یا PDF","प्रिंट या PDF","প্রিন্ট বা PDF","प्रिन्ट वा PDF","طباعة أو PDF","Cetak atau PDF","Imprimir o PDF"],
+share:["Send summary","خلاصہ بھیجیں","सारांश भेजें","সারাংশ পাঠান","सारांश पठाउनुहोस्","إرسال الملخص","Kirim ringkasan","Enviar resumen"],
+csv:["Excel file (CSV)","Excel فائل (CSV)","Excel फ़ाइल (CSV)","Excel ফাইল (CSV)","Excel फाइल (CSV)","ملف Excel ‏(CSV)","Berkas Excel (CSV)","Archivo Excel (CSV)"],
+backup:["Save a copy","کاپی محفوظ کریں","कॉपी सेव करें","কপি রাখুন","प्रतिलिपि राख्नुहोस्","حفظ نسخة","Simpan salinan","Guardar copia"],
+restore:["Open a copy","کاپی کھولیں","कॉपी खोलें","কপি খুলুন","प्रतिलिपि खोल्नुहोस्","فتح نسخة","Buka salinan","Abrir copia"],
+backnote:["If you lose this phone or clear the browser, the record is gone. Save a copy every week and send it to someone you trust.","فون گم ہو جائے یا براؤزر صاف ہو جائے تو ریکارڈ ختم ہو جاتا ہے۔ ہر ہفتے کاپی محفوظ کر کے کسی بھروسے والے کو بھیج دیں۔","फ़ोन खो जाए या ब्राउज़र साफ़ हो जाए तो रिकॉर्ड चला जाता है। हर हफ़्ते कॉपी सेव करके किसी भरोसेमंद को भेजें।","ফোন হারালে বা ব্রাউজার পরিষ্কার করলে রেকর্ড চলে যায়। প্রতি সপ্তাহে কপি রেখে বিশ্বস্ত কাউকে পাঠান।","फोन हराए वा ब्राउजर सफा गरे रेकर्ड जान्छ। हरेक हप्ता प्रतिलिपि राखी विश्वासिलो मानिसलाई पठाउनुहोस्।","إذا ضاع الهاتف أو مُسح المتصفح يضيع السجل. احفظ نسخة كل أسبوع وأرسلها إلى شخص تثق به.","Jika ponsel hilang atau browser dibersihkan, catatan hilang. Simpan salinan tiap minggu dan kirim ke orang tepercaya.","Si pierdes el teléfono o limpias el navegador, el registro se pierde. Guarda una copia cada semana y envíala a alguien de confianza."],
+country:["Country where you work","جس ملک میں کام کرتے ہیں","जिस देश में काम करते हैं","যে দেশে কাজ করেন","काम गर्ने देश","بلد العمل","Negara tempat kerja","País donde trabajas"],
+paytype:["How you are paid","تنخواہ کیسے ملتی ہے","वेतन कैसे मिलता है","বেতন কীভাবে পান","तलब कसरी पाउनुहुन्छ","طريقة الدفع","Cara dibayar","Cómo te pagan"],
+p_m:["Monthly","ماہانہ","मासिक","মাসিক","मासिक","شهري","Bulanan","Mensual"],
+p_d:["Daily","روزانہ","रोज़ाना","দৈনিক","दैनिक","يومي","Harian","Diario"],
+p_h:["Hourly","فی گھنٹہ","प्रति घंटा","ঘণ্টা হিসাবে","प्रति घण्टा","بالساعة","Per jam","Por hora"],
+basic:["Basic wage","بنیادی تنخواہ","मूल वेतन","মূল বেতন","आधारभूत तलब","الأجر الأساسي","Upah pokok","Salario base"],
+allow:["Fixed allowances per month","ماہانہ مقررہ الاؤنس","मासिक तय भत्ते","মাসিক নির্দিষ্ট ভাতা","मासिक निश्चित भत्ता","البدلات الشهرية الثابتة","Tunjangan tetap per bulan","Complementos fijos al mes"],
+cur:["Currency","کرنسی","मुद्रा","মুদ্রা","मुद्रा","العملة","Mata uang","Moneda"],
+rates:["Rates used","ریٹ","दरें","হার","दर","المعدلات","Tarif yang dipakai","Tarifas usadas"],
+r_o:["Overtime ×","اوور ٹائم ×","ओवरटाइम ×","ওভারটাইম ×","ओभरटाइम ×","الإضافي ×","Lembur ×","Hora extra ×"],
+r_r:["Rest day ×","چھٹی کا دن ×","छुट्टी का दिन ×","ছুটির দিন ×","बिदाको दिन ×","يوم الراحة ×","Hari libur ×","Descanso ×"],
+r_h:["Holiday ×","سرکاری چھٹی ×","सरकारी छुट्टी ×","সরকারি ছুটি ×","सार्वजनिक बिदा ×","العطلة ×","Libur nasional ×","Festivo ×"],
+r_d:["Normal hours a day","روز کے عام گھنٹے","दिन के सामान्य घंटे","দিনে সাধারণ ঘণ্টা","दिनको सामान्य घण्टा","ساعات اليوم العادية","Jam normal per hari","Horas normales al día"],
+r_w:["Normal hours a week","ہفتے کے عام گھنٹے","हफ़्ते के सामान्य घंटे","সপ্তাহে সাধারণ ঘণ্টা","हप्ताको सामान्य घण्टा","ساعات الأسبوع العادية","Jam normal per minggu","Horas normales a la semana"],
+r_m:["Paid hours in a month","مہینے کے گھنٹے (حساب کے لیے)","महीने के घंटे (हिसाब के लिए)","মাসের ঘণ্টা (হিসাবের জন্য)","महिनाको घण्टा (हिसाबका लागि)","ساعات الشهر (للحساب)","Jam dibayar per bulan","Horas pagadas al mes"],
+resetr:["Use the country's rates again","ملک کے ریٹ دوبارہ لگائیں","देश की दरें फिर लगाएँ","দেশের হার আবার দিন","देशको दर फेरि राख्नुहोस्","استخدام معدلات البلد","Pakai lagi tarif negara","Usar otra vez las tarifas del país"],
+law:["Overtime law checked in December 2026. Read the source:","اوور ٹائم کا قانون دسمبر 2026 میں دیکھا گیا۔ ماخذ پڑھیں:","ओवरटाइम क़ानून दिसंबर 2026 में देखा गया। स्रोत पढ़ें:","ওভারটাইম আইন ডিসেম্বর ২০২৬-এ দেখা হয়েছে। উৎস পড়ুন:","ओभरटाइम कानून डिसेम्बर २०२६ मा हेरिएको। स्रोत पढ्नुहोस्:","تمت مراجعة قانون العمل الإضافي في ديسمبر 2026. اقرأ المصدر:","Aturan lembur diperiksa Desember 2026. Baca sumbernya:","Ley de horas extra revisada en diciembre de 2026. Lee la fuente:"],
+nolaw:["We have not checked this country's law yet. 1.25 is the lowest overtime rate in ILO Convention 30. Your law or contract may give more, so put your own rate here.","اس ملک کا قانون ہم نے ابھی نہیں دیکھا۔ 1.25 عالمی ادارہ محنت (ILO) کے کنونشن 30 کا کم از کم ریٹ ہے۔ آپ کا قانون یا معاہدہ زیادہ دے سکتا ہے، اس لیے اپنا ریٹ یہاں لکھیں۔","इस देश का क़ानून हमने अभी नहीं देखा। 1.25 ILO कन्वेंशन 30 की सबसे कम दर है। आपका क़ानून या अनुबंध ज़्यादा दे सकता है, इसलिए अपनी दर यहाँ लिखें।","এই দেশের আইন আমরা এখনও দেখিনি। ১.২৫ হলো ILO কনভেনশন ৩০-এর সর্বনিম্ন হার। আপনার আইন বা চুক্তি বেশি দিতে পারে, তাই নিজের হার লিখুন।","यो देशको कानून हामीले अझै हेरेका छैनौं। १.२५ ILO महासन्धि ३० को न्यूनतम दर हो। तपाईंको कानून वा सम्झौताले बढी दिन सक्छ, त्यसैले आफ्नो दर यहाँ लेख्नुहोस्।","لم نراجع قانون هذا البلد بعد. 1.25 هو أدنى معدل في اتفاقية منظمة العمل الدولية رقم 30. قد يمنحك القانون أو العقد أكثر، فاكتب معدلك هنا.","Kami belum memeriksa hukum negara ini. 1,25 adalah tarif lembur terendah dalam Konvensi ILO 30. Hukum atau kontrakmu bisa lebih tinggi, jadi isi tarifmu sendiri.","Aún no hemos revisado la ley de este país. 1,25 es la tarifa mínima del Convenio 30 de la OIT. Tu ley o contrato puede dar más, así que pon tu propia tarifa."],
+n_basic:["The law counts overtime on the basic wage, without allowances.","قانون اوور ٹائم بنیادی تنخواہ پر گنتا ہے، الاؤنس کے بغیر۔","क़ानून ओवरटाइम मूल वेतन पर गिनता है, भत्तों के बिना।","আইন মূল বেতনের ওপর ওভারটাইম ধরে, ভাতা ছাড়া।","कानूनले ओभरटाइम आधारभूत तलबमा गन्छ, भत्ता बाहेक।","يحسب القانون الإضافي على الأجر الأساسي دون البدلات.","Hukum menghitung lembur dari upah pokok, tanpa tunjangan.","La ley calcula la hora extra sobre el salario base, sin complementos."],
+n_night:["Night overtime must be paid more: 1.5 or higher.","رات کا اوور ٹائم زیادہ ہوتا ہے: 1.5 یا اس سے اوپر۔","रात का ओवरटाइम ज़्यादा होता है: 1.5 या उससे ऊपर।","রাতের ওভারটাইম বেশি: ১.৫ বা তার ওপরে।","रातको ओभरटाइम बढी हुन्छ: १.५ वा सोभन्दा माथि।","العمل الإضافي ليلًا أجره أعلى: 1.5 أو أكثر.","Lembur malam dibayar lebih: 1,5 atau lebih.","La hora extra nocturna se paga más: 1,5 o más."],
+n_area:["Rules change by state or province. Check yours.","ہر ریاست یا صوبے کا قاعدہ الگ ہے۔ اپنا دیکھ لیں۔","हर राज्य या प्रांत का नियम अलग है। अपना देख लें।","রাজ্য বা প্রদেশ অনুযায়ী নিয়ম আলাদা। নিজেরটা দেখুন।","राज्य वा प्रान्तअनुसार नियम फरक छ। आफ्नो हेर्नुहोस्।","تختلف القواعد حسب الولاية أو المقاطعة. تحقق من منطقتك.","Aturan berbeda tiap negara bagian atau provinsi. Cek daerahmu.","Las reglas cambian según el estado o la provincia. Revisa la tuya."],
+n_contract:["The law sets no overtime rate here. Your contract decides, so put its rate above.","یہاں قانون اوور ٹائم کا ریٹ مقرر نہیں کرتا۔ معاہدہ طے کرتا ہے، اس کا ریٹ اوپر لکھیں۔","यहाँ क़ानून ओवरटाइम की दर तय नहीं करता। अनुबंध तय करता है, उसकी दर ऊपर लिखें।","এখানে আইন ওভারটাইমের হার ঠিক করে না। চুক্তি ঠিক করে, সেই হার ওপরে লিখুন।","यहाँ कानूनले ओभरटाइम दर तोक्दैन। सम्झौताले तोक्छ, त्यो दर माथि लेख्नुहोस्।","لا يحدد القانون هنا معدلًا للإضافي. العقد هو الذي يحدده، فاكتب معدله أعلاه.","Hukum di sini tidak menetapkan tarif lembur. Kontrak yang menentukan, isi tarifnya di atas.","Aquí la ley no fija tarifa de hora extra. La decide tu contrato; pon su tarifa arriba."],
+n_limit:["Some workers are not covered, for example above a salary limit.","کچھ ملازم اس میں شامل نہیں، مثلاً ایک حد سے زیادہ تنخواہ والے۔","कुछ कर्मचारी इसमें शामिल नहीं, जैसे एक सीमा से ज़्यादा वेतन वाले।","কিছু কর্মী এর আওতায় নেই, যেমন নির্দিষ্ট সীমার বেশি বেতনের।","केही कामदार यसमा पर्दैनन्, जस्तै सीमाभन्दा बढी तलब हुने।","بعض العمال غير مشمولين، مثل من يتجاوز راتبهم حدًا معينًا.","Sebagian pekerja tidak tercakup, misalnya di atas batas gaji tertentu.","Algunos trabajadores no están cubiertos, por ejemplo por encima de cierto salario."],
+due:["You should get about","آپ کو تقریباً ملنا چاہیے","आपको लगभग मिलना चाहिए","আপনার প্রায় পাওয়া উচিত","तपाईंले करिब पाउनुपर्ने","يجب أن تحصل على نحو","Seharusnya kamu terima sekitar","Deberías recibir cerca de"],
+base:["Normal pay","عام تنخواہ","सामान्य वेतन","সাধারণ বেতন","सामान्य तलब","الأجر العادي","Upah biasa","Pago normal"],
+ded:["Agreed deductions","طے شدہ کٹوتی","तय कटौती","সম্মত কর্তন","सहमत कट्टी","الخصومات المتفق عليها","Potongan yang disepakati","Descuentos acordados"],
+got:["Money you received","جو رقم ملی","जो पैसा मिला","যে টাকা পেয়েছেন","पाएको रकम","المبلغ الذي استلمته","Uang yang diterima","Dinero que recibiste"],
+short:["Short by about","تقریباً کم ملا","लगभग कम मिला","প্রায় কম পেয়েছেন","करिब कम पाउनुभयो","النقص نحو","Kurang sekitar","Falta cerca de"],
+okpay:["This matches or is more than the estimate.","یہ اندازے کے برابر یا زیادہ ہے۔","यह अनुमान के बराबर या ज़्यादा है।","এটি হিসাবের সমান বা বেশি।","यो अनुमानसँग बराबर वा बढी छ।","هذا يساوي التقدير أو يزيد عليه.","Ini sama dengan atau lebih dari perkiraan.","Coincide con la estimación o la supera."],
+est:["This is an estimate, not legal advice. It assumes you worked the full month, and it does not know about tax, night pay or absence.","یہ اندازہ ہے، قانونی مشورہ نہیں۔ اس میں مانا گیا ہے کہ آپ نے پورا مہینہ کام کیا۔ ٹیکس، رات کا الاؤنس اور غیر حاضری شامل نہیں۔","यह अनुमान है, क़ानूनी सलाह नहीं। इसमें माना गया है कि आपने पूरा महीना काम किया। टैक्स, रात का भत्ता और ग़ैरहाज़िरी शामिल नहीं।","এটি আনুমানিক হিসাব, আইনি পরামর্শ নয়। ধরা হয়েছে আপনি পুরো মাস কাজ করেছেন। কর, রাতের ভাতা ও অনুপস্থিতি ধরা নেই।","यो अनुमान हो, कानुनी सल्लाह होइन। पूरा महिना काम गरेको मानिएको छ। कर, रातको भत्ता र अनुपस्थिति समावेश छैन।","هذا تقدير وليس استشارة قانونية. يفترض أنك عملت الشهر كاملًا، ولا يشمل الضريبة أو بدل الليل أو الغياب.","Ini perkiraan, bukan nasihat hukum. Dianggap kamu bekerja sebulan penuh; pajak, tunjangan malam dan absen tidak dihitung.","Es una estimación, no asesoría legal. Supone que trabajaste el mes completo y no incluye impuestos, nocturnidad ni ausencias."],
+needwage:["Write your wage above to see the total.","کل دیکھنے کے لیے اوپر تنخواہ لکھیں۔","कुल देखने के लिए ऊपर वेतन लिखें।","মোট দেখতে ওপরে বেতন লিখুন।","जम्मा हेर्न माथि तलब लेख्नुहोस्।","اكتب أجرك أعلاه لترى المجموع.","Tulis upahmu di atas untuk melihat total.","Escribe tu salario arriba para ver el total."],
+jobh:["Is this job offer real?","کیا یہ نوکری اصلی ہے؟","क्या यह नौकरी असली है?","এই চাকরি কি আসল?","यो जागिर साँचो हो?","هل عرض العمل هذا حقيقي؟","Apakah tawaran kerja ini asli?","¿Es real esta oferta de trabajo?"],
+jobs:["Answer before you pay money or give your passport.","پیسے یا پاسپورٹ دینے سے پہلے جواب دیں۔","पैसे या पासपोर्ट देने से पहले जवाब दें।","টাকা বা পাসপোর্ট দেওয়ার আগে উত্তর দিন।","पैसा वा राहदानी दिनुअघि जवाफ दिनुहोस्।","أجب قبل أن تدفع مالًا أو تسلّم جوازك.","Jawab sebelum membayar atau memberi paspor.","Responde antes de pagar o entregar tu pasaporte."],
+yes:["Yes","ہاں","हाँ","হ্যাঁ","हो","نعم","Ya","Sí"],
+no:["No","نہیں","नहीं","না","होइन","لا","Tidak","No"],
+q1:["Do they ask you to pay for the job, the visa or a “refundable” deposit?","کیا وہ نوکری، ویزے یا \"واپس ملنے والی\" رقم کے پیسے مانگتے ہیں؟","क्या वे नौकरी, वीज़ा या \"वापस मिलने वाली\" रक़म के पैसे माँगते हैं?","তারা কি চাকরি, ভিসা বা \"ফেরতযোগ্য\" জামানতের টাকা চায়?","के उनीहरू जागिर, भिसा वा \"फिर्ता हुने\" धरौटीको पैसा माग्छन्?","هل يطلبون منك دفع مال مقابل الوظيفة أو التأشيرة أو «تأمين مسترد»؟","Apakah mereka minta uang untuk pekerjaan, visa, atau deposit yang “bisa kembali”?","¿Te piden pagar por el empleo, la visa o un depósito “reembolsable”?"],
+q2:["Do they refuse to give a written contract you can read before travel?","کیا وہ سفر سے پہلے ایسا لکھا ہوا معاہدہ نہیں دیتے جو آپ پڑھ سکیں؟","क्या वे सफ़र से पहले ऐसा लिखित अनुबंध नहीं देते जो आप पढ़ सकें?","যাত্রার আগে পড়তে পারেন এমন লিখিত চুক্তি দিতে কি তারা অস্বীকার করে?","यात्राअघि पढ्न सक्ने लिखित सम्झौता दिन के उनीहरू मान्दैनन्?","هل يرفضون إعطاءك عقدًا مكتوبًا تفهمه قبل السفر؟","Apakah mereka menolak memberi kontrak tertulis yang bisa kamu baca sebelum berangkat?","¿Se niegan a darte antes del viaje un contrato escrito que puedas leer?"],
+q3:["Do they say you will travel on a visit or tourist visa?","کیا وہ کہتے ہیں کہ آپ وزٹ یا سیاحتی ویزے پر جائیں گے؟","क्या वे कहते हैं कि आप विज़िट या टूरिस्ट वीज़ा पर जाएँगे?","তারা কি বলে আপনি ভিজিট বা ট্যুরিস্ট ভিসায় যাবেন?","के उनीहरू भिजिट वा पर्यटक भिसामा जाने भन्छन्?","هل يقولون إنك ستسافر بتأشيرة زيارة أو سياحة؟","Apakah mereka bilang kamu berangkat dengan visa kunjungan atau turis?","¿Dicen que viajarás con visa de visita o turista?"],
+q4:["Do they avoid giving the agency's government licence number?","کیا وہ ایجنسی کا سرکاری لائسنس نمبر دینے سے بچتے ہیں؟","क्या वे एजेंसी का सरकारी लाइसेंस नंबर देने से बचते हैं?","তারা কি এজেন্সির সরকারি লাইসেন্স নম্বর দিতে এড়িয়ে যায়?","के उनीहरू एजेन्सीको सरकारी इजाजतपत्र नम्बर दिन पन्छिन्छन्?","هل يتجنبون إعطاءك رقم الترخيص الحكومي للمكتب؟","Apakah mereka menghindar saat ditanya nomor izin resmi agen?","¿Evitan darte el número de licencia oficial de la agencia?"],
+q5:["Do you know them only from WhatsApp, TikTok, Facebook or Telegram?","کیا آپ انہیں صرف WhatsApp، TikTok، Facebook یا Telegram سے جانتے ہیں؟","क्या आप उन्हें सिर्फ़ WhatsApp, TikTok, Facebook या Telegram से जानते हैं?","আপনি কি তাদের শুধু WhatsApp, TikTok, Facebook বা Telegram থেকে চেনেন?","के तपाईं उनीहरूलाई WhatsApp, TikTok, Facebook वा Telegram बाट मात्र चिन्नुहुन्छ?","هل تعرفهم فقط من واتساب أو تيك توك أو فيسبوك أو تيليغرام؟","Apakah kamu mengenal mereka hanya dari WhatsApp, TikTok, Facebook atau Telegram?","¿Solo los conoces por WhatsApp, TikTok, Facebook o Telegram?"],
+q6:["Is the pay much higher than others get for the same job?","کیا تنخواہ اسی کام کی عام تنخواہ سے بہت زیادہ بتائی گئی ہے؟","क्या वेतन उसी काम के आम वेतन से बहुत ज़्यादा बताया गया है?","একই কাজের সাধারণ বেতনের চেয়ে কি অনেক বেশি বলা হয়েছে?","के तलब उही कामको सामान्य तलबभन्दा धेरै बढी भनिएको छ?","هل الأجر أعلى بكثير مما يحصل عليه غيرك في العمل نفسه؟","Apakah upahnya jauh lebih tinggi dari biasanya untuk kerja yang sama?","¿El pago es mucho más alto que lo normal para ese trabajo?"],
+q7:["Do they hurry you: “pay today or lose the place”?","کیا وہ جلدی کرواتے ہیں: \"آج پیسے دو ورنہ جگہ گئی\"؟","क्या वे जल्दी कराते हैं: \"आज पैसे दो वरना जगह गई\"?","তারা কি তাড়া দেয়: \"আজ টাকা দিন, না হলে সুযোগ শেষ\"?","के उनीहरू हतार गराउँछन्: \"आजै तिर्नुस् नत्र मौका गयो\"?","هل يستعجلونك: «ادفع اليوم أو تخسر المكان»؟","Apakah mereka mendesak: “bayar hari ini atau hilang”?","¿Te apuran: “paga hoy o pierdes el puesto”?"],
+q8:["Do they want to keep your passport?","کیا وہ آپ کا پاسپورٹ اپنے پاس رکھنا چاہتے ہیں؟","क्या वे आपका पासपोर्ट अपने पास रखना चाहते हैं?","তারা কি আপনার পাসপোর্ট নিজেদের কাছে রাখতে চায়?","के उनीहरू तपाईंको राहदानी आफूसँग राख्न चाहन्छन्?","هل يريدون الاحتفاظ بجواز سفرك؟","Apakah mereka mau menyimpan paspormu?","¿Quieren quedarse con tu pasaporte?"],
+q9:["Do they tell you to lie to airport officers or hide it from family?","کیا وہ ایئرپورٹ افسر سے جھوٹ بولنے یا گھر والوں سے چھپانے کو کہتے ہیں؟","क्या वे एयरपोर्ट अधिकारी से झूठ बोलने या घरवालों से छिपाने को कहते हैं?","তারা কি বিমানবন্দরে মিথ্যা বলতে বা পরিবারের কাছে গোপন রাখতে বলে?","के उनीहरू विमानस्थलमा झूट बोल्न वा परिवारबाट लुकाउन भन्छन्?","هل يطلبون منك الكذب على موظفي المطار أو إخفاء الأمر عن أهلك؟","Apakah mereka menyuruhmu berbohong ke petugas bandara atau merahasiakan dari keluarga?","¿Te dicen que mientas en el aeropuerto o lo ocultes a tu familia?"],
+q10:["Must the money go to a person's own account, gift card or crypto?","کیا رقم کسی بندے کے ذاتی اکاؤنٹ، گفٹ کارڈ یا کرپٹو میں بھیجنی ہے؟","क्या पैसा किसी के निजी खाते, गिफ़्ट कार्ड या क्रिप्टो में भेजना है?","টাকা কি কারও ব্যক্তিগত অ্যাকাউন্ট, গিফট কার্ড বা ক্রিপ্টোতে পাঠাতে হবে?","के पैसा कसैको निजी खाता, गिफ्ट कार्ड वा क्रिप्टोमा पठाउनुपर्छ?","هل يجب إرسال المال إلى حساب شخصي أو بطاقة هدايا أو عملة رقمية؟","Apakah uang harus dikirim ke rekening pribadi, kartu hadiah atau kripto?","¿El dinero debe ir a una cuenta personal, tarjeta regalo o cripto?"],
+left:["Questions left","سوال باقی","सवाल बाक़ी","প্রশ্ন বাকি","प्रश्न बाँकी","أسئلة متبقية","Pertanyaan tersisa","Preguntas restantes"],
+signs:["Danger signs","خطرے کی نشانیاں","ख़तरे के निशान","বিপদের লক্ষণ","खतराका संकेत","علامات خطر","Tanda bahaya","Señales de peligro"],
+res0:["No danger sign in your answers. That does not prove the job is real. Check the agency's licence below, and call the company on the number from its own website.","آپ کے جوابوں میں خطرے کی نشانی نہیں ملی۔ اس سے یہ ثابت نہیں ہوتا کہ نوکری اصلی ہے۔ نیچے ایجنسی کا لائسنس چیک کریں، اور کمپنی کو اس کی اپنی ویب سائٹ والے نمبر پر فون کریں۔","आपके जवाबों में ख़तरे का निशान नहीं मिला। इससे साबित नहीं होता कि नौकरी असली है। नीचे एजेंसी का लाइसेंस देखें, और कंपनी को उसकी अपनी वेबसाइट वाले नंबर पर फ़ोन करें।","আপনার উত্তরে বিপদের লক্ষণ নেই। এতে প্রমাণ হয় না যে চাকরি আসল। নিচে এজেন্সির লাইসেন্স যাচাই করুন, আর কোম্পানির নিজের ওয়েবসাইটের নম্বরে ফোন করুন।","तपाईंको जवाफमा खतराको संकेत छैन। यसले जागिर साँचो भन्ने प्रमाणित गर्दैन। तल एजेन्सीको इजाजतपत्र जाँच्नुहोस्, र कम्पनीको आफ्नै वेबसाइटको नम्बरमा फोन गर्नुहोस्।","لا توجد علامة خطر في إجاباتك. هذا لا يثبت أن الوظيفة حقيقية. تحقق من ترخيص المكتب أدناه، واتصل بالشركة على الرقم الموجود في موقعها الرسمي.","Tidak ada tanda bahaya dalam jawabanmu. Itu belum membuktikan pekerjaannya asli. Cek izin agen di bawah, dan telepon perusahaan lewat nomor di situs resminya.","No hay señales de peligro en tus respuestas. Eso no prueba que el empleo sea real. Revisa la licencia de la agencia abajo y llama a la empresa al número de su propia web."],
+res1:["Stop and check first. Do not pay until a government office confirms the agency and the job.","رکیں اور پہلے تصدیق کریں۔ جب تک سرکاری دفتر ایجنسی اور نوکری کی تصدیق نہ کرے، پیسے نہ دیں۔","रुकें और पहले जाँचें। जब तक सरकारी दफ़्तर एजेंसी और नौकरी की पुष्टि न करे, पैसे न दें।","থামুন, আগে যাচাই করুন। সরকারি অফিস এজেন্সি ও চাকরি নিশ্চিত না করা পর্যন্ত টাকা দেবেন না।","रोकिनुहोस् र पहिले जाँच्नुहोस्। सरकारी कार्यालयले एजेन्सी र जागिर पुष्टि नगरेसम्म पैसा नदिनुहोस्।","توقف وتحقق أولًا. لا تدفع حتى تؤكد جهة حكومية المكتب والوظيفة.","Berhenti dan cek dulu. Jangan bayar sampai kantor pemerintah memastikan agen dan pekerjaannya.","Detente y verifica primero. No pagues hasta que una oficina del gobierno confirme la agencia y el empleo."],
+res2:["This looks dangerous. Do not pay, do not give your passport, and do not travel. Keep the messages and report them.","یہ خطرناک لگتا ہے۔ پیسے نہ دیں، پاسپورٹ نہ دیں اور سفر نہ کریں۔ پیغام سنبھال کر رکھیں اور شکایت کریں۔","यह ख़तरनाक लगता है। पैसे न दें, पासपोर्ट न दें और सफ़र न करें। संदेश सँभालकर रखें और शिकायत करें।","এটি বিপজ্জনক মনে হচ্ছে। টাকা দেবেন না, পাসপোর্ট দেবেন না, যাত্রা করবেন না। বার্তাগুলো রেখে অভিযোগ করুন।","यो खतरनाक देखिन्छ। पैसा नदिनुहोस्, राहदानी नदिनुहोस्, यात्रा नगर्नुहोस्। सन्देश जोगाएर उजुरी गर्नुहोस्।","يبدو هذا خطيرًا. لا تدفع، ولا تسلّم جوازك، ولا تسافر. احتفظ بالرسائل وأبلغ عنها.","Ini tampak berbahaya. Jangan bayar, jangan serahkan paspor, jangan berangkat. Simpan pesannya dan laporkan.","Esto parece peligroso. No pagues, no entregues tu pasaporte y no viajes. Guarda los mensajes y denúncialo."],
+again:["Start again","دوبارہ شروع کریں","फिर से शुरू करें","আবার শুরু করুন","फेरि सुरु गर्नुहोस्","ابدأ من جديد","Ulangi","Empezar de nuevo"],
+lic:["Check the agency on the government list","ایجنسی کو سرکاری لسٹ میں دیکھیں","एजेंसी को सरकारी सूची में देखें","সরকারি তালিকায় এজেন্সি দেখুন","सरकारी सूचीमा एजेन्सी हेर्नुहोस्","تحقق من المكتب في القائمة الحكومية","Cek agen di daftar pemerintah","Busca la agencia en la lista oficial"],
+licn:["Other countries: ask your own labour ministry for its list of licensed agencies.","باقی ملک: اپنی وزارتِ محنت سے لائسنس یافتہ ایجنسیوں کی لسٹ مانگیں۔","बाक़ी देश: अपने श्रम मंत्रालय से लाइसेंस वाली एजेंसियों की सूची माँगें।","অন্য দেশ: নিজের শ্রম মন্ত্রণালয়ের কাছে লাইসেন্সধারী এজেন্সির তালিকা চান।","अन्य देश: आफ्नो श्रम मन्त्रालयसँग इजाजतपत्र पाएका एजेन्सीको सूची माग्नुहोस्।","البلدان الأخرى: اطلب من وزارة العمل في بلدك قائمة المكاتب المرخصة.","Negara lain: minta daftar agen berizin ke kementerian tenaga kerja negaramu.","Otros países: pide a tu ministerio de trabajo la lista de agencias con licencia."],
+h1:["You were not paid, or paid less","تنخواہ نہیں ملی یا کم ملی","वेतन नहीं मिला या कम मिला","বেতন পাননি বা কম পেয়েছেন","तलब पाउनुभएन वा कम पाउनुभयो","لم تستلم أجرك أو استلمته ناقصًا","Upah tidak dibayar atau kurang","No te pagaron o te pagaron menos"],
+h1s:["Print your time card and pay sheet from this app.|Ask the employer in writing, even a message, and keep the answer.|Keep photos of your contract, pay slips and work ID.|Go to the labour office of the country where you work. Complaining there is usually free.|If you are afraid, first call your embassy or a workers' group.","اس ایپ سے حاضری کارڈ اور تنخواہ کا حساب پرنٹ کریں۔|مالک سے لکھ کر پوچھیں، چاہے میسج ہو، اور جواب سنبھالیں۔|معاہدے، تنخواہ کی پرچی اور کام کے کارڈ کی تصویریں رکھیں۔|جس ملک میں کام کرتے ہیں وہاں کے لیبر دفتر جائیں۔ شکایت عموماً مفت ہوتی ہے۔|ڈر ہو تو پہلے اپنے سفارت خانے یا مزدوروں کی تنظیم کو فون کریں۔","इस ऐप से हाज़िरी कार्ड और वेतन का हिसाब प्रिंट करें।|मालिक से लिखकर पूछें, चाहे मैसेज हो, और जवाब सँभालें।|अनुबंध, वेतन पर्ची और काम के कार्ड की फ़ोटो रखें।|जिस देश में काम करते हैं वहाँ के श्रम दफ़्तर जाएँ। शिकायत आम तौर पर मुफ़्त होती है।|डर हो तो पहले अपने दूतावास या मज़दूर संगठन को फ़ोन करें।","এই অ্যাপ থেকে হাজিরা কার্ড ও বেতনের হিসাব প্রিন্ট করুন।|মালিককে লিখে জিজ্ঞাসা করুন, মেসেজ হলেও চলবে, উত্তর রেখে দিন।|চুক্তি, বেতন স্লিপ ও কাজের কার্ডের ছবি রাখুন।|যে দেশে কাজ করেন সেখানকার শ্রম অফিসে যান। অভিযোগ সাধারণত বিনামূল্যে।|ভয় পেলে আগে নিজের দূতাবাস বা শ্রমিক সংগঠনে ফোন করুন।","यो एपबाट हाजिरी कार्ड र तलबको हिसाब प्रिन्ट गर्नुहोस्।|मालिकलाई लेखेर सोध्नुहोस्, सन्देश भए पनि हुन्छ, र जवाफ राख्नुहोस्।|सम्झौता, तलब पर्ची र काम गर्ने कार्डको फोटो राख्नुहोस्।|काम गर्ने देशको श्रम कार्यालय जानुहोस्। उजुरी प्रायः निःशुल्क हुन्छ।|डर लागे पहिले आफ्नो दूतावास वा कामदार संगठनलाई फोन गर्नुहोस्।","اطبع بطاقة الدوام وكشف الأجر من هذا التطبيق.|اسأل صاحب العمل كتابةً، ولو برسالة، واحتفظ بالرد.|احتفظ بصور العقد وقسائم الراتب وبطاقة العمل.|اذهب إلى مكتب العمل في البلد الذي تعمل فيه. الشكوى مجانية عادةً.|إذا كنت خائفًا فاتصل أولًا بسفارتك أو بمنظمة عمالية.","Cetak kartu jam dan hitungan upah dari aplikasi ini.|Tanya majikan secara tertulis, lewat pesan pun boleh, dan simpan jawabannya.|Simpan foto kontrak, slip gaji dan kartu kerja.|Datangi kantor tenaga kerja di negara tempatmu bekerja. Mengadu biasanya gratis.|Jika takut, telepon dulu kedutaanmu atau organisasi pekerja.","Imprime tu tarjeta de horas y tu cuenta de pago desde esta app.|Pregunta al empleador por escrito, aunque sea un mensaje, y guarda la respuesta.|Guarda fotos del contrato, recibos de pago y credencial de trabajo.|Ve a la oficina de trabajo del país donde trabajas. Denunciar suele ser gratis.|Si tienes miedo, llama primero a tu embajada o a una organización de trabajadores."],
+h2:["Someone took your passport, or you cannot leave","کسی نے پاسپورٹ لے لیا یا آپ جا نہیں سکتے","किसी ने पासपोर्ट ले लिया या आप जा नहीं सकते","কেউ পাসপোর্ট নিয়ে নিয়েছে বা আপনি যেতে পারছেন না","कसैले राहदानी लियो वा तपाईं जान सक्नुहुन्न","أخذ أحدهم جوازك أو لا تستطيع المغادرة","Paspormu diambil, atau kamu tidak bisa pergi","Te quitaron el pasaporte o no puedes irte"],
+h2s:["In danger now? Call the police number of the country you are in.|Call your embassy. They can help with a new travel document.|Send your location to someone you trust.|Do not sign a paper you cannot read.|Keep a photo of your passport and visa where only you can open it.","ابھی خطرہ ہے؟ جس ملک میں ہیں وہاں کی پولیس کو فون کریں۔|اپنے سفارت خانے کو فون کریں۔ وہ نئے سفری کاغذ میں مدد کر سکتے ہیں۔|اپنی لوکیشن کسی بھروسے والے کو بھیجیں۔|جو کاغذ پڑھ نہ سکیں اس پر دستخط نہ کریں۔|پاسپورٹ اور ویزے کی تصویر ایسی جگہ رکھیں جو صرف آپ کھول سکیں۔","अभी ख़तरा है? जिस देश में हैं वहाँ की पुलिस को फ़ोन करें।|अपने दूतावास को फ़ोन करें। वे नए यात्रा काग़ज़ में मदद कर सकते हैं।|अपनी लोकेशन किसी भरोसेमंद को भेजें।|जो काग़ज़ पढ़ न सकें उस पर दस्तख़त न करें।|पासपोर्ट और वीज़ा की फ़ोटो ऐसी जगह रखें जो सिर्फ़ आप खोल सकें।","এখন বিপদে? যে দেশে আছেন সেখানকার পুলিশে ফোন করুন।|নিজের দূতাবাসে ফোন করুন। নতুন ভ্রমণ কাগজে তারা সাহায্য করতে পারে।|বিশ্বস্ত কাউকে নিজের লোকেশন পাঠান।|যে কাগজ পড়তে পারেন না তাতে সই করবেন না।|পাসপোর্ট ও ভিসার ছবি এমন জায়গায় রাখুন যা শুধু আপনি খুলতে পারেন।","अहिले खतरामा हुनुहुन्छ? भएको देशको प्रहरीलाई फोन गर्नुहोस्।|आफ्नो दूतावासलाई फोन गर्नुहोस्। नयाँ यात्रा कागजमा मद्दत गर्न सक्छन्।|विश्वासिलो मानिसलाई आफ्नो लोकेसन पठाउनुहोस्।|पढ्न नसक्ने कागजमा सही नगर्नुहोस्।|राहदानी र भिसाको फोटो आफूले मात्र खोल्न सक्ने ठाउँमा राख्नुहोस्।","في خطر الآن؟ اتصل بشرطة البلد الذي أنت فيه.|اتصل بسفارتك. يمكنها المساعدة في وثيقة سفر جديدة.|أرسل موقعك إلى شخص تثق به.|لا توقع ورقة لا تستطيع قراءتها.|احتفظ بصورة جوازك وتأشيرتك في مكان لا يفتحه غيرك.","Dalam bahaya sekarang? Telepon polisi negara tempatmu berada.|Telepon kedutaanmu. Mereka bisa membantu dokumen perjalanan baru.|Kirim lokasimu ke orang tepercaya.|Jangan tanda tangan kertas yang tidak bisa kamu baca.|Simpan foto paspor dan visa di tempat yang hanya kamu bisa buka.","¿En peligro ahora? Llama a la policía del país donde estás.|Llama a tu embajada. Puede ayudar con un nuevo documento de viaje.|Envía tu ubicación a alguien de confianza.|No firmes un papel que no puedas leer.|Guarda una foto de tu pasaporte y visa donde solo tú puedas abrirla."],
+h3:["Before you leave home","گھر سے نکلنے سے پہلے","घर से निकलने से पहले","বাড়ি ছাড়ার আগে","घर छोड्नुअघि","قبل أن تغادر بلدك","Sebelum berangkat","Antes de salir de casa"],
+h3s:["Work visa for the right country and the right job.|Signed contract with wage, hours, overtime, housing and end date.|Photos of all papers, sent to your family.|Phone numbers of your embassy and the labour office.|A receipt for every payment. The ILO says workers should not pay recruitment fees.","صحیح ملک اور صحیح کام کا ورک ویزا۔|دستخط شدہ معاہدہ، جس میں تنخواہ، گھنٹے، اوور ٹائم، رہائش اور آخری تاریخ ہو۔|تمام کاغذوں کی تصویریں گھر والوں کو بھیج دیں۔|سفارت خانے اور لیبر دفتر کے فون نمبر۔|ہر ادائیگی کی رسید۔ ILO کہتا ہے کہ مزدور سے بھرتی کی فیس نہیں لینی چاہیے۔","सही देश और सही काम का वर्क वीज़ा।|दस्तख़त किया अनुबंध, जिसमें वेतन, घंटे, ओवरटाइम, रहना और आख़िरी तारीख हो।|सारे काग़ज़ों की फ़ोटो घरवालों को भेज दें।|दूतावास और श्रम दफ़्तर के फ़ोन नंबर।|हर भुगतान की रसीद। ILO कहता है कि मज़दूर से भर्ती फ़ीस नहीं लेनी चाहिए।","সঠিক দেশ ও সঠিক কাজের ওয়ার্ক ভিসা।|সই করা চুক্তি, যাতে বেতন, ঘণ্টা, ওভারটাইম, থাকা ও শেষ তারিখ আছে।|সব কাগজের ছবি পরিবারকে পাঠান।|দূতাবাস ও শ্রম অফিসের ফোন নম্বর।|প্রতিটি টাকার রসিদ। ILO বলে শ্রমিকের কাছ থেকে নিয়োগ ফি নেওয়া উচিত নয়।","सही देश र सही कामको श्रम भिसा।|सही गरिएको सम्झौता, जसमा तलब, घण्टा, ओभरटाइम, बसाइ र अन्तिम मिति होस्।|सबै कागजको फोटो परिवारलाई पठाउनुहोस्।|दूतावास र श्रम कार्यालयको फोन नम्बर।|हरेक भुक्तानीको रसिद। ILO भन्छ कामदारले भर्ना शुल्क तिर्नु हुँदैन।","تأشيرة عمل للبلد الصحيح والوظيفة الصحيحة.|عقد موقّع فيه الأجر والساعات والإضافي والسكن وتاريخ الانتهاء.|صور لكل الأوراق ترسلها إلى أهلك.|أرقام هاتف سفارتك ومكتب العمل.|إيصال لكل دفعة. تقول منظمة العمل الدولية إن العامل لا ينبغي أن يدفع رسوم التوظيف.","Visa kerja untuk negara dan pekerjaan yang benar.|Kontrak bertanda tangan berisi upah, jam, lembur, tempat tinggal dan tanggal berakhir.|Foto semua dokumen, kirim ke keluarga.|Nomor telepon kedutaan dan kantor tenaga kerja.|Kuitansi untuk setiap pembayaran. ILO menyatakan pekerja tidak seharusnya membayar biaya perekrutan.","Visa de trabajo para el país y el empleo correctos.|Contrato firmado con salario, horas, extras, vivienda y fecha de fin.|Fotos de todos los papeles, enviadas a tu familia.|Teléfonos de tu embajada y de la oficina de trabajo.|Un recibo de cada pago. La OIT dice que el trabajador no debe pagar comisiones de contratación."],
+emer:["Police, ambulance and hospitals in every country","ہر ملک کی پولیس، ایمبولینس اور ہسپتال","हर देश की पुलिस, एंबुलेंस और अस्पताल","সব দেশের পুলিশ, অ্যাম্বুলেন্স ও হাসপাতাল","हरेक देशको प्रहरी, एम्बुलेन्स र अस्पताल","الشرطة والإسعاف والمستشفيات في كل بلد","Polisi, ambulans dan rumah sakit di semua negara","Policía, ambulancia y hospitales de todos los países"],
+listen:["Listen","سنیں","सुनें","শুনুন","सुन्नुहोस्","استمع","Dengarkan","Escuchar"],
+novoice:["This phone has no voice for this language.","اس فون میں اس زبان کی آواز نہیں ہے۔","इस फ़ोन में इस भाषा की आवाज़ नहीं है।","এই ফোনে এই ভাষার কণ্ঠ নেই।","यो फोनमा यो भाषाको आवाज छैन।","لا يوجد صوت لهذه اللغة في هذا الهاتف.","Ponsel ini tidak punya suara untuk bahasa ini.","Este teléfono no tiene voz para este idioma."],
+saved:["Saved on this phone","اس فون میں محفوظ ہو گیا","इस फ़ोन में सेव हो गया","এই ফোনে সংরক্ষিত","यो फोनमा सेभ भयो","تم الحفظ في هذا الهاتف","Tersimpan di ponsel ini","Guardado en este teléfono"],
+badtime:["Write the date, start time and finish time.","تاریخ، شروع اور ختم کا وقت لکھیں۔","तारीख, शुरू और ख़त्म का समय लिखें।","তারিখ, শুরু ও শেষের সময় লিখুন।","मिति, सुरु र अन्त्यको समय लेख्नुहोस्।","اكتب التاريخ ووقت البداية والنهاية.","Isi tanggal, jam mulai dan jam selesai.","Escribe la fecha, la hora de inicio y de fin."],
+badbrk:["The break is longer than the shift.","وقفہ ڈیوٹی سے لمبا ہے۔","ब्रेक शिफ़्ट से लंबा है।","বিরতি শিফটের চেয়ে লম্বা।","विश्राम सिफ्टभन्दा लामो छ।","الاستراحة أطول من الدوام.","Istirahat lebih lama dari sif.","El descanso es más largo que el turno."],
+badfile:["This is not a copy from this app.","یہ اس ایپ کی کاپی نہیں ہے۔","यह इस ऐप की कॉपी नहीं है।","এটি এই অ্যাপের কপি নয়।","यो यस एपको प्रतिलिपि होइन।","هذه ليست نسخة من هذا التطبيق.","Ini bukan salinan dari aplikasi ini.","Esta no es una copia de esta app."],
+nosave:["This browser is not saving. Turn off private mode, then try again.","یہ براؤزر محفوظ نہیں کر رہا۔ پرائیویٹ موڈ بند کر کے دوبارہ کوشش کریں۔","यह ब्राउज़र सेव नहीं कर रहा। प्राइवेट मोड बंद करके फिर कोशिश करें।","এই ব্রাউজার সংরক্ষণ করছে না। প্রাইভেট মোড বন্ধ করে আবার চেষ্টা করুন।","यो ब्राउजरले सेभ गरिरहेको छैन। प्राइभेट मोड बन्द गरी फेरि प्रयास गर्नुहोस्।","هذا المتصفح لا يحفظ. أوقف الوضع الخاص ثم حاول مجددًا.","Browser ini tidak menyimpan. Matikan mode privat lalu coba lagi.","Este navegador no guarda. Desactiva el modo privado e inténtalo de nuevo."],
+install:["Put this app on your phone","یہ ایپ فون میں لگائیں","यह ऐप फ़ोन में लगाएँ","অ্যাপটি ফোনে রাখুন","यो एप फोनमा राख्नुहोस्","ثبّت التطبيق على هاتفك","Pasang di ponselmu","Instalar en tu teléfono"],
+read:["Read more","مزید پڑھیں","और पढ़ें","আরও পড়ুন","थप पढ्नुहोस्","اقرأ المزيد","Baca lagi","Leer más"],
+lang:["Language","زبان","भाषा","ভাষা","भाषा","اللغة","Bahasa","Idioma"],
+name:["Your name (for the printed card)","آپ کا نام (پرنٹ کارڈ کے لیے)","आपका नाम (प्रिंट कार्ड के लिए)","আপনার নাম (প্রিন্ট কার্ডের জন্য)","तपाईंको नाम (प्रिन्ट कार्डका लागि)","اسمك (للبطاقة المطبوعة)","Namamu (untuk kartu cetak)","Tu nombre (para la tarjeta impresa)"],
+hr:["h","گھنٹے","घं","ঘ","घ","س","j","h"]
+};
+
+/* Overtime rules we could check. o overtime, r rest day, h public holiday (times the normal hourly wage),
+   rm/hm the same for people on a monthly wage where it differs, d/w normal hours, m hours used to turn a monthly wage into an hourly one.
+   A missing r or h means we did not find a clear rate, so the overtime rate is shown and the person is asked to check. */
+const LAW={
+AE:{o:1.25,r:1.5,d:8,w:48,m:240,c:"AED",n:["basic","night"],s:"https://u.ae/en/information-and-services/jobs/employment-in-the-private-sector/working-hours"},
+SA:{full:1,o:1.5,h:1.5,d:8,w:48,m:240,c:"SAR",n:[],s:"https://hrsd.gov.sa/en/knowledge-centre/articles/313"},
+QA:{o:1.25,r:1.5,d:8,w:48,m:240,c:"QAR",n:["basic","night"],s:"https://www.ilo.org/dyn/travail/docs/1037/Law No (14) of the Year 2004.pdf"},
+KW:{o:1.25,r:1.5,h:2,hm:1,d:8,w:48,m:208,c:"KWD",n:[],s:"https://www.migrant-rights.org/wp-content/uploads/2023/09/Know-Your-Rights_Kuwait_Labour-Law-as-of-Oct-9.pdf"},
+BH:{o:1.25,r:1.5,h:1.5,d:8,w:48,m:240,c:"BHD",n:["night"],s:"https://lmra.gov.bh/en/page/show/199"},
+OM:{o:1.25,d:8,w:40,m:240,c:"OMR",n:["basic","night"],s:"https://blog.decree.om/?p=3539"},
+SG:{o:1.5,d:8,w:44,m:190.67,c:"SGD",n:["limit"],s:"https://www.mom.gov.sg/employment-practices/hours-of-work-overtime-and-rest-days"},
+MY:{o:1.5,r:2,rm:1,h:2,d:8,w:45,m:208,c:"MYR",n:["limit"],s:"https://jtksm.mohr.gov.my/sites/default/files/2023-11/Akta%20Kerja%201955%20(Akta%20265).pdf"},
+IN:{o:2,d:8,w:48,m:208,c:"INR",n:["area"],s:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025124716901.pdf"},
+PK:{o:2,d:9,w:48,m:208,c:"PKR",n:["area"],s:"https://wageindicator.org/en-pk/work-in-pakistan/labour-law/compensation-and-working-time"},
+BD:{o:2,d:8,w:48,m:208,c:"BDT",n:["basic"],s:"https://mihcm.com/blog/working-hours-overtime-and-attendance-compliance-in-bangladesh"},
+NP:{o:1.5,r:1.5,d:8,w:48,m:208,c:"NPR",n:[],s:"https://wageindicator.org/ne-np/work-in-nepal/labour-law/compensation-and-working-time/"},
+PH:{o:1.25,r:1.3,h:2,hm:1,d:8,w:48,m:208,c:"PHP",n:[],s:"https://library.laborlaw.ph/pd-442-labor-code-book-3/"},
+JP:{o:1.25,r:1.35,h:1.35,d:8,w:40,m:173.33,c:"JPY",n:["night"],s:"https://jsite.mhlw.go.jp/tokyo-foreigner/english/seekers_1/spec/spec_1c.html"},
+US:{flat:1,o:1.5,r:1,h:1,d:24,w:40,m:173.33,c:"USD",n:["area","limit"],s:"https://www.dol.gov/agencies/whd/overtime"},
+CA:{o:1.5,d:8,w:40,m:173.33,c:"CAD",n:["area"],s:"https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._986/page-1.html"},
+GB:{flat:1,o:1,r:1,h:1,d:8,w:40,m:173.33,c:"GBP",n:["contract"],s:"https://www.gov.uk/overtime-your-rights"}
+};
+const CUR={AU:"AUD",NZ:"NZD",CH:"CHF",CN:"CNY",HK:"HKD",KR:"KRW",TW:"TWD",TH:"THB",VN:"VND",ID:"IDR",LK:"LKR",MM:"MMK",KH:"KHR",MV:"MVR",BN:"BND",JO:"JOD",LB:"USD",EG:"EGP",IQ:"IQD",IR:"IRR",IL:"ILS",TR:"TRY",RU:"RUB",PL:"PLN",RO:"RON",CZ:"CZK",HU:"HUF",SE:"SEK",NO:"NOK",DK:"DKK",ZA:"ZAR",NG:"NGN",KE:"KES",UG:"UGX",TZ:"TZS",ET:"ETB",GH:"GHS",MA:"MAD",DZ:"DZD",TN:"TND",LY:"LYD",MX:"MXN",BR:"BRL",AR:"ARS",CL:"CLP",CO:"COP",PE:"PEN",AF:"AFN",KZ:"KZT",UZ:"UZS"};
+"AT BE CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES HR BG".split(" ").forEach(c=>CUR[c]="EUR");
+const CC="AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VE VN YE ZM ZW".split(" ");
+/* government pages that list licensed agencies, or run the scheme */
+const LIC=[["PK","Bureau of Emigration & Overseas Employment","https://beoe.gov.pk/"],["IN","Ministry of External Affairs, recruiting agents","https://www.mea.gov.in/overseas-employment"],["BD","Overseas Employment Platform (BMET), agent list","https://www.oep.gov.bd/agencies"],["NP","Department of Foreign Employment","https://dofe.gov.np/"],["PH","Department of Migrant Workers","https://dmw.gov.ph/"],["LK","Bureau of Foreign Employment, licensed agencies","https://www.slbfe.lk/licensed-foreign-employment-agencies-in-sri-lanka/"]];
+
+/* ---- the sums, kept apart so they can be tested ---- */
+const mins=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
+function shiftH(e){let m=mins(e.e)-mins(e.s);if(m<=0)m+=1440;return Math.max(0,m-(+e.b||0))/60}
+function monday(d){const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x.toISOString().slice(0,10)}
+/* overtime per day: hours over the daily limit, then hours over the weekly limit. Rest days and holidays are paid by their own rate. */
+function perDay(entries,D,W,flat){
+  const day={};
+  for(const e of entries){const x=day[e.d]||(day[e.d]={n:0,r:0,h:0,ot:0});x[flat?"n":e.t||"n"]+=shiftH(e)}
+  const wk={};
+  for(const d of Object.keys(day).sort()){const x=day[d],k=monday(d);let o=Math.max(0,x.n-D),reg=x.n-o,was=wk[k]||0,over=Math.max(0,was+reg-W);
+    x.ot=o+over;wk[k]=was+reg-over}
+  return day;
+}
+function pay(entries,month,p){
+  const day=perDay(entries,p.d,p.w,p.flat),r={days:0,n:0,ot:0,rest:0,hol:0};
+  for(const d in day)if(d.slice(0,7)===month){const x=day[d];r.days++;r.n+=x.n-x.ot;r.ot+=x.ot;r.rest+=x.r;r.hol+=x.h;if(x.n>0)r.nd=(r.nd||0)+1}
+  r.total=r.n+r.ot+r.rest+r.hol;
+  const b=+p.basic||0,a=+p.allow||0;
+  const hour=p.type==="m"?b/p.m:p.type==="d"?b/(p.d>12?8:p.d):b;
+  r.hour=hour;
+  r.base=p.type==="m"?b+a:p.type==="d"?b*(r.nd||0)+a:hour*r.n+a;
+  /* Saudi law: the full hourly wage plus half of the basic hourly wage */
+  const full=p.full&&p.type==="m"?(b+a)/p.m:hour;
+  r.pot=r.ot*(full+hour*(p.o-1));
+  r.prest=r.rest*hour*p.r;r.phol=r.hol*hour*p.h;
+  r.sum=r.base+r.pot+r.prest+r.phol;
+  return r;
+}
+
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="gawork1";let S={v:1,lang:"",tab:"hours",country:"",type:"m",basic:"",allow:"",cur:"",name:"",rates:null,days:[],paid:{},run:0};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S={...S,...o}}catch(e){}
+let canSave=true;
+function put(){try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}if(!canSave)toast(t("nosave"));return canSave}
+if(!L.includes(S.lang)){const q=new URLSearchParams(location.search).get("lang"),b=(navigator.languages||["en"]).map(x=>x.slice(0,2));S.lang=L.includes(q)?q:b.find(x=>L.includes(x))||"en"}
+const t=k=>T[k][L.indexOf(S.lang)]||T[k][0];
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+let month=iso(new Date()).slice(0,7),ans={};
+const n1=x=>(Math.round(x*100)/100).toLocaleString("en-US",{maximumFractionDigits:2}),money=x=>cur()+" "+(Math.round(x*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const cur=()=>S.cur||(LAW[S.country]||{}).c||CUR[S.country]||"";
+const names=(()=>{const c={};return code=>{const l=S.lang;try{c[l]=c[l]||new Intl.DisplayNames([l,"en"],{type:"region"});return c[l].of(code)}catch(e){return code}}})();
+const fmtD=(d,o)=>{try{return new Intl.DateTimeFormat(S.lang+"-u-nu-latn-ca-gregory",{timeZone:"UTC",...o}).format(new Date(d+"T12:00:00Z"))}catch(e){return d}};
+let tt;function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),3200)}
+function rates(){const w=LAW[S.country],m=S.type==="m",o=w?w.o:1.25;
+  const base={o,r:w?((m&&w.rm)||w.r||o):o,h:w?((m&&w.hm)||w.h||o):o,d:w?w.d:8,w:w?w.w:48,m:w?w.m:208};
+  return {...base,...(S.rates||{}),full:w&&w.full,flat:w&&w.flat}}
+const P=()=>({...rates(),type:S.type,basic:S.basic,allow:S.type==="m"?S.allow:0});
+const sorted=()=>[...S.days].sort((a,b)=>a.d===b.d?a.s.localeCompare(b.s):a.d.localeCompare(b.d));
+
+/* ---- frame ---- */
+function frame(){
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ur"||S.lang==="ar"?"rtl":"ltr";
+  $("head").textContent=t("head");$("sub").textContent=t("sub");$("lang").setAttribute("aria-label",t("lang"));$("lang").value=S.lang;
+  document.querySelectorAll("nav.bar button").forEach(b=>{b.querySelector("span").textContent=t("t_"+b.dataset.t);b.toggleAttribute("aria-current",false);if(b.dataset.t===S.tab)b.setAttribute("aria-current","page")});
+  $("inst").textContent=t("install");$("hero").hidden=S.tab!=="hours";
+  ({hours,pay:payTab,job,help})[S.tab]();
+}
+function go(x){S.tab=x;put();frame();$("main").focus({preventScroll:true});scrollTo(0,x==="hours"?0:$("main").offsetTop-8)}
+
+/* ---- hours ---- */
+function runText(){const m=Math.max(0,Math.floor((Date.now()-S.run)/60000));return Math.floor(m/60)+":"+pad(m%60)}
+function hours(){
+  const r=pay(S.days,month,P()),pd=perDay(S.days,rates().d,rates().w,rates().flat),list=sorted().filter(e=>e.d.startsWith(month)).reverse(),seen={};
+  $("main").innerHTML=`<section class="stack">
+  <button class="punch ${S.run?"on":""}" id="punch">${S.run?`<span>${t("stop")}</span><b id="clock">${runText()}</b><small>${t("since")} <bdi>${hm(new Date(S.run))}</bdi></small>`:t("start")}</button>
+  <button class="btn" id="add">${t("addday")}</button>
+  <div class="sheet"><div class="hd"><h2>${t("card")}</h2><input type="month" id="mon" value="${month}" aria-label="${t("month")}"></div>
+  <dl class="sums" style="margin:0"><div><dt>${t("daysw")}</dt><dd>${r.days}</dd></div><div><dt>${t("total")}</dt><dd>${n1(r.total)}</dd></div><div><dt>${t("ot")}</dt><dd>${n1(r.ot)}</dd></div></dl>
+  ${list.length?list.map(e=>{const o=seen[e.d]?0:pd[e.d].ot;seen[e.d]=1;return`<button class="day" data-id="${e.id}"><span class="d">${+e.d.slice(8)}<small>${fmtD(e.d,{weekday:"short"})}</small></span><span class="i"><bdi>${e.s} – ${e.e}</bdi>${e.t!=="n"?`<span>${t("k_"+e.t)}</span>`:""}${e.n?`<span><bdi>${esc(e.n)}</bdi></span>`:""}</span><span class="t">${n1(shiftH(e))} ${t("hr")}${o>0?`<small>${t("ot")} ${n1(o)}</small>`:""}</span></button>`}).join(""):`<p class="pad muted">${t("empty")}</p>`}</div>
+  ${tools()}
+  </section>`;
+  $("punch").onclick=()=>{if(!S.run){S.run=Date.now();put();hours();return}
+    const a=new Date(S.run),b=new Date();edit({d:iso(a),s:hm(a),e:hm(b),b:0,t:"n",n:"",fresh:1})};
+  $("add").onclick=()=>edit({d:iso(new Date()),s:"08:00",e:"17:00",b:60,t:"n",n:""});
+  $("mon").onchange=e=>{if(e.target.value){month=e.target.value;hours()}};
+  document.querySelectorAll(".day").forEach(b=>b.onclick=()=>edit(S.days.find(x=>x.id===+b.dataset.id)));
+  bindTools();
+}
+function tools(){return `<div class="stack"><label>${t("name")}<input id="nm" value="${esc(S.name)}" autocomplete="name" maxlength="60"></label>
+  <div class="row"><button class="btn k" id="pr">${t("print")}</button><button class="btn" id="sh">${t("share")}</button><button class="btn" id="cs">${t("csv")}</button></div>
+  <p class="box">${t("backnote")}</p><div class="row"><button class="btn small" id="bk">${t("backup")}</button><button class="btn small" id="rs">${t("restore")}</button></div><input type="file" id="fl" accept=".json,application/json" hidden></div>`}
+function save(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function bindTools(){
+  $("nm").onchange=e=>{S.name=e.target.value.trim();put()};
+  $("pr").onclick=()=>{paper();print()};
+  $("sh").onclick=()=>{const x=summary();if(navigator.share)navigator.share({text:x}).catch(()=>{});else open("https://wa.me/?text="+encodeURIComponent(x),"_blank","noopener")};
+  $("cs").onclick=()=>{const pd=perDay(S.days,rates().d,rates().w,rates().flat),seen={},q=x=>{x=String(x??"");if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
+    save("work-hours-"+month+".csv","\ufeff"+[["date","from","to","brk","kind","total","ot","note"].map(k=>q(t(k)))].concat(sorted().filter(e=>e.d.startsWith(month)).map(e=>{const o=seen[e.d]?0:pd[e.d].ot;seen[e.d]=1;return[e.d,e.s,e.e,+e.b||0,q(t("k_"+e.t)),Math.round(shiftH(e)*100)/100,Math.round(o*100)/100,q(e.n)]})).map(r=>r.join(",")).join("\r\n"),"text/csv;charset=utf-8")};
+  $("bk").onclick=()=>save("globeaid-work-copy-"+iso(new Date())+".json",JSON.stringify({...S,app:"globeaid-work"}),"application/json");
+  $("rs").onclick=()=>$("fl").click();
+  $("fl").onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="globeaid-work"||!Array.isArray(o.days))throw 0;
+    const ok=o.days.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d)&&/^\d\d:\d\d$/.test(x.s)&&/^\d\d:\d\d$/.test(x.e)).map(x=>({id:0,d:x.d,s:x.s,e:x.e,b:Math.max(0,+x.b||0),t:["n","r","h"].includes(x.t)?x.t:"n",n:String(x.n||"").slice(0,120)}));
+    /* add the days of the copy to the days already here, without doubles */
+    const have=new Set(S.days.map(x=>x.d+x.s+x.e));let id=S.days.reduce((m,x)=>Math.max(m,x.id),0);
+    for(const x of ok)if(!have.has(x.d+x.s+x.e)){x.id=++id;S.days.push(x)}
+    if(CC.includes(o.country)&&!S.country)S.country=o.country;
+    for(const k of["basic","allow"])if(!S[k]&&o[k]&&isFinite(o[k])){S[k]=String(+o[k]);if(k==="basic"&&["m","d","h"].includes(o.type))S.type=o.type}
+    if(!S.name&&typeof o.name==="string")S.name=o.name.slice(0,60);
+    for(const k in o.paid||{})if(/^\d{4}-\d\d$/.test(k)&&!S.paid[k])S.paid[k]={g:isFinite(o.paid[k].g)?o.paid[k].g:"",d:isFinite(o.paid[k].d)?o.paid[k].d:""};
+    if(put())toast(t("saved"));frame()}catch(x){toast(t("badfile"))}};
+}
+function edit(e){
+  const dl=$("dlg");let sure=0;
+  dl.innerHTML=`<form class="stack" method="dialog" novalidate><h2 id="dh">${e.id?fmtD(e.d,{weekday:"long",day:"numeric",month:"long"}):t(e.fresh?"stop":"addday")}</h2>
+  <label>${t("date")}<input type="date" id="ed" value="${e.d}"></label>
+  <div class="g2"><label>${t("from")}<input type="time" id="es" value="${e.s}"></label><label>${t("to")}<input type="time" id="ee" value="${e.e}"></label></div>
+  <label>${t("brk")}<input type="number" id="eb" min="0" max="600" step="5" inputmode="numeric" value="${e.b}"></label>
+  <label>${t("kind")}<select id="et">${["n","r","h"].map(k=>`<option value="${k}" ${e.t===k?"selected":""}>${t("k_"+k)}</option>`).join("")}</select></label>
+  <label>${t("note")}<input id="en" maxlength="120" value="${esc(e.n)}"></label>
+  <p class="box r" id="er" role="alert" hidden></p>
+  <div class="row"><button type="button" class="btn k" id="ok">${t("save")}</button><button type="button" class="btn" id="no">${t("cancel")}</button></div>
+  ${e.id?`<button type="button" class="btn small warn" id="dx">${t("del")}</button>`:""}</form>`;
+  dl.setAttribute("aria-labelledby","dh");dl.showModal();
+  $("no").onclick=()=>dl.close();
+  $("ok").onclick=()=>{const x={id:e.id||S.days.reduce((m,y)=>Math.max(m,y.id),0)+1,d:$("ed").value,s:$("es").value,e:$("ee").value,b:Math.max(0,+$("eb").value||0),t:$("et").value,n:$("en").value.trim()};
+    const bad=!x.d||!x.s||!x.e||x.s===x.e?"badtime":(()=>{let m=mins(x.e)-mins(x.s);if(m<=0)m+=1440;return x.b>=m?"badbrk":""})();
+    if(bad){$("er").hidden=false;$("er").textContent=t(bad);return}
+    S.days=S.days.filter(y=>y.id!==x.id);S.days.push(x);if(e.fresh)S.run=0;month=x.d.slice(0,7);dl.close();if(put())toast(t("saved"));frame()};
+  if(e.id)$("dx").onclick=()=>{if(!sure){sure=1;$("dx").textContent=t("del2");return}S.days=S.days.filter(y=>y.id!==e.id);put();dl.close();frame()};
+}
+
+/* ---- pay ---- */
+function payTab(){
+  const w=LAW[S.country],m=S.type==="m";
+  const opts=CC.map(c=>[c,names(c)]).sort((a,b)=>a[1].localeCompare(b[1],S.lang));
+  $("main").innerHTML=`<section class="stack"><h2>${t("t_pay")}</h2>
+  <label>${t("country")}<select id="co"><option value=""></option>${opts.map(([c,n])=>`<option value="${c}" ${c===S.country?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
+  <div class="lb"><span id="pl">${t("paytype")}</span><div class="seg" role="group" aria-labelledby="pl">${["m","d","h"].map(k=>`<button type="button" data-p="${k}" aria-pressed="${S.type===k}">${t("p_"+k)}</button>`).join("")}</div></div>
+  <div class="g2"><label>${t("basic")}<input type="number" id="ba" min="0" step="any" inputmode="decimal" value="${S.basic}"></label><label>${t("cur")}<input id="cu" maxlength="4" autocapitalize="characters" value="${esc(cur())}"></label></div>
+  ${m?`<label>${t("allow")}<input type="number" id="al" min="0" step="any" inputmode="decimal" value="${S.allow}"></label>`:""}
+  ${S.country?(w?`<div class="box">${w.n.map(k=>`<p>${t("n_"+k)}</p>`).join("")}<p>${t("law")} <a href="${esc(w.s)}" target="_blank" rel="noopener noreferrer">${esc(new URL(w.s).hostname.replace("www.",""))}</a></p></div>`:`<p class="box a">${t("nolaw")}</p>`):""}
+  <details id="rt" ${S.rates||(S.country&&!w)?"open":""}><summary>${t("rates")}</summary><div class="stack"><div class="g2">${["o","r","h","d","w"].concat(m?["m"]:[]).map(k=>`<label>${t("r_"+k)}<input type="number" data-r="${k}" min="0" step="any" inputmode="decimal" value="${rates()[k]}"></label>`).join("")}</div>
+  ${S.rates?`<button class="btn small" id="rr">${t("resetr")}</button>`:""}</div></details>
+  <div class="sheet" id="res"></div>${tools()}</section>`;
+  $("co").onchange=e=>{S.country=e.target.value;S.rates=null;S.cur="";put();payTab()};
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.type=b.dataset.p;put();payTab();document.querySelector(`[data-p=${S.type}]`).focus()});
+  const num=(id,k)=>{if($(id))$(id).oninput=e=>{S[k]=e.target.value;put();res()}};num("ba","basic");num("al","allow");
+  $("cu").oninput=e=>{S.cur=e.target.value.toUpperCase().replace(/[^A-Z]/g,"");put();res()};
+  document.querySelectorAll("[data-r]").forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(v>=0&&(v>0||!"dwm".includes(i.dataset.r))){S.rates={...(S.rates||{}),[i.dataset.r]:v};put();payTab()}else i.value=rates()[i.dataset.r]});
+  if($("rr"))$("rr").onclick=()=>{S.rates=null;put();payTab()};
+  res();bindTools();
+}
+function lines(){const r=pay(S.days,month,P()),q=rates(),x=S.paid[month]||{g:"",d:""},ded=+x.d||0;
+  const L1=[[t("base"),r.base]];
+  if(r.ot)L1.push([`${t("ot")}: ${n1(r.ot)} ${t("hr")} × ${n1(q.o)}`,r.pot]);
+  if(r.rest)L1.push([`${t("k_r")}: ${n1(r.rest)} ${t("hr")} × ${n1(q.r)}`,r.prest]);
+  if(r.hol)L1.push([`${t("k_h")}: ${n1(r.hol)} ${t("hr")} × ${n1(q.h)}`,r.phol]);
+  if(ded)L1.push([t("ded"),-ded]);
+  return{r,L1,due:r.sum-ded,x}}
+function res(){
+  const has=+S.basic>0,{L1,due,x}=lines();
+  $("res").innerHTML=`<div class="hd"><h2>${t("month")}</h2><input type="month" id="mon" value="${month}" aria-label="${t("month")}"></div><div class="pad stack">
+  ${has?`<div><p>${t("due")}</p><p class="due"><bdi id="due"></bdi></p></div><table id="tb"></table>`:`<p class="muted">${t("needwage")}</p>`}
+  ${has?`<div class="g2"><label>${t("ded")}<input type="number" id="de" min="0" step="any" inputmode="decimal" value="${x.d}"></label><label>${t("got")}<input type="number" id="go" min="0" step="any" inputmode="decimal" value="${x.g}"></label></div><p id="cmp" role="status"></p><p class="muted">${t("est")}</p>`:""}</div>`;
+  $("mon").onchange=e=>{if(e.target.value){month=e.target.value;res()}};
+  if(!has)return;
+  const draw=()=>{const{L1,due,x}=lines();$("due").textContent=money(due);$("tb").innerHTML=L1.map(([a,b])=>`<tr><td>${a}</td><td><bdi>${money(b)}</bdi></td></tr>`).join("");
+    const c=$("cmp");if(x.g===""||x.g==null){c.className="";c.textContent="";return}const d=due-x.g;c.className="box "+(d>.5?"r":"g");c.innerHTML=d>.5?`<b>${t("short")} <bdi>${money(d)}</bdi></b>`:t("okpay")};
+  const st=(id,k)=>$(id).oninput=e=>{S.paid[month]={g:"",d:"",...(S.paid[month]||{}),[k]:e.target.value};put();draw()};st("de","d");st("go","g");draw();
+}
+function summary(){const{r,L1,due,x}=lines(),o=[`${t("card")}: ${fmtD(month+"-15",{month:"long",year:"numeric"})}`];if(S.name)o.push(S.name);
+  o.push(`${t("daysw")}: ${r.days}`,`${t("total")}: ${n1(r.total)}`,`${t("ot")}: ${n1(r.ot)}`);
+  if(+S.basic>0){L1.forEach(([a,b])=>o.push(`${a} = ${money(b)}`));o.push(`${t("due")}: ${money(due)}`);if(x.g!==""&&x.g!=null)o.push(`${t("got")}: ${money(+x.g)}`)}
+  return o.join("\n")}
+function paper(){const pd=perDay(S.days,rates().d,rates().w,rates().flat),{r,L1,due,x}=lines(),seen={};
+  $("paper").innerHTML=`<h1>${t("card")}: ${fmtD(month+"-15",{month:"long",year:"numeric"})}</h1><p>${[S.name,S.country&&names(S.country)].filter(Boolean).map(esc).join(", ")}</p>
+  <table><thead><tr>${["date","from","to","brk","kind","total","ot","note"].map(k=>`<th>${t(k)}</th>`).join("")}</tr></thead><tbody>${sorted().filter(e=>e.d.startsWith(month)).map(e=>{const o=seen[e.d]?0:pd[e.d].ot;seen[e.d]=1;return`<tr><td><bdi>${e.d}</bdi></td><td>${e.s}</td><td>${e.e}</td><td>${+e.b||0}</td><td>${t("k_"+e.t)}</td><td>${n1(shiftH(e))}</td><td>${n1(o)}</td><td><bdi>${esc(e.n)}</bdi></td></tr>`}).join("")}</tbody></table>
+  <p><b>${t("total")}: ${n1(r.total)} · ${t("ot")}: ${n1(r.ot)}</b></p>
+  ${+S.basic>0?`<table>${L1.map(([a,b])=>`<tr><td>${a}</td><td><bdi>${money(b)}</bdi></td></tr>`).join("")}<tr><td><b>${t("due")}</b></td><td><b><bdi>${money(due)}</bdi></b></td></tr>${x.g!==""&&x.g!=null?`<tr><td>${t("got")}</td><td><bdi>${money(+x.g)}</bdi></td></tr>`:""}</table><p>${t("est")}</p>`:""}
+  <p>globeaid.github.io/work</p>`}
+
+/* ---- voice ---- */
+function say(x){const s=window.speechSynthesis;if(!s)return toast(t("novoice"));if(s.speaking){s.cancel();return}
+  const v=s.getVoices(),hit=v.find(y=>y.lang.toLowerCase().replace("_","-").split("-")[0]===S.lang);
+  if(v.length&&!hit)return toast(t("novoice"));
+  for(const p of x){const u=new SpeechSynthesisUtterance(p);u.lang=hit?hit.lang:S.lang;if(hit)u.voice=hit;u.rate=.95;s.speak(u)}}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+const ear=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.500a8 8 0 0 1 0 11"/></svg>`;
+
+/* ---- job check ---- */
+const QS=[1,2,3,4,5,6,7,8,9,10],HARD=[3,8,9,10];
+function verdict(){const y=QS.filter(q=>ans[q]==="y"),left=QS.filter(q=>!ans[q]).length;const lvl=y.some(q=>HARD.includes(q))||y.length>=3?2:y.length?1:0;return{y:y.length,left,lvl}}
+function job(){
+  $("main").innerHTML=`<section class="stack"><div class="hl"><h2>${t("jobh")}</h2><button class="btn small" id="ls">${ear}${t("listen")}</button></div><p>${t("jobs")}</p>
+  <div class="sheet">${QS.map(q=>`<div class="q"><p id="q${q}"><b>${q}.</b> ${t("q"+q)}</p><div class="seg" role="group" aria-labelledby="q${q}"><button class="bad" data-q="${q}" data-a="y" aria-pressed="${ans[q]==="y"}">${t("yes")}</button><button data-q="${q}" data-a="n" aria-pressed="${ans[q]==="n"}">${t("no")}</button></div></div>`).join("")}</div>
+  <div id="vd" role="status"></div><button class="btn small" id="ag">${t("again")}</button>${licence()}</section>`;
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{ans[b.dataset.q]=b.dataset.a;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));show()});
+  $("ag").onclick=()=>{ans={};job();scrollTo(0,$("main").offsetTop-8)};$("ls").onclick=()=>say([t("jobs"),...QS.map(q=>t("q"+q))]);show();
+}
+function show(){const v=verdict();$("vd").innerHTML=v.y===0&&v.left?`<p class="muted">${t("left")}: ${v.left}</p>`:`<div class="box ${["","a","r"][v.lvl]}"><p><b>${t("signs")}: ${v.y}</b>${v.left?` (${t("left")}: ${v.left})`:""}</p><p>${t("res"+v.lvl)}</p></div>`}
+const licence=()=>`<div class="stack"><h2>${t("lic")}</h2><ul class="links">${LIC.map(([c,n,u])=>`<li><a href="${u}" target="_blank" rel="noopener noreferrer">${esc(names(c))}<small lang="en" dir="ltr">${n}</small></a></li>`).join("")}</ul><p class="muted">${t("licn")}</p></div>`;
+
+/* ---- help ---- */
+function help(){
+  $("main").innerHTML=`<section class="stack">${["h2","h1","h3"].map(k=>`<div class="sheet pad"><div class="hl"><h2>${t(k)}</h2><button class="btn small" data-l="${k}" aria-label="${t("listen")}: ${esc(t(k))}">${ear}</button></div><ol class="steps">${t(k+"s").split("|").map(x=>`<li>${x}</li>`).join("")}</ol></div>`).join("")}
+  <a class="btn k" href="../?${S.country?"country="+S.country+"&":""}lang=${["en","ur","hi","bn","ar","es"].includes(S.lang)?S.lang:"en"}">${t("emer")}</a>${licence()}</section>`;
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>say([t(b.dataset.l),...t(b.dataset.l+"s").split("|")]));
+}
+
+/* ---- start ---- */
+$("lang").innerHTML=L.map((l,i)=>`<option value="${l}" lang="${l}">${LN[i]}</option>`).join("");
+$("lang").onchange=e=>{S.lang=e.target.value;if(window.speechSynthesis)speechSynthesis.cancel();put();frame()};
+document.querySelectorAll("nav.bar button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+setInterval(()=>{if(S.run&&$("clock"))$("clock").textContent=runText()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.run&&$("clock"))$("clock").textContent=runText()});
+addEventListener("storage",e=>{if(e.key===KEY&&e.newValue&&!$("dlg").open){try{const o=JSON.parse(e.newValue);S={...S,...o};frame()}catch(x){}}});
+addEventListener("beforeprint",paper);
+let ip;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("inst").hidden=false});
+$("inst").onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null;$("inst").hidden=true}};
+if(!["hours","pay","job","help"].includes(S.tab))S.tab="hours";
+frame();
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+</script>
+</body>
+</html>

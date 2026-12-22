@@ -1,0 +1,35 @@
+{
+ "id": "/work/",
+ "name": "GlobeAid Work",
+ "short_name": "GlobeAid Work",
+ "description": "Work hours, overtime and pay record for workers in every country",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#EDF0F4",
+ "theme_color": "#FF7A1A",
+ "categories": [
+  "productivity",
+  "finance"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
