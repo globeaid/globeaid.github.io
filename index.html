@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fauri Madad: emergency numbers and nearest hospitals</title>
+<title>GlobeAid: emergency numbers and nearest hospitals</title>
 <meta name="description" content="Emergency numbers, hospitals, ambulances, blood banks and relief organisations for countries around the world, with Pakistan by province, district and tehsil.">
 <meta name="theme-color" content="#13233F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C4261D'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/%3E%3C/svg%3E">
@@ -17,8 +17,8 @@
      ###################################################################### -->
 <script>
 window.SITE_SETTINGS = {
-  siteName:   "Fauri Madad",      // English name
-  siteNameUr: "فوری مدد",          // Urdu name
+  siteName:   "GlobeAid",      // English name
+  siteNameUr: "گلوب ایڈ",          // Urdu name
 
   adminEmail: "",                 // YOUR Gmail. This Gmail is the owner: only it can open the key portal, see views and give access
 
@@ -45,7 +45,7 @@ window.SITE_SETTINGS = {
 
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Fauri Madad">
+<meta name="apple-mobile-web-app-title" content="GlobeAid">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&display=swap" media="print" onload="this.media='all'">
 
@@ -411,7 +411,7 @@ dialog .stack{display:grid;gap:.7rem;margin-top:1rem}
 <script>
 "use strict";
 /* ---------- reads the settings box at the top of the file ---------- */
-const CFG = Object.assign({siteName:"Fauri Madad",siteNameUr:"فوری مدد",adminEmail:"",googleMapsKey:"",firebase:{},database:true},window.SITE_SETTINGS||{});
+const CFG = Object.assign({siteName:"GlobeAid",siteNameUr:"گلوب ایڈ",adminEmail:"",googleMapsKey:"",firebase:{},database:true},window.SITE_SETTINGS||{});
 const txt = v => typeof v==="string"?v.trim():"";
 let ADMIN_EMAIL = txt(CFG.adminEmail);
 const GMAPS_KEY = txt(CFG.googleMapsKey);
@@ -1033,7 +1033,7 @@ function guessCountry(){
   let rg="";try{rg=new Intl.Locale(navigator.language).region||""}catch{}
   return tzCountry()||(Object.prototype.hasOwnProperty.call(DB,rg)?rg:"PK");
 }
-const siteName = () => (isPk()&&(txt(SITE.siteNameUr)||txt(CFG.siteNameUr)))||txt(SITE.siteName)||txt(CFG.siteName)||"Fauri Madad";
+const siteName = () => (isPk()&&(txt(SITE.siteNameUr)||txt(CFG.siteNameUr)))||txt(SITE.siteName)||txt(CFG.siteName)||"GlobeAid";
 const has = (o,k) => typeof k==="string" && Object.prototype.hasOwnProperty.call(o,k);
 const pick = (o,...ks) => ks.find(k=>has(o,k));
 const S = {

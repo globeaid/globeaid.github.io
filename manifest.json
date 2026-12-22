@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "فوری مدد Fauri Madad",
-  "short_name": "فوری مدد",
+  "name": "GlobeAid",
+  "short_name": "GlobeAid",
   "description": "Emergency numbers and nearest hospitals for every country",
   "start_url": "./",
   "scope": "./",

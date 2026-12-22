@@ -1,12 +1,12 @@
 /* Keeps a copy of the site on the phone, so the numbers open without internet.
    With internet, the newest version is always used. */
-const BOX = "fauri-madad-1";
+const BOX = "globeaid-1";
 const FILES = ["./", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("fauri-madad-") && x !== BOX).map(x => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("globeaid-") && x !== BOX).map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
