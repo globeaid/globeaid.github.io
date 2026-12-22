@@ -77,10 +77,10 @@ main section{padding-block:1.5rem}
 .day .t small{display:block;font:650 .85rem/1.3 var(--body);color:var(--visd)}
 .pad{padding:1rem}
 .muted{color:var(--mute);font-size:.97rem}
-label,.lb{display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
-input,select{min-height:48px;border:1px solid #7D899C;border-radius:8px;padding:.4rem .7rem;background:#fff;width:100%;font-weight:500}
+label,.lb{min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
+input,select{min-height:48px;border:1px solid #7D899C;border-radius:8px;padding:.4rem .7rem;background:#fff;width:100%;min-width:0;font-weight:500}
 input[type=number]{font-variant-numeric:tabular-nums}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
+.g2 input[type=date]{padding-inline:.45rem;font-size:.95rem}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
 .seg{display:flex;border:2px solid var(--go);border-radius:8px;overflow:hidden}
 .seg button{flex:1;min-height:46px;border:0;background:#fff;font-weight:650;cursor:pointer;border-inline-start:1px solid var(--line)}
 .seg button:first-child{border:0}
@@ -142,7 +142,7 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .c{border:1px solid var(--line);border-radius:4px;overflow:hidden}.c button{width:100%;min-height:44px;border:0;background:var(--steel);font:650 .95rem var(--num);cursor:pointer;padding:0}
 .c input{border:0;border-radius:0;text-align:center;padding:0;min-height:44px;font-weight:700}
 .c.r button,.key .r{background:#2F5DA8;color:#fff}.c.h button,.key .h{background:var(--visd);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.88rem}.key span{padding:.15rem .6rem;border-radius:4px}.key .n{background:var(--steel)}
+.c.l button,.key .l{background:#0B6B43;color:#fff}.c.a button,.key .a{background:#B3261E;color:#fff}.key{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.88rem}.key span{padding:.15rem .6rem;border-radius:4px}.key .n{background:var(--steel)}
 .mz,.mono{font-family:"OCR B",Consolas,"Roboto Mono","Courier New",monospace;letter-spacing:.02em}
 .mz{background:#fff;border:1px solid var(--line);padding:.8rem;font-size:clamp(.72rem,3.4vw,1rem);color:var(--mute);overflow:hidden;white-space:nowrap}.mz b{color:var(--ink);background:var(--amberbg)}
 .chk .ok b{color:var(--green)}.chk .no b{color:var(--red)}
@@ -431,6 +431,16 @@ u_job:["10 questions before you pay or travel","پیسے دینے یا سفر س
 docs_w:["Papers to renew","کاغذات جن کی تاریخ ختم ہو رہی ہے","काग़ज़ जिनकी तारीख़ ख़त्म हो रही है","নবায়নের কাগজ","नवीकरण गर्नुपर्ने कागज","أوراق تحتاج إلى تجديد","Dokumen yang perlu diperbarui","Papeles por renovar","Papiers à renouveler","Documentos a renovar","Документы на продление","需要更新的证件","Dokumen perlu diperbaharui"]
 });
 T.t_job[10]="Проверка вакансии";
+Object.assign(T,{
+k_l:["Paid leave","تنخواہ والی چھٹی","वेतन वाली छुट्टी","বেতনসহ ছুটি","तलबी बिदा","إجازة مدفوعة","Cuti berbayar","Permiso pagado","Congé payé","Folga remunerada","Оплачиваемый отпуск","带薪假","Cuti bergaji"],
+k_a:["Absent, unpaid","غیر حاضر، تنخواہ نہیں","ग़ैरहाज़िर, वेतन नहीं","অনুপস্থিত, বেতন নেই","अनुपस्थित, तलब छैन","غياب بلا أجر","Tidak hadir, tanpa upah","Ausente, sin pago","Absent, non payé","Falta, sem pagamento","Отсутствие без оплаты","缺勤，无薪","Tidak hadir, tanpa gaji"],
+leave_y:["Paid leave this year","اس سال کی تنخواہ والی چھٹیاں","इस साल की वेतन वाली छुट्टियाँ","এ বছরের বেতনসহ ছুটি","यो वर्षको तलबी बिदा","الإجازة المدفوعة هذا العام","Cuti berbayar tahun ini","Permisos pagados este año","Congés payés cette année","Folgas remuneradas neste ano","Оплачиваемый отпуск в этом году","今年带薪假","Cuti bergaji tahun ini"]
+});
+Object.assign(T,{
+ptype:["Pay type","تنخواہ کی قسم","वेतन का प्रकार","বেতনের ধরন","तलबको प्रकार","نوع الأجر","Jenis upah","Tipo de pago","Type de paie","Tipo de salário","Вид оплаты","计薪方式","Jenis gaji"],
+paidout:["Amount paid","ادا کی گئی رقم","दी गई रक़म","পরিশোধিত টাকা","तिरेको रकम","المبلغ المدفوع","Jumlah dibayar","Importe pagado","Montant payé","Valor pago","Выплачено","已付金额","Jumlah dibayar"],
+unpaid:["Still to pay","باقی رقم","बाक़ी रक़म","বাকি টাকা","तिर्न बाँकी","المتبقي للدفع","Masih harus dibayar","Falta pagar","Reste à payer","Falta pagar","Осталось выплатить","尚未支付","Belum dibayar"]
+});
 
 /* Overtime rules we could check. o overtime, r rest day, h public holiday (times the normal hourly wage),
    rm/hm the same for people on a monthly wage where it differs, d/w normal hours, m hours used to turn a monthly wage into an hourly one.
@@ -565,11 +575,14 @@ const kindOf=(d,x)=>x&&x.t||(String(D.rest)!==""&&wday(d)===+D.rest?"r":"n");
 const entries=w=>Object.entries(w.m).flatMap(([m,x])=>Object.entries(x.days).filter(([,y])=>+y.q>0).map(([n,y])=>{const d=m+"-"+n;return{d,q:y.q,t:kindOf(d,y)}}));
 const funds=()=>D.con[S.country]||((FUND[S.country]||{}).l||(NAMEONLY[S.country]||"").split("|").filter(Boolean).map(n=>[n])).map(([n,w="",e="",cap="",upto=""])=>({n,w,e,cap:cap||"",upto:upto||""}));
 function calc(w){
-  const p={...rates(w.type),type:w.type,basic:w.basic,allow:w.type==="m"?w.allow:0},r=pay(entries(w),month,p),x=mo(w),bon=+x.bon||0,gross=r.sum+bon;
+  const p={...rates(w.type),type:w.type,basic:w.basic,allow:w.type==="m"?w.allow:0},r=pay(entries(w),month,p),x=mo(w),bon=+x.bon||0;
+  /* one day's pay: the hourly wage times the normal hours of a day. Absence is taken off a monthly wage; paid leave is added to a daily or hourly one. */
+  const cnt=k=>Object.values(x.days).filter(y=>y.t===k).length,one=r.hour*(p.d>12?8:p.d),lv=cnt("l"),ab=cnt("a"),plv=w.type==="m"?0:lv*one,pab=w.type==="m"?Math.min(r.base,ab*one):0,gross=r.sum+bon+plv-pab;
+  const yr=Object.keys(w.m).filter(m=>m.startsWith(month.slice(0,4))).reduce((a,m)=>a+Object.values(w.m[m].days).filter(y=>y.t==="l").length,0);
   /* funds are counted on normal pay, without overtime and bonus */
-  const con=w.con?funds().map(f=>{const b=f.upto&&r.base>f.upto?0:f.cap?Math.min(r.base,+f.cap):r.base;return{n:f.n,rate:+f.w||0,w:Math.round(b*(+f.w||0))/100,e:Math.round(b*(+f.e||0))/100}}):[];
+  const con=w.con?funds().map(f=>{const B=r.base+plv-pab,b=f.upto&&B>f.upto?0:f.cap?Math.min(B,+f.cap):B;return{n:f.n,rate:+f.w||0,w:Math.round(b*(+f.w||0))/100,e:Math.round(b*(+f.e||0))/100}}):[];
   const cut=con.reduce((a,c)=>a+c.w,0),net=gross-cut-(+x.adv||0)-(+x.ded||0);
-  return{r,p,x,bon,gross,con,cut,net,left:x.paid===""||x.paid==null?null:net-x.paid}}
+  return{r,p,x,lv,ab,plv,pab,yr,bon,gross,con,cut,net,left:x.paid===""||x.paid==null?null:net-x.paid}}
 function due(d){if(!d)return 0;const n=(new Date(d+"T12:00:00Z")-Date.now())/864e5;return n<-.5?2:n<183?1:0}
 const chips=w=>[["w_pexp",w.pexp],["w_vexp",w.vexp]].map(([k,d])=>[k,d,due(d)]).filter(x=>x[2]).map(([k,d,l])=>`<span class="chip ${l===2?"r":"a"}">${t(k)}: <bdi>${d}</bdi>, ${t(l===2?"expd":"exps")}</span>`).join("");
 const face=(w,c="face")=>w.ph?`<img class="${c}" src="${esc(w.ph)}" alt="">`:`<span class="${c}" aria-hidden="true">${esc([...w.name.trim()][0]||"?")}</span>`;
@@ -608,13 +621,13 @@ function listView(){
   fundBox();
 }
 function askPw(){return new Promise(ok=>{const d=$("dlg");let v=null;d.innerHTML=`<form class="stack" id="af"><label>${t("pw")}<input type="password" id="ap"></label><div class="row"><button class="btn k">${t("unlock")}</button><button type="button" class="btn" id="ax">${t("cancel")}</button></div></form>`;d.showModal();$("af").onsubmit=e=>{e.preventDefault();v=$("ap").value;d.close()};$("ax").onclick=()=>d.close();d.addEventListener("close",()=>ok(v),{once:true})})}
-const TXT=["name","job","phone","pn","nat"],DT=["dob","pexp","vexp"],NUM=["basic","allow"],MN=["bon","adv","ded","paid"];
+const KINDS=["n","r","h","l","a"],TXT=["name","job","phone","pn","nat"],DT=["dob","pexp","vexp"],NUM=["basic","allow"],MN=["bon","adv","ded","paid"];
 function mkW(o){const w={id:D.rows.reduce((m,x)=>Math.max(m,x.id),0)+1,name:"",job:"",phone:"",pn:"",nat:"",dob:"",pexp:"",vexp:"",ph:"",type:"m",basic:"",allow:"",con:D.on,cards:{},m:{}};
   for(const k of TXT)if(typeof o[k]==="string")w[k]=o[k].slice(0,80);for(const k of DT)if(/^\d{4}-\d\d-\d\d$/.test(o[k]||""))w[k]=o[k];for(const k of NUM)if(+o[k]>0)w[k]=String(+o[k]);
   if(["m","d","h"].includes(o.type))w.type=o.type;if(typeof o.con==="boolean")w.con=o.con;
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.ph||""))w.ph=o.ph;
   for(const k in o.cards||{})if(typeof o.cards[k]==="string")w.cards[k.slice(0,60)]=o.cards[k].slice(0,60);
-  for(const m in o.m||{})if(/^\d{4}-\d\d$/.test(m)){const x=mo(w,m),y=o.m[m]||{};for(const k of MN)if(+y[k]>0)x[k]=String(+y[k]);for(const d in y.days||{})if(/^\d\d$/.test(d)){const q=+y.days[d].q,tt=y.days[d].t;x.days[d]={q:q>0&&q<=24?String(q):"",...(["n","r","h"].includes(tt)?{t:tt}:{})}}}
+  for(const m in o.m||{})if(/^\d{4}-\d\d$/.test(m)){const x=mo(w,m),y=o.m[m]||{};for(const k of MN)if(+y[k]>0)x[k]=String(+y[k]);for(const d in y.days||{})if(/^\d\d$/.test(d)){const q=+y.days[d].q,tt=y.days[d].t;x.days[d]={q:q>0&&q<=24?String(q):"",...(KINDS.includes(tt)?{t:tt}:{})}}}
   return w}
 /* a copy is added: a worker with the same name and passport is replaced by the copy */
 function join(o){if(!o||!Array.isArray(o.rows))throw 0;for(const x of o.rows){const w=mkW(x);if(!w.name)continue;const i=D.rows.findIndex(y=>y.name===w.name&&y.pn===w.pn);if(i>=0){w.id=D.rows[i].id;D.rows[i]=w}else D.rows.push(w)}
@@ -636,7 +649,7 @@ function workerView(){
   const w=D.rows.find(x=>x.id===tv.id);if(!w)return turn("list");const F=(k,l,a="")=>`<label>${t(l)}<input data-a="${k}" value="${esc(w[k])}" ${a}></label>`,x=mo(w);
   show2(`<button class="btn small bk" id="bb">${t("back")}</button>
   <div class="who"><label class="pick">${face(w,"pic")}<span>${t("w_photo")}</span><input type="file" id="wp" accept="image/*"></label><div class="stack">${F("name","w_name",'maxlength="80" autocomplete="off"')}${F("job","w_job",'maxlength="60"')}</div></div>
-  <div class="lb"><span id="pl">${t("paytype")}</span><div class="seg" role="group" aria-labelledby="pl">${["m","d","h"].map(k=>`<button type="button" data-p="${k}" aria-pressed="${w.type===k}">${t("p_"+k)}</button>`).join("")}</div></div>
+  <div class="lb"><span id="pl">${t("ptype")}</span><div class="seg" role="group" aria-labelledby="pl">${["m","d","h"].map(k=>`<button type="button" data-p="${k}" aria-pressed="${w.type===k}">${t("p_"+k)}</button>`).join("")}</div></div>
   <div class="g2">${F("basic","basic",'type="number" min="0" step="any" inputmode="decimal"')}${w.type==="m"?F("allow","allow",'type="number" min="0" step="any" inputmode="decimal"'):""}</div>
   <details ${w.pn||w.pexp||w.vexp?"":"open"}><summary>${t("w_pass")}</summary><div class="stack">${F("pn","w_pass",'maxlength="20" autocapitalize="characters" autocomplete="off"')}<div class="g2">${F("nat","w_nat",'maxlength="40"')}${F("dob","w_dob",'type="date"')}${F("pexp","w_pexp",'type="date"')}${F("vexp","w_vexp",'type="date"')}</div>${F("phone","w_phone",'type="tel" maxlength="24"')}
   <h3>${t("w_cards")}</h3><div class="g2">${cardsOf(S.country).map(c=>`<label><span lang="en">${c}</span><input data-c="${esc(c)}" maxlength="60" autocomplete="off" value="${esc(w.cards[c]||"")}"></label>`).join("")}</div></div></details>
@@ -644,15 +657,15 @@ function workerView(){
   <p id="wc">${chips(w)}</p>
   ${funds().length?`<label class="ck"><input type="checkbox" id="cx" ${w.con?"checked":""}><span>${t("con_apply")}: ${funds().map(f=>`<bdi>${esc(f.n)} ${f.w===""?"?":f.w}%</bdi>`).join(", ")}</span></label>`:""}
   <div class="sheet"><div class="hd"><h2>${t("card")}</h2><input type="month" id="mon" value="${month}" aria-label="${t("month")}"></div>
-  <div class="pad stack"><div class="cal" id="cal"></div><p class="key"><span class="n">${t("k_n")}</span><span class="r">${t("k_r")}</span><span class="h">${t("k_h")}</span></p>
+  <div class="pad stack"><div class="cal" id="cal"></div><p class="key"><span class="n">${t("k_n")}</span><span class="r">${t("k_r")}</span><span class="h">${t("k_h")}</span><span class="l">${t("k_l")}</span><span class="a">${t("k_a")}</span></p>
   <button class="btn" id="fill">${t("all8").replace(/ (for all|para todos|untuk semua|pour tous|للجميع)$/,"")}</button>
-  <div class="g2">${[["bon","w_bon"],["adv","w_adv"],["ded","w_oth"],["paid","got"]].map(([k,l])=>`<label>${t(l)}<input type="number" min="0" step="any" inputmode="decimal" data-m="${k}" value="${esc(x[k])}"></label>`).join("")}</div>
+  <div class="g2">${[["bon","w_bon"],["adv","w_adv"],["ded","w_oth"],["paid","paidout"]].map(([k,l])=>`<label>${t(l)}<input type="number" min="0" step="any" inputmode="decimal" data-m="${k}" value="${esc(x[k])}"></label>`).join("")}</div>
   <div id="wr"></div></div></div>
   <button class="btn k" id="sl">${t("slip")}</button><button class="btn small warn" id="dw">${t("delw")}</button>`);
-  const draw=()=>{const c=calc(w);$("wr").innerHTML=`<table>${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}</table>${+w.basic>0?`<p>${t("w_net")}</p><p class="due"><bdi>${money(c.net)}</bdi></p>${c.left>.5?`<p class="box r"><b>${t("short")} <bdi>${money(c.left)}</bdi></b></p>`:""}`:`<p class="muted">${t("needwage")}</p>`}`};
+  const draw=()=>{const c=calc(w);$("wr").innerHTML=`<table>${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}</table><p class="muted" style="margin-block:.6rem">${t("leave_y")}: ${c.yr}</p>${+w.basic>0?`<p>${t("w_net")}</p><p class="due"><bdi>${money(c.net)}</bdi></p>${c.left>.5?`<p class="box r"><b>${t("unpaid")}: <bdi>${money(c.left)}</bdi></b></p>`:""}`:`<p class="muted">${t("needwage")}</p>`}`};
   const cal=()=>{const n=dim(month),lead=(wday(month+"-01")+6)%7;$("cal").innerHTML=Array.from({length:7},(_,i)=>`<span class="wd">${fmtD("2026-11-0"+(i+2),{weekday:"narrow"})}</span>`).join("")+"<i></i>".repeat(lead)+Array.from({length:n},(_,i)=>{const k=pad(i+1),d=month+"-"+k,y=x.days[k],kd=kindOf(d,y);return`<div class="c ${kd}"><button type="button" data-d="${k}" aria-label="${fmtD(d,{day:"numeric",month:"long"})}: ${t("k_"+kd)}">${i+1}</button><input data-q="${k}" inputmode="decimal" value="${esc(y&&y.q||"")}" aria-label="${fmtD(d,{day:"numeric",month:"long"})}, ${t("total")}"></div>`}).join("");
-    document.querySelectorAll("[data-q]").forEach(i=>i.onchange=()=>{setQ(w,month+"-"+i.dataset.q,i.value);i.value=(x.days[i.dataset.q]||{}).q||"";keep();draw()});
-    document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const k=b.dataset.d,d=month+"-"+k,y=x.days[k]||(x.days[k]={q:""});y.t={n:"r",r:"h",h:"n"}[kindOf(d,y)];keep();cal();draw();document.querySelector(`[data-d="${k}"]`).focus()})};
+    document.querySelectorAll("[data-q]").forEach(i=>i.onchange=()=>{setQ(w,month+"-"+i.dataset.q,i.value);i.value=(x.days[i.dataset.q]||{}).q||"";keep();cal();draw()});
+    document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const k=b.dataset.d,d=month+"-"+k,y=x.days[k]||(x.days[k]={q:""});y.t={n:"r",r:"h",h:"l",l:"a",a:"n"}[kindOf(d,y)];if("la".includes(y.t))y.q="";keep();cal();draw();document.querySelector(`[data-d="${k}"]`).focus()})};
   on("bb",()=>turn("list"));on("wo",()=>{olc=CC.find(c=>names(c)===w.nat)||olc;turn("pass")});
   document.querySelectorAll("[data-a]").forEach(i=>i.onchange=()=>{const k=i.dataset.a;w[k]=k==="pn"?i.value.toUpperCase().trim():NUM.includes(k)?(+i.value>0?String(+i.value):""):i.value.trim();keep();$("wc").innerHTML=chips(w);draw()});
   document.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{w.cards[i.dataset.c]=i.value.trim();keep()});
@@ -666,23 +679,23 @@ function workerView(){
   let sure=0;on("dw",()=>{if(!sure){sure=1;$("dw").textContent=t("del2");return}D.rows=D.rows.filter(y=>y!==w);keep();turn("list")});
   cal();draw();if(!w.name)document.querySelector('[data-a="name"]').focus({preventScroll:true});
 }
-function setQ(w,d,v){const x=mo(w,d.slice(0,7)),k=d.slice(8),q=parseFloat(String(v).replace(",","."));const ok=q>0&&q<=24;x.days[k]={...(x.days[k]||{}),q:ok?String(Math.round(q*100)/100):""};if(!ok&&!x.days[k].t)delete x.days[k]}
+function setQ(w,d,v){const x=mo(w,d.slice(0,7)),k=d.slice(8),q=parseFloat(String(v).replace(",","."));const ok=q>0&&q<=24;if(ok&&x.days[k]&&"la".includes(x.days[k].t||"-"))delete x.days[k].t;x.days[k]={...(x.days[k]||{}),q:ok?String(Math.round(q*100)/100):""};if(!ok&&!x.days[k].t)delete x.days[k]}
 
 /* ---- one day, all workers ---- */
 function dayView(){const d=tv.d,R=rowsOk(),k=d.slice(8),m=d.slice(0,7);month=m;
   show2(`<button class="btn small bk" id="bb">${t("back")}</button><h2>${t("day_sheet")}</h2><label>${t("date")}<input type="date" id="dd" value="${d}"></label><button class="btn k" id="d8">${t("all8")}</button>
-  <div class="sheet">${R.length?R.map(w=>{const y=mo(w,m).days[k],kd=kindOf(d,y);return`<div class="att">${face(w)}<b id="n${w.id}"><bdi>${esc(w.name)}</bdi></b><input data-h="${w.id}" inputmode="decimal" value="${esc(y&&y.q||"")}" placeholder="0" aria-labelledby="n${w.id}"><select data-t2="${w.id}" aria-label="${t("kind")}">${["n","r","h"].map(z=>`<option value="${z}" ${z===kd?"selected":""}>${t("k_"+z)}</option>`).join("")}</select></div>`}).join(""):`<p class="pad muted">${t("noteam")}</p>`}</div>`);
+  <div class="sheet">${R.length?R.map(w=>{const y=mo(w,m).days[k],kd=kindOf(d,y);return`<div class="att">${face(w)}<b id="n${w.id}"><bdi>${esc(w.name)}</bdi></b><input data-h="${w.id}" inputmode="decimal" value="${esc(y&&y.q||"")}" placeholder="0" aria-labelledby="n${w.id}"><select data-t2="${w.id}" aria-label="${t("kind")}">${KINDS.map(z=>`<option value="${z}" ${z===kd?"selected":""}>${t("k_"+z)}</option>`).join("")}</select></div>`}).join(""):`<p class="pad muted">${t("noteam")}</p>`}</div>`);
   const W=i=>D.rows.find(x=>x.id===+i);
   on("bb",()=>turn("list"));on("dd",e=>{if(e.target.value){tv.d=e.target.value;dayView()}},"onchange");
-  on("d8",()=>{for(const w of R){const y=mo(w,m).days[k];if(!(y&&y.q))setQ(w,d,8)}keep();dayView();toast(t("saved"))});
+  on("d8",()=>{for(const w of R){const y=mo(w,m).days[k];if(!(y&&(y.q||"la".includes(y.t||"-"))))setQ(w,d,8)}keep();dayView();toast(t("saved"))});
   document.querySelectorAll("[data-h]").forEach(i=>i.onchange=()=>{const w=W(i.dataset.h);setQ(w,d,i.value);i.value=(mo(w,m).days[k]||{}).q||"";keep()});
-  document.querySelectorAll("[data-t2]").forEach(i=>i.onchange=()=>{const x=mo(W(i.dataset.t2),m);x.days[k]={q:"",...(x.days[k]||{}),t:i.value};keep()})}
+  document.querySelectorAll("[data-t2]").forEach(i=>i.onchange=()=>{const x=mo(W(i.dataset.t2),m);x.days[k]={q:"",...(x.days[k]||{}),t:i.value};if("la".includes(i.value)){x.days[k].q="";document.querySelector(`[data-h="${i.dataset.t2}"]`).value=""}keep()})}
 
 /* ---- pay sheets ---- */
-function slipLines(w,c){const{r,p,x}=c,o=[[t("daysw"),r.days],[t("total"),n1(r.total)+" "+t("hr")]];if(r.ot)o.push([t("ot"),n1(r.ot)+" "+t("hr")]);if(!(+w.basic>0))return o;
+function slipLines(w,c){const{r,p,x}=c,o=[[t("daysw"),r.days],[t("total"),n1(r.total)+" "+t("hr")]];if(r.ot)o.push([t("ot"),n1(r.ot)+" "+t("hr")]);if(c.lv)o.push([t("k_l"),c.lv]);if(c.ab)o.push([t("k_a"),c.ab]);if(!(+w.basic>0))return o;
   o.push([t("base"),money(r.base)]);
   if(r.ot)o.push([`${t("ot")}: ${n1(r.ot)} ${t("hr")} × ${n1(p.o)}`,money(r.pot)]);if(r.rest)o.push([`${t("k_r")}: ${n1(r.rest)} ${t("hr")} × ${n1(p.r)}`,money(r.prest)]);if(r.hol)o.push([`${t("k_h")}: ${n1(r.hol)} ${t("hr")} × ${n1(p.h)}`,money(r.phol)]);
-  if(c.bon)o.push([t("w_bon"),money(c.bon)]);c.con.forEach(f=>{if(f.w)o.push([`${esc(f.n)} ${n1(f.rate)}%`,money(-f.w)])});if(+x.adv)o.push([t("w_adv"),money(-x.adv)]);if(+x.ded)o.push([t("w_oth"),money(-x.ded)]);return o}
+  if(c.plv)o.push([`${t("k_l")}: ${c.lv}`,money(c.plv)]);if(c.pab)o.push([`${t("k_a")}: ${c.ab}`,money(-c.pab)]);if(c.bon)o.push([t("w_bon"),money(c.bon)]);c.con.forEach(f=>{if(f.w)o.push([`${esc(f.n)} ${n1(f.rate)}%`,money(-f.w)])});if(+x.adv)o.push([t("w_adv"),money(-x.adv)]);if(+x.ded)o.push([t("w_oth"),money(-x.ded)]);return o}
 const strip=s=>s.replace(/\s*\(PDF\)/,"");
 function slipPaper(R){
   $("paper").innerHTML=R.map(w=>{const c=calc(w),pd=perDay(entries(w),c.p.d,c.p.w,c.p.flat),x=c.x,n=dim(month),cell=i=>{if(i>n)return"<td colspan=4></td>";const k=pad(i),d=month+"-"+k,y=x.days[k],q=+(y&&y.q)||0;return`<td>${i} ${fmtD(d,{weekday:"short"})}</td><td>${kindOf(d,y)==="n"?"":t("k_"+kindOf(d,y))}</td><td>${q?n1(q):"–"}</td><td>${q&&pd[d]&&pd[d].ot?n1(pd[d].ot):""}</td>`};
@@ -690,13 +703,13 @@ function slipPaper(R){
     const hd=`<th>${t("date")}</th><th>${t("kind")}</th><th>${t("total")}</th><th>${t("ot")}</th>`,er=c.con.reduce((a,f)=>a+f.e,0);
     return`<div class="slip"><div class="sh"><div><h1>${esc(D.comp||strip(t("slip")))}</h1><p>${D.comp?strip(t("slip"))+", ":""}<b>${fmtD(month+"-15",{month:"long",year:"numeric"})}</b></p><h2><bdi>${esc(w.name)}</bdi></h2><dl>${id.map(([a,b])=>`<dt>${T[a]?t(a):esc(a)}</dt><dd><bdi>${esc(b)}</bdi></dd>`).join("")}</dl></div>${w.ph?`<img src="${esc(w.ph)}" alt="">`:""}</div>
     <table class="dy"><thead><tr>${hd}${hd}</tr></thead><tbody>${Array.from({length:16},(_,i)=>`<tr>${cell(i+1)}${cell(i+17)}</tr>`).join("")}</tbody></table>
-    <table class="mn">${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}${+w.basic>0?`<tr class="net"><td>${t("w_net")}</td><td><bdi>${money(c.net)}</bdi></td></tr>`:""}${x.paid?`<tr><td>${t("got")}</td><td><bdi>${money(+x.paid)}</bdi></td></tr>`:""}</table>
+    <table class="mn">${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}${+w.basic>0?`<tr class="net"><td>${t("w_net")}</td><td><bdi>${money(c.net)}</bdi></td></tr>`:""}${x.paid?`<tr><td>${t("paidout")}</td><td><bdi>${money(+x.paid)}</bdi></td></tr>`:""}</table>
     ${er?`<p class="fn">${t("con_e").replace(" %","")}: ${c.con.filter(f=>f.e).map(f=>`${esc(f.n)} <bdi>${money(f.e)}</bdi>`).join(", ")}</p>`:""}
     <div class="sg"><span>${t("sign_w")}</span><span>${t("sign_e")}</span></div></div>`}).join("")}
 async function printSlips(R){slipPaper(R);await Promise.all([...$("paper").querySelectorAll("img")].map(i=>i.decode().catch(()=>{})));doc=1;document.title=(R.length===1?R[0].name:strip(t("slips")))+" "+month;print()}
 function teamCsv(){const q=x=>{x=String(x??"");if(/^[=+\-@]/.test(x)&&isNaN(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},r2=x=>Math.round(x*100)/100,F=[...new Set(funds().map(f=>f.n))];
-  const H=["w_name","w_job","w_pass","w_nat","w_pexp","w_vexp","daysw","total","ot","base"].map(t).concat(t("ot")+" "+cur(),t("k_r")+" "+cur(),t("k_h")+" "+cur(),t("w_bon"),F.flatMap(n=>[n+" "+t("con_w").replace(" %",""),n+" "+t("con_e").replace(" %","")]),t("w_adv"),t("w_oth"),t("w_net"),t("got"));
-  save("team-pay-"+month+".csv","\ufeff"+[H.map(q)].concat(rowsOk().map(w=>{const c=calc(w),r=c.r;return[q(w.name),q(w.job),q(w.pn),q(w.nat),w.pexp,w.vexp,r.days,r2(r.total),r2(r.ot),r2(r.base),r2(r.pot),r2(r.prest),r2(r.phol),c.bon,...F.flatMap(n=>{const f=c.con.find(z=>z.n===n);return f?[f.w,f.e]:[0,0]}),+c.x.adv||0,+c.x.ded||0,r2(c.net),+c.x.paid||0]})).map(r=>r.join(",")).join("\r\n"),"text/csv;charset=utf-8")}
+  const H=["w_name","w_job","w_pass","w_nat","w_pexp","w_vexp","daysw","total","ot","base"].map(t).concat(t("ot")+" "+cur(),t("k_r")+" "+cur(),t("k_h")+" "+cur(),t("k_l"),t("k_a"),t("w_bon"),F.flatMap(n=>[n+" "+t("con_w").replace(" %",""),n+" "+t("con_e").replace(" %","")]),t("w_adv"),t("w_oth"),t("w_net"),t("paidout"));
+  save("team-pay-"+month+".csv","\ufeff"+[H.map(q)].concat(rowsOk().map(w=>{const c=calc(w),r=c.r;return[q(w.name),q(w.job),q(w.pn),q(w.nat),w.pexp,w.vexp,r.days,r2(r.total),r2(r.ot),r2(r.base),r2(r.pot),r2(r.prest),r2(r.phol),c.lv,c.ab,c.bon,...F.flatMap(n=>{const f=c.con.find(z=>z.n===n);return f?[f.w,f.e]:[0,0]}),+c.x.adv||0,+c.x.ded||0,r2(c.net),+c.x.paid||0]})).map(r=>r.join(",")).join("\r\n"),"text/csv;charset=utf-8")}
 
 /* ---- passport check ---- */
 let last="",lastName="";
@@ -759,7 +772,7 @@ function toDate(x){if(typeof x==="number"||/^\d{5}(\.\d+)?$/.test(String(x).trim
   if(String(y).length===2)y=2000+ +y;const r=`${y}-${pad(+o)}-${pad(+d)}`,t=new Date(r+"T12:00:00Z");return!isNaN(t)&&t.toISOString().slice(0,10)===r?r:""}
 const num=x=>{if(typeof x==="number")return x;const s=String(x).replace(/[^\d.,-]/g,"");if(!s)return NaN;return parseFloat(/,\d{1,2}$/.test(s)&&!/\.\d/.test(s)?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,""))};
 const FIELDS=["name","job","basic","allow","pn","nat","dob","pexp","vexp","phone","bon","adv","ded","paid","date","hours"];
-const FLBL={name:"w_name",job:"w_job",basic:"basic",allow:"allow",pn:"w_pass",nat:"w_nat",dob:"w_dob",pexp:"w_pexp",vexp:"w_vexp",phone:"w_phone",bon:"w_bon",adv:"w_adv",ded:"w_oth",paid:"got",date:"date",hours:"total"};
+const FLBL={name:"w_name",job:"w_job",basic:"basic",allow:"allow",pn:"w_pass",nat:"w_nat",dob:"w_dob",pexp:"w_pexp",vexp:"w_vexp",phone:"w_phone",bon:"w_bon",adv:"w_adv",ded:"w_oth",paid:"paidout",date:"date",hours:"total"};
 const HINT=[["pexp",/pass.*(exp|valid|end)|(exp|valid).*pass|پاسپورٹ.*(ختم|آخری)|पासपोर्ट.*आख/i],["vexp",/(visa|permit|plks|iqama).*(exp|valid|end)|(exp|valid).*(visa|permit|plks|iqama)/i],["dob",/birth|\bdob\b|پیدائش|जन्म|জন্ম|ميلاد|lahir|nacim|naiss|nasc|рожд|出生/i],["pn",/pass?port|\bpp\b|پاسپورٹ|पासपोर्ट|পাসপোর্ট|राहदानी|جواز|paspor|pasap|passe|паспорт|护照/i],["nat",/national|citizen|قومیت|राष्ट्रीय|জাতীয়তা|جنسية|warga|nacional|граждан|国籍/i],["phone",/phone|mobile|contact|whats|\btel|فون|फ़ोन|ফোন|फोन|هاتف|telep|телеф|电话/i],["adv",/advance|ایڈوانس|एडवांस|অগ্রিম|पेस्की|سلفة|kasbon|anticip|avance|adiant|аванс|预支|pendahul/i],["ded",/deduct|کٹوتی|कटौती|কর্তন|कट्टी|خصم|potong|descuen|retenue|descont|вычет|удерж|扣/i],["bon",/bonus|incentive|بونس|बोनस|বোনাস|مكاف|prime$|преми|奖金/i],["allow",/allow|بدل|elaun|tunjang|الاؤنس|भत्त/i],["paid",/\bpaid\b|received|ادا شدہ/i],["job",/designat|trade|\bjob|position|occupat|category|عہدہ|^کام|^काम|^কাজ|العمل|المهنة|pekerjaan|jabatan|jawatan|trabajo|cargo|fonction|travail|função|должн|^работа|工种|职/i],["basic",/basic|salary|wage|\brate\b|\bpay\b|تنخواہ|वेतन|বেতন|तलब|أجر|راتب|gaji|upah|salario|sueldo|salaire|salário|оклад|зарплат|工资/i],["date",/^date$|^day$|تاریخ|^तारीख|^তারিখ|^मिति|التاريخ|tanggal|tarikh|^fecha|^data$|^дата|日期/i],["hours",/^(total )?(hours?|hrs?)$|گھنٹے|^घंटे|^ঘণ্টা|ساعات|^jam|^horas|^heures|^часы|工时/i],["name",/name|worker|employee|نام|नाम|নাম|الاسم|nama|nombre|^nom\b|nome|имя|фио|姓名/i]];
 function guess(h){h=String(h).trim();if(!h||h.length>60)return"";for(const[k,r]of HINT)if(r.test(h)&&!(k==="name"&&/company|father|agent|bank|supervis/i.test(h)))return k;return""}
 /* is this heading a day of the month? */
@@ -774,7 +787,7 @@ function layout(rows){
   if(!best.sc)best={sc:0,row:-1,from:0,g:{0:"name"},days:{},m:""};
   return best}
 function mark(x){if(x===""||x==null)return null;if(typeof x==="number")return x>0&&x<=24?{q:x}:null;const s=String(x).trim();if(/^\d{1,2}([.,]\d+)?$/.test(s)){const n=parseFloat(s.replace(",","."));return n>0&&n<=24?{q:n}:null}
-  if(/^\d{1,2}:\d\d$/.test(s)){const[a,b]=s.split(":");return{q:+a+b/60}}if(/^(p|pr|present|✓|✔|1\/1)$/i.test(s))return{q:8};if(/^(hd|half|½|p\/2)$/i.test(s))return{q:4};if(/^(off|r|rd|rest|wo)$/i.test(s))return{t:"r"};if(/^(ph|h|hol|holiday)$/i.test(s))return{t:"h"};return null}
+  if(/^\d{1,2}:\d\d$/.test(s)){const[a,b]=s.split(":");return{q:+a+b/60}}if(/^(p|pr|present|✓|✔|1\/1)$/i.test(s))return{q:8};if(/^(hd|half|½|p\/2)$/i.test(s))return{q:4};if(/^(off|r|rd|rest|wo)$/i.test(s))return{t:"r"};if(/^(a|abs|absent)$/i.test(s))return{t:"a"};if(/^(l|al|pl|sl|cl|mc|leave|annual leave|sick|sick leave)$/i.test(s))return{t:"l"};if(/^(ph|h|hol|holiday)$/i.test(s))return{t:"h"};return null}
 function gather(rows,lay,mon){const col=k=>Object.keys(lay.g).find(c=>lay.g[c]===k),nc=col("name"),out=[],at={};if(nc==null)return null;
   const dc=col("date"),hc=col("hours"),long=dc!=null&&hc!=null&&!Object.keys(lay.days).length;
   for(const r of rows.slice(lay.from)){const nm=String(r[nc]??"").trim();if(!nm||/^\d+([.,]\d+)?$/.test(nm)||/^(grand |sub ?)?total\b|^کل\b|^कुल\b/i.test(nm))continue;const o={name:nm.slice(0,80),m:{}};

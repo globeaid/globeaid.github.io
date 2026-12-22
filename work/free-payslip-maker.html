@@ -79,10 +79,10 @@ main section{padding-block:1.5rem}
 .day .t small{display:block;font:650 .85rem/1.3 var(--body);color:var(--visd)}
 .pad{padding:1rem}
 .muted{color:var(--mute);font-size:.97rem}
-label,.lb{display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
-input,select{min-height:48px;border:1px solid #7D899C;border-radius:8px;padding:.4rem .7rem;background:#fff;width:100%;font-weight:500}
+label,.lb{min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
+input,select{min-height:48px;border:1px solid #7D899C;border-radius:8px;padding:.4rem .7rem;background:#fff;width:100%;min-width:0;font-weight:500}
 input[type=number]{font-variant-numeric:tabular-nums}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
+.g2 input[type=date]{padding-inline:.45rem;font-size:.95rem}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
 .seg{display:flex;border:2px solid var(--go);border-radius:8px;overflow:hidden}
 .seg button{flex:1;min-height:46px;border:0;background:#fff;font-weight:650;cursor:pointer;border-inline-start:1px solid var(--line)}
 .seg button:first-child{border:0}
@@ -144,7 +144,7 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .c{border:1px solid var(--line);border-radius:4px;overflow:hidden}.c button{width:100%;min-height:44px;border:0;background:var(--steel);font:650 .95rem var(--num);cursor:pointer;padding:0}
 .c input{border:0;border-radius:0;text-align:center;padding:0;min-height:44px;font-weight:700}
 .c.r button,.key .r{background:#2F5DA8;color:#fff}.c.h button,.key .h{background:var(--visd);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.88rem}.key span{padding:.15rem .6rem;border-radius:4px}.key .n{background:var(--steel)}
+.c.l button,.key .l{background:#0B6B43;color:#fff}.c.a button,.key .a{background:#B3261E;color:#fff}.key{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.88rem}.key span{padding:.15rem .6rem;border-radius:4px}.key .n{background:var(--steel)}
 .mz,.mono{font-family:"OCR B",Consolas,"Roboto Mono","Courier New",monospace;letter-spacing:.02em}
 .mz{background:#fff;border:1px solid var(--line);padding:.8rem;font-size:clamp(.72rem,3.4vw,1rem);color:var(--mute);overflow:hidden;white-space:nowrap}.mz b{color:var(--ink);background:var(--amberbg)}
 .chk .ok b{color:var(--green)}.chk .no b{color:var(--red)}
@@ -195,7 +195,7 @@ nav.bar button{flex:0 0 auto;max-width:none;min-height:64px;grid-auto-flow:colum
 <h1>Free payslips with photo from an Excel timesheet</h1>
 <p>A supervisor with twenty workers often has one big Excel sheet and no payslips. Each worker then has to trust a number he never saw explained. The Team part of GlobeAid Desk reads that sheet and makes one page for each worker: photo, hours of every day, overtime, deductions and the amount to pay.</p>
 <h2>What the sheet should look like</h2>
-<ul><li>One row for each worker, and one row of headings above them.</li><li>A column for the name. Job, basic wage, passport number, passport expiry, advance and deductions are used when they are there.</li><li>Columns 1 to 31 for the days of the month, with the hours worked in each cell.</li><li>The letters P (present, 8 hours), HD (half day, 4 hours), OFF (rest day), PH (public holiday) and A (absent) also work.</li></ul>
+<ul><li>One row for each worker, and one row of headings above them.</li><li>A column for the name. Job, basic wage, passport number, passport expiry, advance and deductions are used when they are there.</li><li>Columns 1 to 31 for the days of the month, with the hours worked in each cell.</li><li>The letters P (present, 8 hours), HD (half day, 4 hours), OFF (rest day), PH (public holiday), L, AL or MC (paid leave) and A (absent) also work. For a monthly wage, each absent day takes off one day of pay.</li></ul>
 <p>Title lines above the headings and a total line below are skipped. You can bring in .xlsx, .csv and Word tables in .docx. An old .xls file must first be saved as .xlsx.</p>
 <h2>Steps</h2>
 <ol><li>Open the app, choose the country and press Team.</li><li>Press Choose file and pick the sheet.</li><li>Check what each column is, then add the workers.</li><li>Open a worker to add a photo or change a day.</li><li>Press Pay sheets for all. In the print window choose Save as PDF.</li></ol>

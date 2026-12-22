@@ -79,10 +79,10 @@ main section{padding-block:1.5rem}
 .day .t small{display:block;font:650 .85rem/1.3 var(--body);color:var(--visd)}
 .pad{padding:1rem}
 .muted{color:var(--mute);font-size:.97rem}
-label,.lb{display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
-input,select{min-height:48px;border:1px solid #7D899C;border-radius:8px;padding:.4rem .7rem;background:#fff;width:100%;font-weight:500}
+label,.lb{min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:.25rem;font-weight:600;font-size:.97rem}
+input,select{min-height:48px;border:1px solid #7D899C;border-radius:8px;padding:.4rem .7rem;background:#fff;width:100%;min-width:0;font-weight:500}
 input[type=number]{font-variant-numeric:tabular-nums}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
+.g2 input[type=date]{padding-inline:.45rem;font-size:.95rem}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end}
 .seg{display:flex;border:2px solid var(--go);border-radius:8px;overflow:hidden}
 .seg button{flex:1;min-height:46px;border:0;background:#fff;font-weight:650;cursor:pointer;border-inline-start:1px solid var(--line)}
 .seg button:first-child{border:0}
@@ -144,7 +144,7 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .c{border:1px solid var(--line);border-radius:4px;overflow:hidden}.c button{width:100%;min-height:44px;border:0;background:var(--steel);font:650 .95rem var(--num);cursor:pointer;padding:0}
 .c input{border:0;border-radius:0;text-align:center;padding:0;min-height:44px;font-weight:700}
 .c.r button,.key .r{background:#2F5DA8;color:#fff}.c.h button,.key .h{background:var(--visd);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.88rem}.key span{padding:.15rem .6rem;border-radius:4px}.key .n{background:var(--steel)}
+.c.l button,.key .l{background:#0B6B43;color:#fff}.c.a button,.key .a{background:#B3261E;color:#fff}.key{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.88rem}.key span{padding:.15rem .6rem;border-radius:4px}.key .n{background:var(--steel)}
 .mz,.mono{font-family:"OCR B",Consolas,"Roboto Mono","Courier New",monospace;letter-spacing:.02em}
 .mz{background:#fff;border:1px solid var(--line);padding:.8rem;font-size:clamp(.72rem,3.4vw,1rem);color:var(--mute);overflow:hidden;white-space:nowrap}.mz b{color:var(--ink);background:var(--amberbg)}
 .chk .ok b{color:var(--green)}.chk .no b{color:var(--red)}
