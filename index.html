@@ -1319,7 +1319,8 @@ async function googlePlace(r,q){
 async function wikiPhoto(r){
   const api="https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&", core=norm(r[1].replace(/\(.*?\)/g,"")).replace(/\b(emergency|casualty|the)\b/g," ").replace(/ +/g," ").trim();
   const d=await (await fetch(api+"generator=search&gsrlimit=4&gsrsearch="+encodeURIComponent(r[1]+" "+r[2])+"&prop=pageimages&piprop=name|thumbnail&pilicense=free&pithumbsize=800")).json();
-  const pg=Object.values(d.query&&d.query.pages||{}).sort((a,b)=>a.index-b.index).find(p=>{const x=norm(p.title);return p.thumbnail&&p.pageimage&&!/\.svg$|logo|map|seal/i.test(p.pageimage)&&(x.includes(core)||core.includes(x)&&x.split(" ").length>1&&/hospital|clinic|medical|institut|klinik|charit/.test(x))});
+  const pg=Object.values(d.query&&d.query.pages||{}).sort((a,b)=>a.index-b.index).find(p=>{const x=norm(p.title), no=/station|\bmrt\b|\blrt\b|metro|railway|\bline\b|\broad\b|street|bridge|airport|bombing|attack|shooting|disaster|murder|scandal|collapse|massacre|\blist\b|school|stadium|mosque|church|temple|museum|film|district|portrait/i;
+    return p.thumbnail&&p.pageimage&&!/\.svg$|logo|map|seal/i.test(p.pageimage)&&!no.test(p.title.replace(core,""))&&!no.test(p.pageimage.replace(/_/g," "))&&/hospital|clinic|medical|institut|klinik|charit|infirmary|sanatori|health/.test(x)&&(x.includes(core)||core.includes(x)&&x.split(" ").length>1)});
   if(!pg)return null;
   const m=await (await fetch(api+"prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName&titles="+encodeURIComponent("File:"+pg.pageimage))).json();
   const ii=(Object.values(m.query.pages)[0].imageinfo||[])[0];if(!ii)return null;
