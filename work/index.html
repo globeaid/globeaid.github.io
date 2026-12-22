@@ -151,6 +151,8 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .roles button:first-child{background:var(--go);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 .home{gap:1.25rem}.two{display:grid;gap:1.25rem}
 .home .hd .btn{flex:0 0 auto}.home .hd h2{flex:1 1 8rem}
+table.hm{font-variant-numeric:tabular-nums}.hm tr>*{padding:.55rem .3rem!important;font-size:.95rem;border-bottom:1px solid var(--line);text-align:end!important;vertical-align:baseline}.hm tr>:first-child{text-align:start!important;padding-inline-start:0!important;overflow-wrap:anywhere}.hm tr>:last-child{padding-inline-end:0!important}.hm thead tr>*{font-size:.84rem;color:var(--mute);font-weight:600}.hm tbody td:last-child{font-weight:700}.hm tfoot th,.hm tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--ink)}
+#paper .hm{margin-top:3mm}#paper .hm tr>*{padding:1mm 1.5mm!important;border:.3mm solid #999;color:#000;font-size:inherit}
 .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;align-items:end;height:112px;margin-top:.4rem}
 .bars div{display:grid;justify-items:center;align-content:end;gap:.2rem;font-size:.82rem;min-width:0}.bars small{font:650 .82rem var(--num)}.bars i{display:flex;width:min(30px,80%);background:var(--go);border-radius:5px 5px 2px 2px;min-height:3px;overflow:hidden}.bars u{display:block;width:100%;background:#F2A900}.bars span{color:var(--mute)}
 .key2{display:flex;gap:.4rem;align-items:center;font-size:.86rem;color:var(--mute);margin-top:.5rem}.key2 i{width:12px;height:12px;border-radius:3px;background:#F2A900}
@@ -541,6 +543,27 @@ add("l_find","Search language¦زبان تلاش کریں¦भाषा खो�
 add("att_in","Bring in an attendance sheet (Excel, Word or PDF)¦حاضری کی شیٹ ڈالیں (ایکسل، ورڈ یا PDF)¦हाज़िरी की शीट डालें (एक्सेल, वर्ड या PDF)¦হাজিরার শিট আনুন (এক্সেল, ওয়ার্ড বা PDF)¦हाजिरीको सिट हाल्नुहोस् (एक्सेल, वर्ड वा PDF)¦استيراد ورقة حضور (Excel أو Word أو PDF)¦Masukkan lembar absensi (Excel, Word, atau PDF)¦Traer una hoja de asistencia (Excel, Word o PDF)¦Importer une feuille de présence (Excel, Word ou PDF)¦Trazer folha de presença (Excel, Word ou PDF)¦Загрузить табель (Excel, Word или PDF)¦导入考勤表（Excel、Word 或 PDF）¦Masukkan helaian kehadiran (Excel, Word atau PDF)");
 }
 
+/* ---- hours and money, side by side ---- */
+{const add=(k,s)=>{const a=s.split("¦");if(a.length!==13)throw k;T[k]=a};
+add("h_h","How hours are counted¦گھنٹوں کا حساب¦घंटों का हिसाब¦ঘণ্টার হিসাব¦घण्टाको हिसाब¦كيف تُحسب الساعات¦Cara menghitung jam¦Cómo se cuentan las horas¦Comment les heures sont comptées¦Como as horas são contadas¦Как считаются часы¦工时怎么算¦Cara jam dikira");
+add("h_law","Law here¦یہاں کا قانون¦यहाँ का क़ानून¦এখানকার আইন¦यहाँको कानुन¦القانون هنا¦Hukum di sini¦Ley de aquí¦Loi d'ici¦Lei daqui¦Закон здесь¦当地法律¦Undang-undang di sini");
+add("h_nh","Normal hours¦عام گھنٹے¦सामान्य घंटे¦সাধারণ ঘণ্টা¦सामान्य घण्टा¦ساعات عادية¦Jam biasa¦Horas normales¦Heures normales¦Horas normais¦Обычные часы¦正常工时¦Jam biasa");
+add("h_hrs","Hours¦گھنٹے¦घंटे¦ঘণ্টা¦घण्टा¦الساعات¦Jam¦Horas¦Heures¦Horas¦Часы¦小时¦Jam");
+add("h_rate","For one hour¦ایک گھنٹے کے¦एक घंटे का¦এক ঘণ্টার¦एक घण्टाको¦للساعة¦Per jam¦Por hora¦Par heure¦Por hora¦За час¦每小时¦Sejam");
+add("h_amt","Money¦پیسے¦पैसे¦টাকা¦पैसा¦المبلغ¦Uang¦Dinero¦Montant¦Valor¦Сумма¦金额¦Jumlah wang");
+add("h_tot","Total¦کل¦कुल¦মোট¦जम्मा¦المجموع¦Total¦Total¦Total¦Total¦Итого¦合计¦Jumlah");
+add("h_ov","How overtime is paid¦اوور ٹائم کے پیسے کیسے ملتے ہیں¦ओवरटाइम के पैसे कैसे मिलते हैं¦ওভারটাইমের টাকা কীভাবে দেওয়া হয়¦ओभरटाइमको पैसा कसरी दिइन्छ¦كيف يُدفع العمل الإضافي¦Cara lembur dibayar¦Cómo se pagan las horas extra¦Comment les heures sup sont payées¦Como as horas extras são pagas¦Как платят за сверхурочные¦加班费怎么付¦Cara kerja lebih masa dibayar");
+add("h_x","Higher rate¦زیادہ ریٹ¦ज़्यादा रेट¦বেশি হার¦बढी दर¦أجر أعلى¦Tarif lebih tinggi¦Tarifa mayor¦Taux majoré¦Taxa maior¦По повышенной¦更高费率¦Kadar lebih tinggi");
+add("h_s","Same rate¦وہی ریٹ¦वही रेट¦একই হার¦उही दर¦نفس الأجر¦Tarif sama¦Misma tarifa¦Même taux¦Mesma taxa¦По обычной¦相同费率¦Kadar sama");
+add("h_f","Fixed amount¦مقررہ رقم¦तय रक़म¦নির্দিষ্ট টাকা¦तोकिएको रकम¦مبلغ ثابت¦Jumlah tetap¦Importe fijo¦Montant fixe¦Valor fixo¦Твёрдая сумма¦固定金额¦Jumlah tetap");
+add("h_fo","Overtime pay for one hour¦ایک گھنٹہ اوور ٹائم کے پیسے¦एक घंटे ओवरटाइम के पैसे¦এক ঘণ্টা ওভারটাইমের টাকা¦एक घण्टा ओभरटाइमको पैसा¦أجر ساعة إضافية واحدة¦Upah lembur satu jam¦Pago por una hora extra¦Paie d'une heure sup¦Pagamento de uma hora extra¦Оплата одного сверхурочного часа¦一小时加班费¦Bayaran lebih masa sejam");
+add("h_one","One normal hour¦ایک عام گھنٹہ¦एक सामान्य घंटा¦এক সাধারণ ঘণ্টা¦एक सामान्य घण्टा¦ساعة عادية واحدة¦Satu jam biasa¦Una hora normal¦Une heure normale¦Uma hora normal¦Один обычный час¦一个正常工时¦Satu jam biasa");
+add("h_low","This is less than the law we checked. One overtime hour should be at least¦یہ ہمارے دیکھے ہوئے قانون سے کم ہے۔ اوور ٹائم کے ایک گھنٹے کے کم از کم¦यह हमारे देखे हुए क़ानून से कम है। ओवरटाइम के एक घंटे का कम से कम¦এটি আমাদের দেখা আইনের চেয়ে কম। এক ঘণ্টা ওভারটাইমের জন্য অন্তত¦यो हामीले हेरेको कानुनभन्दा कम हो। एक घण्टा ओभरटाइमको कम्तीमा¦هذا أقل من القانون الذي راجعناه. ساعة العمل الإضافي يجب ألا تقل عن¦Ini lebih rendah dari hukum yang kami periksa. Satu jam lembur paling sedikit¦Es menos que la ley que revisamos. Una hora extra debe ser al menos¦C'est moins que la loi que nous avons vérifiée. Une heure sup doit être d'au moins¦É menos que a lei que verificamos. Uma hora extra deve ser pelo menos¦Это меньше, чем в проверенном нами законе. Час сверхурочных должен быть не меньше¦低于我们查到的法律。一小时加班费至少应为¦Ini kurang daripada undang-undang yang kami semak. Sejam lebih masa mestilah sekurang-kurangnya");
+add("h_long","This is longer than the normal hours in the law we checked. The law counts the extra hours as overtime.¦یہ ہمارے دیکھے ہوئے قانون کے عام گھنٹوں سے زیادہ ہے۔ قانون میں اوپر کے گھنٹے اوور ٹائم گنے جاتے ہیں۔¦यह हमारे देखे हुए क़ानून के सामान्य घंटों से ज़्यादा है। क़ानून में ऊपर के घंटे ओवरटाइम गिने जाते हैं।¦এটি আমাদের দেখা আইনের সাধারণ ঘণ্টার চেয়ে বেশি। আইনে বাড়তি ঘণ্টা ওভারটাইম ধরা হয়।¦यो हामीले हेरेको कानुनको सामान्य घण्टाभन्दा बढी हो। कानुनमा बढी घण्टा ओभरटाइम गनिन्छ।¦هذا أطول من الساعات العادية في القانون الذي راجعناه. القانون يحسب الساعات الزائدة عملاً إضافياً.¦Ini lebih lama dari jam biasa dalam hukum yang kami periksa. Hukum menghitung jam selebihnya sebagai lembur.¦Es más que las horas normales de la ley que revisamos. La ley cuenta las horas de más como extra.¦C'est plus que les heures normales de la loi que nous avons vérifiée. La loi compte le surplus en heures sup.¦É mais que as horas normais da lei que verificamos. A lei conta as horas a mais como extras.¦Это больше обычных часов в проверенном нами законе. Лишние часы закон считает сверхурочными.¦超过我们查到的法定正常工时。法律把多出的时间算作加班。¦Ini lebih panjang daripada jam biasa dalam undang-undang yang kami semak. Undang-undang mengira jam lebihan sebagai lebih masa.");
+add("h_own","This person's hours¦اس بندے کے گھنٹے¦इस व्यक्ति के घंटे¦এই ব্যক্তির ঘণ্টা¦यो व्यक्तिको घण्टा¦ساعات هذا الشخص¦Jam orang ini¦Horas de esta persona¦Heures de cette personne¦Horas desta pessoa¦Часы этого человека¦此人的工时¦Jam orang ini");
+add("h_ownn","Leave empty to use the country's rule.¦خالی چھوڑیں تو ملک کا اصول لگے گا۔¦खाली छोड़ें तो देश का नियम लगेगा।¦খালি রাখলে দেশের নিয়ম চলবে।¦खाली छोडे देशको नियम लाग्छ।¦اتركه فارغاً لاستخدام قاعدة البلد.¦Kosongkan untuk memakai aturan negara.¦Déjalo vacío para usar la regla del país.¦Laissez vide pour utiliser la règle du pays.¦Deixe vazio para usar a regra do país.¦Оставьте пустым, чтобы применить правило страны.¦留空则使用该国规定。¦Biarkan kosong untuk guna peraturan negara.");
+}
+
 /* Overtime rules we could check. o overtime, r rest day, h public holiday (times the normal hourly wage),
    rm/hm the same for people on a monthly wage where it differs, d/w normal hours, m hours used to turn a monthly wage into an hourly one.
    A missing r or h means we did not find a clear rate, so the overtime rate is shown and the person is asked to check. */
@@ -558,6 +581,14 @@ PK:{o:2,d:9,w:48,m:208,c:"PKR",n:["area"],s:"https://wageindicator.org/en-pk/wor
 BD:{o:2,d:8,w:48,m:208,c:"BDT",n:["basic"],s:"https://mihcm.com/blog/working-hours-overtime-and-attendance-compliance-in-bangladesh"},
 NP:{o:1.5,r:1.5,d:8,w:48,m:208,c:"NPR",n:[],s:"https://wageindicator.org/ne-np/work-in-nepal/labour-law/compensation-and-working-time/"},
 PH:{o:1.25,r:1.3,h:2,hm:1,d:8,w:48,m:208,c:"PHP",n:[],s:"https://library.laborlaw.ph/pd-442-labor-code-book-3/"},
+CN:{o:1.5,r:2,h:3,d:8,w:40,m:174,c:"CNY",n:[],s:"https://enghunan.gov.cn/hneng/Services/Work/LaborRights/202512/t20251229_33882118.html"},
+KR:{o:1.5,r:1.5,h:1.5,d:8,w:40,m:209,c:"KRW",n:["night"],s:"https://chambers.com/practice-guides/guides/employment-2026/south-korea/law-and-practice"},
+TH:{o:1.5,r:2,rm:1,h:2,hm:1,d:8,w:48,m:240,c:"THB",n:[],s:"https://www.tilleke.com/insights/major-amendments-thailands-labor-protection-act-take-effect-early-2019/"},
+VN:{o:1.5,r:2,h:3,d:8,w:48,m:208,c:"VND",n:["night"],s:"https://www.aseanbriefing.com/news/working-hours-and-overtime-regulations-in-vietnam-what-foreign-employers-must-know/"},
+LK:{o:1.5,h:2,d:8,w:45,m:240,c:"LKR",n:[],s:"https://wageindicator.org/en-lk/work-in-sri-lanka/labour-law/compensation-and-working-time"},
+JO:{o:1.25,r:1.5,h:1.5,d:8,w:48,m:240,c:"JOD",n:[],s:"https://www.atlashxm.com/countries/jordan"},
+TR:{o:1.5,d:24,w:45,m:225,c:"TRY",n:[],s:"https://www.mondaq.com/turkey/employee-rights-labour-relations/1798780/how-to-calculate-overtime-pay-in-turkey-claims-limits-and-legal-process"},
+ZA:{o:1.5,r:2,h:2,hm:1,d:9,w:45,m:195,c:"ZAR",n:["limit"],s:"https://www.westerncape.gov.za/basic-conditions-employment-act"},
 JP:{o:1.25,r:1.35,h:1.35,d:8,w:40,m:173.33,c:"JPY",n:["night"],s:"https://jsite.mhlw.go.jp/tokyo-foreigner/english/seekers_1/spec/spec_1c.html"},
 US:{flat:1,o:1.5,r:1,h:1,d:24,w:40,m:173.33,c:"USD",n:["area","limit"],s:"https://www.dol.gov/agencies/whd/overtime"},
 CA:{o:1.5,d:8,w:40,m:173.33,c:"CAD",n:["area"],s:"https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._986/page-1.html"},
@@ -609,7 +640,7 @@ function pay(entries,month,p){
   r.base=p.type==="m"?b+a:p.type==="d"?b*(r.nd||0)+a:hour*r.n+a;
   /* Saudi law: the full hourly wage plus half of the basic hourly wage */
   const full=p.full&&p.type==="m"?(b+a)/p.m:hour;
-  r.pot=r.ot*(full+hour*(p.o-1));
+  r.pot=r.ot*(p.ov==="f"&&+p.fo>0?+p.fo:p.ov==="s"?hour:full+hour*(p.o-1));
   r.prest=r.rest*hour*p.r;r.phol=r.hol*hour*p.h;
   r.sum=r.base+r.pot+r.prest+r.phol;
   return r;
@@ -679,8 +710,10 @@ const kindOf=(d,x)=>x&&x.t||(String(D.rest)!==""&&wday(d)===+D.rest?"r":"n");
 const entries=w=>Object.entries(w.m).flatMap(([m,x])=>Object.entries(x.days).filter(([,y])=>+y.q>0).map(([n,y])=>{const d=m+"-"+n;return{d,q:y.q,t:kindOf(d,y)}}));
 const funds=()=>D.con[S.country]||((FUND[S.country]||{}).l||(NAMEONLY[S.country]||"").split("|").filter(Boolean).map(n=>[n])).map(([n,w="",e="",cap="",upto=""])=>({n,w,e,cap:cap||"",upto:upto||""}));
 const oldRow=w=>{for(const k of["bank","acct","holder"])if(w[k]==null)w[k]="";w.cards=w.cards||{};if(!w.u)w.u=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join("")};
+/* one person may have a longer or shorter normal day, or a fixed sum for an overtime hour */
+const own=(q,dh,fo)=>{const o={...q};if(+dh>0&&+dh<=24){o.d=+dh;o.w=Math.max(q.w,+dh*6)}if(+fo>0){o.ov="f";o.fo=+fo}return o};
 function calc(w){
-  const p={...rates(w.type),type:w.type,basic:w.basic,allow:w.type==="m"?w.allow:0},r=pay(entries(w),month,p),x=mo(w),bon=+x.bon||0;
+  const p={...own(rates(w.type),w.dh,w.fo),type:w.type,basic:w.basic,allow:w.type==="m"?w.allow:0},r=pay(entries(w),month,p),x=mo(w),bon=+x.bon||0;
   /* one day's pay: the hourly wage times the normal hours of a day. Absence is taken off a monthly wage; paid leave is added to a daily or hourly one. */
   const cnt=k=>Object.values(x.days).filter(y=>y.t===k).length,one=r.hour*(p.d>12?8:p.d),lv=cnt("l"),ab=cnt("a"),plv=w.type==="m"?0:lv*one,pab=w.type==="m"?Math.min(r.base,ab*one):0,gross=r.sum+bon+plv-pab;
   const yr=Object.keys(w.m).filter(m=>m.startsWith(month.slice(0,4))).reduce((a,m)=>a+Object.values(w.m[m].days).filter(y=>y.t==="l").length,0);
@@ -730,7 +763,7 @@ function listView(){
 }
 const b64=a=>{let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)},u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function askPw(){return new Promise(ok=>{const d=$("dlg");let v=null;d.innerHTML=`<form class="stack" id="af"><label>${t("pw")}<input type="password" id="ap"></label><div class="row"><button class="btn k">${t("unlock")}</button><button type="button" class="btn" id="ax">${t("cancel")}</button></div></form>`;if(!d.open)d.showModal();$("af").onsubmit=e=>{e.preventDefault();v=$("ap").value;d.close()};$("ax").onclick=()=>d.close();d.addEventListener("close",()=>ok(v),{once:true})})}
-const KINDS=["n","r","h","l","a"],TXT=["name","job","phone","pn","nat","bank","acct","holder"],DT=["dob","pexp","vexp"],NUM=["basic","allow"],MN=["bon","adv","ded","paid"];
+const KINDS=["n","r","h","l","a"],TXT=["name","job","phone","pn","nat","bank","acct","holder"],DT=["dob","pexp","vexp"],NUM=["basic","allow","dh","fo"],MN=["bon","adv","ded","paid"];
 function mkW(o){const w={id:D.rows.reduce((m,x)=>Math.max(m,x.id),0)+1,name:"",job:"",phone:"",pn:"",nat:"",bank:"",acct:"",holder:"",dob:"",pexp:"",vexp:"",ph:"",type:"m",basic:"",allow:"",con:D.on,cards:{},m:{},dn:0,u:/^[a-z0-9]{8,24}$/.test(o.u||"")?o.u:Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>(x%36).toString(36)).join("")};
   for(const k of TXT)if(typeof o[k]==="string")w[k]=o[k].slice(0,80);for(const k of DT)if(/^\d{4}-\d\d-\d\d$/.test(o[k]||""))w[k]=o[k];for(const k of NUM)if(+o[k]>0)w[k]=String(+o[k]);
   if(["m","d","h"].includes(o.type))w.type=o.type;if(typeof o.con==="boolean")w.con=o.con;
@@ -761,6 +794,7 @@ function workerView(){
   <div class="who"><label class="pick">${face(w,"pic")}<span>${t("w_photo")}</span><input type="file" id="wp" accept="image/*"></label><div class="stack">${F("name","w_name",'maxlength="80" autocomplete="off"')}${F("job","w_job",'maxlength="60" list="lj"')}</div></div>
   <div class="lb"><span id="pl">${t("ptype")}</span><div class="seg" role="group" aria-labelledby="pl">${["m","d","h"].map(k=>`<button type="button" data-p="${k}" aria-pressed="${w.type===k}">${t("p_"+k)}</button>`).join("")}</div></div>
   <div class="g2">${F("basic","basic",'type="number" min="0" step="any" inputmode="decimal"')}${w.type==="m"?F("allow","allow",'type="number" min="0" step="any" inputmode="decimal"'):""}</div>
+  <details ${w.dh||w.fo?"open":""}><summary>${t("h_own")}</summary><div class="stack"><div class="g2"><label>${t("r_d")}<input data-a="dh" type="number" min="1" max="24" step="any" inputmode="decimal" value="${esc(w.dh||"")}" placeholder="${LAWD()}"></label><label>${t("h_fo")}<input data-a="fo" type="number" min="0" step="any" inputmode="decimal" value="${esc(w.fo||"")}"></label></div><p class="muted">${t("h_ownn")}</p></div></details>
   <details ${w.pn||w.pexp||w.vexp?"":"open"}><summary>${t("w_pass")}</summary><div class="stack">${F("pn","w_pass",'maxlength="20" autocapitalize="characters" autocomplete="off"')}<div class="g2">${F("nat","w_nat",'maxlength="40" list="ln"')}${F("dob","w_dob",'type="date"')}${F("pexp","w_pexp",'type="date"')}${F("vexp","w_vexp",'type="date"')}</div>${F("phone","w_phone",'type="tel" maxlength="24"')}
   </div></details><details ${w.acct?"":"open"}><summary>${t("bank")}</summary><div class="stack">${F("bank","bank",'maxlength="60" list="lb"')}${F("acct","acct",'maxlength="40" autocomplete="off" autocapitalize="characters"')}${F("holder","holder",'maxlength="80" autocomplete="off"')}</div></details><details><summary>${t("w_cards")}</summary><div class="stack"><div class="g2">${cardsOf(S.country).map(c=>`<label><span lang="en">${c}</span><input data-c="${esc(c)}" maxlength="60" autocomplete="off" value="${esc(w.cards[c]||"")}"></label>`).join("")}</div></div></details>
   <button class="btn small" id="wo">${t("ol_h")}</button>
@@ -774,7 +808,7 @@ function workerView(){
   <div class="g2">${[["bon","w_bon"],["adv","w_adv"],["ded","w_oth"],["paid","paidout"]].map(([k,l])=>`<label>${t(l)}<input type="number" min="0" step="any" inputmode="decimal" data-m="${k}" value="${esc(x[k])}"></label>`).join("")}</div>
   <div id="wr"></div></div></div>
   <div class="row"><button class="btn k" id="sl">${t("slip")}</button><button class="btn" id="rf">${t("rec")}</button></div><button class="btn small warn" id="dw">${t("delw")}</button>`);
-  const draw=()=>{const c=calc(w);$("wr").innerHTML=`<table>${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}</table><p class="muted" style="margin-block:.6rem">${t("leave_y")}: ${c.yr}</p>${+w.basic>0?`<p>${t("w_net")}</p><p class="due"><bdi>${money(c.net)}</bdi></p>${c.left>.5?`<p class="box r"><b>${t("unpaid")}: <bdi>${money(c.left)}</bdi></b></p>`:""}`:`<p class="muted">${t("needwage")}</p>`}`};
+  const draw=()=>{const c=calc(w);$("wr").innerHTML=`${payTable(c.r,c.p,w.basic)}<table>${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}</table><p class="muted" style="margin-block:.6rem">${t("leave_y")}: ${c.yr}</p>${+w.basic>0?`<p>${t("w_net")}</p><p class="due"><bdi>${money(c.net)}</bdi></p>${c.left>.5?`<p class="box r"><b>${t("unpaid")}: <bdi>${money(c.left)}</bdi></b></p>`:""}`:`<p class="muted">${t("needwage")}</p>`}`};
   const cal=()=>{const n=dim(month),lead=(wday(month+"-01")+6)%7;$("cal").innerHTML=Array.from({length:7},(_,i)=>`<span class="wd">${fmtD("2026-11-0"+(i+2),{weekday:"narrow"})}</span>`).join("")+"<i></i>".repeat(lead)+Array.from({length:n},(_,i)=>{const k=pad(i+1),d=month+"-"+k,y=x.days[k],kd=kindOf(d,y);return`<div class="c ${kd}"><button type="button" data-d="${k}" aria-label="${fmtD(d,{day:"numeric",month:"long"})}: ${t("k_"+kd)}">${i+1}</button><input data-q="${k}" inputmode="decimal" value="${esc(y&&y.q||"")}" aria-label="${fmtD(d,{day:"numeric",month:"long"})}, ${t("total")}"></div>`}).join("");
     document.querySelectorAll("[data-q]").forEach(i=>i.onchange=()=>{setQ(w,month+"-"+i.dataset.q,i.value);i.value=(x.days[i.dataset.q]||{}).q||"";keep();cal();draw()});
     document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const k=b.dataset.d,d=month+"-"+k,y=x.days[k]||(x.days[k]={q:""});y.t={n:"r",r:"h",h:"l",l:"a",a:"n"}[kindOf(d,y)];if("la".includes(y.t))y.q="";keep();cal();draw();document.querySelector(`[data-d="${k}"]`).focus()})};
@@ -789,7 +823,7 @@ function workerView(){
   on("cx",e=>{w.con=D.on=e.target.checked;keep();draw()},"onchange");
   on("wp",async e=>{try{w.ph=await shrink(e.target.files[0],300,375);keep();const y=scrollY;workerView();scrollTo(0,y)}catch(z){toast(t("badfile"))}},"onchange");
   on("mon",e=>{if(e.target.value){month=e.target.value;const y=scrollY;workerView();scrollTo(0,y)}},"onchange");
-  on("fill",()=>{const today=iso(new Date());for(let i=1;i<=dim(month);i++){const k=pad(i),d=month+"-"+k;if(d<=today&&kindOf(d,x.days[k])==="n"&&!(x.days[k]&&x.days[k].q))x.days[k]={...x.days[k],q:"8"}}keep();cal();draw()});
+  on("fill",()=>{const today=iso(new Date());for(let i=1;i<=dim(month);i++){const k=pad(i),d=month+"-"+k;if(d<=today&&kindOf(d,x.days[k])==="n"&&!(x.days[k]&&x.days[k].q))x.days[k]={...x.days[k],q:String(+w.dh||8)}}keep();cal();draw()});
   on("sl",()=>{if(w.name)printSlips([w]);else document.querySelector('[data-a="name"]').focus()});
   let sure=0;on("dw",()=>{if(!sure){sure=1;$("dw").textContent=t("del2");return}D.rows=D.rows.filter(y=>y!==w);kv("readwrite",undefined,"d:"+w.u).catch(()=>{});keep();turn("list")});
   cal();draw();if(!w.name)document.querySelector('[data-a="name"]').focus({preventScroll:true});
@@ -803,14 +837,12 @@ function dayView(){const d=tv.d,R=rowsOk(),k=d.slice(8),m=d.slice(0,7);month=m;
   const W=i=>D.rows.find(x=>x.id===+i);
   on("bb",()=>turn("list"));on("dd",e=>{if(e.target.value){tv.d=e.target.value;dayView()}},"onchange");
   on("af1",e=>{const f=[...e.target.files];e.target.value="";if(f.length)importFiles(f)},"onchange");
-  on("d8",()=>{for(const w of R){const y=mo(w,m).days[k];if(!(y&&(y.q||"la".includes(y.t||"-"))))setQ(w,d,8)}keep();dayView();toast(t("saved"))});
+  on("d8",()=>{for(const w of R){const y=mo(w,m).days[k];if(!(y&&(y.q||"la".includes(y.t||"-"))))setQ(w,d,+w.dh||8)}keep();dayView();toast(t("saved"))});
   document.querySelectorAll("[data-h]").forEach(i=>i.onchange=()=>{const w=W(i.dataset.h);setQ(w,d,i.value);i.value=(mo(w,m).days[k]||{}).q||"";keep()});
   document.querySelectorAll("[data-t2]").forEach(i=>i.onchange=()=>{const x=mo(W(i.dataset.t2),m);x.days[k]={q:"",...(x.days[k]||{}),t:i.value};if("la".includes(i.value)){x.days[k].q="";document.querySelector(`[data-h="${i.dataset.t2}"]`).value=""}keep()})}
 
 /* ---- pay sheets ---- */
-function slipLines(w,c){const{r,p,x}=c,o=[[t("daysw"),r.days],[t("total"),n1(r.total)+" "+t("hr")]];if(r.ot)o.push([t("ot"),n1(r.ot)+" "+t("hr")]);if(c.lv)o.push([t("k_l"),c.lv]);if(c.ab)o.push([t("k_a"),c.ab]);if(!(+w.basic>0))return o;
-  o.push([t("base"),money(r.base)]);
-  if(r.ot)o.push([`${t("ot")}: ${n1(r.ot)} ${t("hr")} × ${n1(p.o)}`,money(r.pot)]);if(r.rest)o.push([`${t("k_r")}: ${n1(r.rest)} ${t("hr")} × ${n1(p.r)}`,money(r.prest)]);if(r.hol)o.push([`${t("k_h")}: ${n1(r.hol)} ${t("hr")} × ${n1(p.h)}`,money(r.phol)]);
+function slipLines(w,c){const{r,p,x}=c,o=[[t("daysw"),r.days]];if(!(+w.basic>0)){o.push([t("total"),n1(r.total)+" "+t("hr")]);if(r.ot)o.push([t("ot"),n1(r.ot)+" "+t("hr")])}if(c.lv)o.push([t("k_l"),c.lv]);if(c.ab)o.push([t("k_a"),c.ab]);if(!(+w.basic>0))return o;
   if(c.plv)o.push([`${t("k_l")}: ${c.lv}`,money(c.plv)]);if(c.pab)o.push([`${t("k_a")}: ${c.ab}`,money(-c.pab)]);if(c.bon)o.push([t("w_bon"),money(c.bon)]);c.con.forEach(f=>{if(f.w)o.push([`${esc(f.n)} ${n1(f.rate)}%`,money(-f.w)])});if(+x.adv)o.push([t("w_adv"),money(-x.adv)]);if(+x.ded)o.push([t("w_oth"),money(-x.ded)]);return o}
 const strip=s=>s.replace(/\s*\(PDF\)/,"");
 function slipPaper(R){
@@ -819,7 +851,7 @@ function slipPaper(R){
     const hd=`<th>${t("date")}</th><th>${t("kind")}</th><th>${t("total")}</th><th>${t("ot")}</th>`,er=c.con.reduce((a,f)=>a+f.e,0);
     return`<div class="slip"><div class="sh"><div><h1>${esc(D.comp||strip(t("slip")))}</h1><p>${D.comp?strip(t("slip"))+", ":""}<b>${fmtD(month+"-15",{month:"long",year:"numeric"})}</b></p><h2><bdi>${esc(w.name)}</bdi></h2><dl>${id.map(([a,b])=>`<dt>${T[a]?t(a):esc(a)}</dt><dd><bdi>${esc(b)}</bdi></dd>`).join("")}</dl></div>${w.ph?`<img src="${esc(w.ph)}" alt="">`:""}</div>
     <table class="dy"><thead><tr>${hd}${hd}</tr></thead><tbody>${Array.from({length:16},(_,i)=>`<tr>${cell(i+1)}${cell(i+17)}</tr>`).join("")}</tbody></table>
-    <table class="mn">${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}${+w.basic>0?`<tr class="net"><td>${t("w_net")}</td><td><bdi>${money(c.net)}</bdi></td></tr>`:""}${x.paid?`<tr><td>${t("paidout")}</td><td><bdi>${money(+x.paid)}</bdi></td></tr>`:""}</table>
+    ${payTable(c.r,c.p,w.basic,1)}<table class="mn">${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}${+w.basic>0?`<tr class="net"><td>${t("w_net")}</td><td><bdi>${money(c.net)}</bdi></td></tr>`:""}${x.paid?`<tr><td>${t("paidout")}</td><td><bdi>${money(+x.paid)}</bdi></td></tr>`:""}</table>
     ${er?`<p class="fn">${t("con_e").replace(" %","")}: ${c.con.filter(f=>f.e).map(f=>`${esc(f.n)} <bdi>${money(f.e)}</bdi>`).join(", ")}</p>`:""}
     <div class="sg"><span>${t("sign_w")}</span><span>${t("sign_e")}</span></div></div>`}).join("")}
 async function printSlips(R){slipPaper(R);await sendPrint(R.length===1?R[0].name:strip(t("slips")))}
@@ -1113,7 +1145,7 @@ async function addDocs(w,srcs){const l=await getDocs(w);for(const s of srcs){if(
 async function printFiles(R){$("paper").innerHTML="";const mk=[];
   for(const w of R){const c=calc(w),row=(a,b)=>b?`<tr><td>${a}</td><td><bdi>${esc(b)}</bdi></td></tr>`:"",dl=w.dn?await getDocs(w):[];
     mk.push(`<div class="slip rec"><div class="sh"><div><p>${esc(D.comp)}</p><h1><bdi>${esc(w.name)}</bdi></h1><p>${esc(w.job)}</p></div>${w.ph?`<img src="${esc(w.ph)}" alt="">`:""}</div><table>${row(t("w_pass"),w.pn)}${row(t("w_nat"),w.nat)}${row(t("w_dob"),w.dob)}${row(t("w_pexp"),w.pexp)}${row(t("w_vexp"),w.vexp)}${row(t("w_phone"),w.phone)}${row(t("bank"),w.bank)}${row(t("acct"),w.acct)}${row(t("country"),S.country&&names(S.country))}${row(t("ptype"),+w.basic>0?`${t("p_"+w.type)}, ${money(+w.basic)}`:"")}${row(t("allow"),+w.allow>0?money(+w.allow):"")}${Object.entries(w.cards).map(([a,b])=>row(esc(a),b)).join("")}</table>
-    <h2>${fmtD(month+"-15",{month:"long",year:"numeric"})}</h2><table class="mn">${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}${+w.basic>0?`<tr class="net"><td>${t("w_net")}</td><td><bdi>${money(c.net)}</bdi></td></tr>`:""}</table></div>${dl.map((x,i)=>`<div class="slip pg"><p><bdi>${esc(w.name)}</bdi>, ${t("papers")} ${i+1}/${dl.length}</p><img src="${x}" alt=""></div>`).join("")}`)}
+    <h2>${fmtD(month+"-15",{month:"long",year:"numeric"})}</h2>${payTable(c.r,c.p,w.basic,1)}<table class="mn">${slipLines(w,c).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${b}</bdi></td></tr>`).join("")}${+w.basic>0?`<tr class="net"><td>${t("w_net")}</td><td><bdi>${money(c.net)}</bdi></td></tr>`:""}</table></div>${dl.map((x,i)=>`<div class="slip pg"><p><bdi>${esc(w.name)}</bdi>, ${t("papers")} ${i+1}/${dl.length}</p><img src="${x}" alt=""></div>`).join("")}`)}
   $("paper").innerHTML=mk.join("");await sendPrint(R.length===1?R[0].name:strip(t("recs")))}
 
 /* ---- writes a real .xlsx file. Text stays text, so account numbers keep their zeros ---- */
@@ -1343,32 +1375,50 @@ function payTab(){
   <div class="g2"><label>${t("basic")}<input type="number" id="ba" min="0" step="any" inputmode="decimal" value="${S.basic}"></label><label>${t("cur")}<input id="cu" maxlength="4" autocapitalize="characters" value="${esc(cur())}"></label></div>
   ${m?`<label>${t("allow")}<input type="number" id="al" min="0" step="any" inputmode="decimal" value="${S.allow}"></label>`:""}
   ${S.country?(w?`<div class="box">${w.n.map(k=>`<p>${t("n_"+k)}</p>`).join("")}<p>${t("law")} <a href="${esc(w.s)}" target="_blank" rel="noopener noreferrer">${esc(new URL(w.s).hostname.replace("www.",""))}</a></p></div>`:`<p class="box a">${t("nolaw")}</p>`):""}
+  ${hourBox()}
   <details id="rt" ${S.rates||(S.country&&!w)?"open":""}><summary>${t("rates")}</summary><div class="stack"><div class="g2">${["o","r","h","d","w"].concat(m?["m"]:[]).map(k=>`<label>${t("r_"+k)}<input type="number" data-r="${k}" min="0" step="any" inputmode="decimal" value="${rates()[k]}"></label>`).join("")}</div>
   ${S.rates?`<button class="btn small" id="rr">${t("resetr")}</button>`:""}</div></details>
   <div class="sheet" id="res"></div>${S.country?fundsInfo():""}${tools()}</section>`;
   $("co").onclick=()=>askCountry(S.country,setCountry);
   document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.type=b.dataset.p;put();payTab();document.querySelector(`[data-p=${S.type}]`).focus()});
-  const num=(id,k)=>{if($(id))$(id).oninput=e=>{S[k]=e.target.value;put();res()}};num("ba","basic");num("al","allow");
+  const num=(id,k)=>{if($(id))$(id).oninput=e=>{S[k]=e.target.value;put();res()}};num("ba","basic");$("ba").onchange=()=>{const y=scrollY;payTab();scrollTo(0,y)};num("al","allow");
   $("cu").oninput=e=>{S.cur=e.target.value.toUpperCase().replace(/[^A-Z]/g,"");put();res()};
   document.querySelectorAll("[data-r]").forEach(i=>i.onchange=()=>{const v=parseFloat(i.value);if(v>=0&&(v>0||!"dwm".includes(i.dataset.r))){S.rates={...(S.rates||{}),[i.dataset.r]:v};put();payTab()}else i.value=rates()[i.dataset.r]});
+  const rt=o=>{const y=scrollY;S.rates={...(S.rates||{}),...o};for(const k in S.rates)if(S.rates[k]==null)delete S.rates[k];if(!Object.keys(S.rates).length)S.rates=null;put();payTab();scrollTo(0,y)};
+  document.querySelectorAll("[data-hd]").forEach(b=>b.onclick=()=>{const d=+b.dataset.hd,l=LAW[S.country],lw=l?l.w:48;rt(l&&l.d===d||!l&&d===8?{d:null,w:null}:{d,w:Math.max(lw,d<=(l&&l.d<=12?l.d:8)?0:d*6)});document.querySelector(`[data-hd="${d}"]`).focus()});
+  document.querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{const k=b.dataset.ov;rt({ov:k==="x"?null:k});(k==="f"?$("hfo"):document.querySelector(`[data-ov="${k}"]`)).focus()});
+  if($("hfo"))$("hfo").onchange=e=>rt({fo:+e.target.value>0?+e.target.value:null});
   if($("rr"))$("rr").onclick=()=>{S.rates=null;put();payTab()};
   res();bindTools();
 }
+/* hours and money side by side: each kind of hour on its own line */
+function payRows(r,p,b0){const b=+b0||0,m2=x=>(Math.round(x*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),al=+p.allow||0;
+  const o=[[t("h_nh"),r.n,p.type==="m"?t("p_m"):p.type==="d"?`${r.nd||0} × ${m2(b)}`:m2(r.hour),r.base-al]];
+  if(r.ot)o.push([t("ot"),r.ot,m2(r.pot/r.ot),r.pot]);if(r.rest)o.push([t("k_r"),r.rest,m2(r.prest/r.rest),r.prest]);if(r.hol)o.push([t("k_h"),r.hol,m2(r.phol/r.hol),r.phol]);if(al)o.push([t("allow"),"","",al]);
+  return o.map(x=>[x[0],x[1]===""?"":n1(x[1]),x[2],m2(x[3]),x[3]])}
+function payTable(r,p,b,print){if(!(+b>0))return"";const m2=payRows(r,p,b),dh=p.d>12?8:p.d,one=p.type==="m"?`${n1(+b)} ÷ ${n1(p.m)}`:p.type==="d"?`${n1(+b)} ÷ ${n1(dh)}`:"";
+  return`<table class="hm"><thead><tr><th></th><th>${t("h_hrs")}</th><th>${t("h_rate")}</th><th>${t("h_amt")}${cur()?` <bdi>${esc(cur())}</bdi>`:""}</th></tr></thead><tbody>${m2.map(x=>`<tr><th scope="row">${x[0]}</th><td><bdi>${x[1]}</bdi></td><td><bdi>${x[2]}</bdi></td><td><bdi>${x[3]}</bdi></td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">${t("h_tot")}</th><td><bdi>${n1(r.total)}</bdi></td><td></td><td><bdi>${(Math.round(r.sum*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</bdi></td></tr></tfoot></table>${one?`<p class="${print?"fn":"muted"}">${t("h_one")}: <bdi>${one} = ${money(r.hour)}</bdi></p>`:""}`}
+const LAWD=()=>{const w=LAW[S.country];return w?(w.d>12?8:w.d):8};
+/* the person's own way of counting: how long a normal day is and how overtime is paid */
+function hourBox(){const w=LAW[S.country],q=rates(),ld=w?w.d:0,own=S.rates&&S.rates.d,ds=[...new Set([8,9,10,12].concat(own?[own]:[]))].sort((a,b)=>a-b),r=pay([],month,P()),need=w&&+S.basic>0?r.hour*w.o:0,has=q.ov==="f"?+q.fo||0:q.ov==="s"?r.hour:r.hour*q.o;
+  return`<div class="sheet pad stack"><h2>${t("h_h")}</h2>${w?`<p>${t("h_law")}: ${ld<=12?`${t("r_d")} <b>${ld}</b>, `:""}${t("r_w")} <b>${w.w}</b>, ${t("r_o")} <b>${w.o}</b></p>`:""}
+  <div class="lb"><span id="hd1">${t("r_d")}</span><div class="seg" role="group" aria-labelledby="hd1">${ds.map(d=>`<button type="button" data-hd="${d}" aria-pressed="${(q.d>12?0:q.d)===d}">${n1(d)}</button>`).join("")}</div></div>
+  ${w&&own&&(own>ld||own*6>w.w)&&q.w>w.w?`<p class="box a">${t("h_long")}</p>`:""}
+  <div class="lb"><span id="ho1">${t("h_ov")}</span><div class="seg" role="group" aria-labelledby="ho1">${["x","s","f"].map(k=>`<button type="button" data-ov="${k}" aria-pressed="${(q.ov||"x")===k}">${t("h_"+k)}</button>`).join("")}</div></div>
+  ${q.ov==="f"?`<label>${t("h_fo")}<input type="number" id="hfo" min="0" step="any" inputmode="decimal" value="${q.fo||""}"></label>`:""}
+  ${need&&has&&has<need-.004?`<p class="box r">${t("h_low")} <b><bdi>${money(need)}</bdi></b></p>`:""}</div>`}
 function lines(){const r=pay(S.days,month,P()),q=rates(),x=S.paid[month]||{g:"",d:""},ded=+x.d||0;
-  const L1=[[t("base"),r.base]];
-  if(r.ot)L1.push([`${t("ot")}: ${n1(r.ot)} ${t("hr")} × ${n1(q.o)}`,r.pot]);
-  if(r.rest)L1.push([`${t("k_r")}: ${n1(r.rest)} ${t("hr")} × ${n1(q.r)}`,r.prest]);
-  if(r.hol)L1.push([`${t("k_h")}: ${n1(r.hol)} ${t("hr")} × ${n1(q.h)}`,r.phol]);
+  const L1=payRows(r,P(),S.basic).map(x=>[`${x[0]}${x[1]?`: ${x[1]} ${t("hr")}`:""}${x[2]&&x[0]!==t("h_nh")?` × ${x[2]}`:""}`,x[4]]);
   if(ded)L1.push([t("ded"),-ded]);
   return{r,L1,due:r.sum-ded,x}}
 function res(){
   const has=+S.basic>0,{L1,due,x}=lines();
   $("res").innerHTML=`<div class="hd"><h2>${t("month")}</h2><input type="month" id="mon" value="${month}" aria-label="${t("month")}"></div><div class="pad stack">
-  ${has?`<div><p>${t("due")}</p><p class="due"><bdi id="due"></bdi></p></div><table id="tb"></table>`:`<p class="muted">${t("needwage")}</p>`}
+  ${has?`<div><p>${t("due")}</p><p class="due"><bdi id="due"></bdi></p></div><div id="tb"></div>`:`<p class="muted">${t("needwage")}</p>`}
   ${has?`<div class="g2"><label>${t("ded")}<input type="number" id="de" min="0" step="any" inputmode="decimal" value="${x.d}"></label><label>${t("got")}<input type="number" id="go" min="0" step="any" inputmode="decimal" value="${x.g}"></label></div><p id="cmp" role="status"></p><p class="muted">${t("est")}</p>`:""}</div>`;
   $("mon").onchange=e=>{if(e.target.value){month=e.target.value;res()}};
   if(!has)return;
-  const draw=()=>{const{L1,due,x}=lines();$("due").textContent=money(due);$("tb").innerHTML=L1.map(([a,b])=>`<tr><td>${a}</td><td><bdi>${money(b)}</bdi></td></tr>`).join("");
+  const draw=()=>{const{r,due,x}=lines();$("due").textContent=money(due);$("tb").innerHTML=payTable(r,P(),S.basic)+(+x.d?`<table><tr><td>${t("ded")}</td><td><bdi>${money(-x.d)}</bdi></td></tr></table>`:"");
     const c=$("cmp");if(x.g===""||x.g==null){c.className="";c.textContent="";return}const d=due-x.g;c.className="box "+(d>.5?"r":"g");c.innerHTML=d>.5?`<b>${t("short")} <bdi>${money(d)}</bdi></b>`:t("okpay")};
   const st=(id,k)=>$(id).oninput=e=>{S.paid[month]={g:"",d:"",...(S.paid[month]||{}),[k]:e.target.value};put();draw()};st("de","d");st("go","g");draw();
 }
@@ -1380,7 +1430,7 @@ function paper(){const pd=perDay(S.days,rates().d,rates().w,rates().flat),{r,L1,
   $("paper").innerHTML=`<h1>${t("card")}: ${fmtD(month+"-15",{month:"long",year:"numeric"})}</h1><p>${[S.name,S.country&&names(S.country)].filter(Boolean).map(esc).join(", ")}</p>
   <table><thead><tr>${["date","from","to","brk","kind","total","ot","note"].map(k=>`<th>${t(k)}</th>`).join("")}</tr></thead><tbody>${sorted().filter(e=>e.d.startsWith(month)).map(e=>{const o=seen[e.d]?0:pd[e.d].ot;seen[e.d]=1;return`<tr><td><bdi>${e.d}</bdi></td><td>${e.s}</td><td>${e.e}</td><td>${+e.b||0}</td><td>${t("k_"+e.t)}</td><td>${n1(shiftH(e))}</td><td>${n1(o)}</td><td><bdi>${esc(e.n)}</bdi></td></tr>`}).join("")}</tbody></table>
   <p><b>${t("total")}: ${n1(r.total)} · ${t("ot")}: ${n1(r.ot)}</b></p>
-  ${+S.basic>0?`<table>${L1.map(([a,b])=>`<tr><td>${a}</td><td><bdi>${money(b)}</bdi></td></tr>`).join("")}<tr><td><b>${t("due")}</b></td><td><b><bdi>${money(due)}</bdi></b></td></tr>${x.g!==""&&x.g!=null?`<tr><td>${t("got")}</td><td><bdi>${money(+x.g)}</bdi></td></tr>`:""}</table><p>${t("est")}</p>`:""}
+  ${+S.basic>0?`${payTable(r,P(),S.basic,1)}<table>${L1.filter(z=>z[1]<0).map(([a,b])=>`<tr><td>${a}</td><td><bdi>${money(b)}</bdi></td></tr>`).join("")}<tr><td><b>${t("due")}</b></td><td><b><bdi>${money(due)}</bdi></b></td></tr>${x.g!==""&&x.g!=null?`<tr><td>${t("got")}</td><td><bdi>${money(+x.g)}</bdi></td></tr>`:""}</table><p>${t("est")}</p>`:""}
   <p>globeaid.github.io/work</p>`}
 
 /* ---- voice ---- */
