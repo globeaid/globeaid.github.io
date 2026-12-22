@@ -7,7 +7,39 @@
  "scope": "./",
  "display": "standalone",
  "background_color": "#EDF0F4",
- "theme_color": "#FF7A1A",
+ "theme_color": "#13233F",
+ "shortcuts": [
+  {
+   "name": "Team",
+   "url": "./?go=team",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Work hours",
+   "url": "./?go=hours",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Passport check",
+   "url": "./?go=pass",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
  "categories": [
   "productivity",
   "finance"
